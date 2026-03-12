@@ -18,7 +18,7 @@
           <div class="card-time" v-if="timeRange">{{ timeRange }}</div>
           <div class="tags-container">
             <div class="tag" v-for="tag in tags">
-              <UBadge color="red" variant="solid">{{ tag }}</UBadge>
+              <UBadge color="secondary" variant="solid">{{ tag }}</UBadge>
             </div>
           </div>
         </div>

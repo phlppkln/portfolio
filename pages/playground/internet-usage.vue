@@ -231,17 +231,17 @@ const updateChartData = async (
 		.nice();
 
 	const lineGDP = d3
-		.line()
+		.line<DataPointVisualization>()
 		.x((d) => x(d.year))
 		.y((d) => yScaleGDP(d.gdp));
 
 	const lineLifeSat = d3
-		.line()
+		.line<DataPointVisualization>()
 		.x((d) => x(d.year))
 		.y((d) => yScaleLifeSat(d.lifeSatisfaction));
 
 	const lineInternet = d3
-		.line()
+		.line<DataPointVisualization>()
 		.x((d) => x(d.year))
 		.y((d) => yScaleInternet(d.internetUsage));
 
@@ -262,7 +262,7 @@ const updateChartData = async (
 				.attr("y", 40)
 				.attr("fill", "currentColor")
 				.attr("text-anchor", "start")
-				.text(selectedCountry.value)
+			.text(selectedCountry.value || "")
 				.attr("style", "font-size: 30px;"),
 		);
 
@@ -364,9 +364,9 @@ const composeData = async () => {
 		emptyYears.push({ year: d });
 	});
 
-	let countriesNames: string[] = dataInternetUsage.map(
-		(d) => d["Country or Area"],
-	);
+	let countriesNames: string[] = dataInternetUsage
+		.map((d) => d["Country or Area"])
+		.filter((d): d is string => d !== undefined);
 	//remove duplicates
 	countriesNames = [...new Set(countriesNames)];
 
@@ -381,7 +381,7 @@ const composeData = async () => {
 			if (d.name === d2["Country or Area"]) {
 				const yearNumber = Number(d2.Year);
 				d.years.forEach((d3) => {
-					if (d3.year === yearNumber) {
+					if (d3.year === yearNumber && d2.Value !== undefined) {
 						d3.internetUsage = +d2.Value;
 					}
 				});
@@ -392,7 +392,7 @@ const composeData = async () => {
 			if (d.name === d2["Country or Area"]) {
 				const yearNumber = Number(d2.Year);
 				d.years.forEach((d3) => {
-					if (d3.year === yearNumber) {
+					if (d3.year === yearNumber && d2.Value !== undefined) {
 						d3.lifeSatisfaction = +d2.Value;
 					}
 				});
@@ -403,7 +403,7 @@ const composeData = async () => {
 			if (d.name === d2["Country or Area"]) {
 				const yearNumber = Number(d2.Year);
 				d.years.forEach((d3) => {
-					if (d3.year === yearNumber) {
+					if (d3.year === yearNumber && d2.Value !== undefined) {
 						d3.gdp = +d2.Value;
 					}
 				});
