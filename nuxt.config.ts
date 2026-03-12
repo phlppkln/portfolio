@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 	compatibilityDate: "2025-05-29",
-	typsescript: {
+	typescript: {
 		typeCheck: true,
 	},
 	devtools: { enabled: true },
@@ -17,7 +17,6 @@ export default defineNuxtConfig({
 			preprocessorOptions: {
 				scss: {
 					additionalData: `@use "~/assets/styles/_colors.scss" as *; @use "~/assets/styles/_mixins-fadein.scss" as *; `,
-					api: "modern-compiler",
 				},
 			},
 		},
