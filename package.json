@@ -30,7 +30,10 @@
 	},
 	"pnpm": {
 		"overrides": {
-			"serialize-javascript": "7.0.4"
+			"serialize-javascript": "7.0.4",
+			"minimatch": "5.1.8",
+			"tar": "7.5.10",
+			"glob": "13.0.6"
 		}
 	}
 }
