@@ -1,24 +1,24 @@
 <template>
   <div class="nav-bar-container">
-    <div class="navbar navbar-expand-lg">
+    <div class="navbar">
+      <NuxtLink to="/" class="brand">
+        <div class="brand-link">Philipp Klein</div>
+      </NuxtLink>
       <div class="navbar-toggler" type="button" @click="toggleNavBar">
         <div :class="{ 'toggler-icon': true, 'toggler-icon-collapsed': isCollapsed }"></div>
       </div>
       <div class="navbar-nav" :class="{ 'nav-collapsed': isCollapsed }">
-        <!--<NuxtLink to="/">
-          <div class="nav-link"><i class="bi bi-house"></i> Home</div>
-        </NuxtLink>-->
         <NuxtLink to="/projects">
-          <div class="nav-link"><i class="bi bi-projector"></i> Projects</div>
+          <div class="nav-link">Projects</div>
         </NuxtLink>
         <NuxtLink to="/playground">
-          <div class="nav-link"><i class="bi bi-joystick"></i> Playground</div>
+          <div class="nav-link">Playground</div>
         </NuxtLink>
-        <NuxtLink to="/blog" v-if="false">
-          <div class="nav-link"><i class="bi bi-pencil"></i> Blog</div>
+        <NuxtLink to="/blog">
+          <div class="nav-link">Blog</div>
         </NuxtLink>
         <NuxtLink to="/about">
-          <div class="nav-link"><i class="bi bi-file-person"></i> About</div>
+          <div class="nav-link">About</div>
         </NuxtLink>
       </div>
     </div>
@@ -41,41 +41,107 @@ const toggleNavBar = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 4px solid $primary;
-}
-
-.nav-bar-container {
-  @media (max-width: 768px) {
-    .navbar {
-      width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    }
-  }
+  width: 100%;
+  padding: 1rem 0;
 }
 
 .navbar {
-  @media (max-width: 768px) {
-    .navbar-nav {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      .nav-link {
-        margin-bottom: 10px;
-      }
-      &.nav-collapsed {
-        display: none;
-      }
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 2rem;
+}
+
+.brand {
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-link {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: black;
+
+  &:hover {
+    color: $secondary;
+  }
+}
+
+.navbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: nowrap;
+}
+
+.navbar-toggler {
+  display: none !important;
+}
+
+.nav-link {
+  padding: 0.3em;
+  color: black;
+  font-weight: normal;
+  font-size: 1rem;
+  text-decoration: none;
+  margin: 0 0.3rem;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+a {
+  text-decoration: none;
+
+  &:hover {
+    color: $secondary;
+  }
+
+  &.router-link-active {
+    color: $secondary;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 1rem;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+    margin-right: auto;
+  }
+
+  .navbar-toggler {
+    display: block !important;
+    flex: 0 0 auto;
+  }
+
+  .navbar-nav {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-top: 0.5rem;
+
+    &.nav-collapsed {
+      display: none !important;
     }
+  }
+
+  .nav-link {
+    margin-bottom: 3px;
   }
 }
 
 .toggler-icon {
-  width: 30px;
-  height: 20px;
+  width: 25px;
+  height: 15px;
   position: relative;
   cursor: pointer;
   transition: transform 0.3s ease;
@@ -86,7 +152,7 @@ const toggleNavBar = () => {
     content: '';
     position: absolute;
     width: 100%;
-    height: 4px;
+    height: 3px;
     background-color: black;
     transition: all 0.3s ease;
   }
@@ -96,11 +162,11 @@ const toggleNavBar = () => {
   }
 
   & > div {
-    top: 8px;
+    top: 5px;
   }
 
   &::after {
-    top: 16px;
+    top: 10px;
   }
 }
 
@@ -108,7 +174,7 @@ const toggleNavBar = () => {
   transform: rotate(45deg);
 
   &::before {
-    top: 8px;
+    top: 5px;
     transform: rotate(90deg);
   }
 
@@ -117,18 +183,18 @@ const toggleNavBar = () => {
   }
 
   &::after {
-    top: 8px;
+    top: 5px;
     transform: rotate(90deg);
   }
 }
 
 .nav-link {
-  padding: 1em;
+  padding: 0.3em;
   color: black;
-  font-weight: bold;
-  font-size: 1.5rem;
+  font-weight: normal;
+  font-size: 1rem;
   text-decoration: none;
-  margin: 0rem 1rem 0rem 1rem;
+  margin: 0rem 0.3rem 0rem 0.3rem;
 
   &:hover {
     cursor: pointer;
@@ -137,15 +203,9 @@ const toggleNavBar = () => {
 
 a {
   text-decoration: none;
-  border-top: 0.2em solid $background;
-
-  &:hover {
-    border-top: 0.2em solid $secondary;
-    background-color: $background !important;
-  }
 
   &.router-link-active {
-    border-top: 0.2em solid $secondary;
+    color: $secondary;
   }
 }
 </style>
