@@ -25,6 +25,9 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  background-image: url('/img/background.png');
+  background-size: cover;
+  background-position: center;
   background-color: $background;
   padding: 2rem;
 }
