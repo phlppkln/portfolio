@@ -16,7 +16,13 @@ export default defineNuxtConfig({
 		css: {
 			preprocessorOptions: {
 				scss: {
-					additionalData: `@use "~/assets/styles/_colors.scss" as *; @use "~/assets/styles/_mixins-fadein.scss" as *; `,
+					// @use statements for global scss variables and mixins
+					// custom are defined in ~/assets/style folder with main.scss as auto-imported file
+					additionalData: `
+						@use "~/assets/styles/_colors.scss" as *; 
+						@use "~/assets/styles/_mixins-fadein.scss" as *; 
+						@use 'sass:color';`,
+						// @use: "~/assets/styles/_colors_new.scss" as *;
 				},
 			},
 		},

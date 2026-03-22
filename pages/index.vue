@@ -84,7 +84,7 @@
     color: white;
 
     &:hover {
-      background-color: darken($primary, 10%);
+      background-color: color.scale(#036, $lightness: -30%);;
     }
   }
 
