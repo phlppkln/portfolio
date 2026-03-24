@@ -1,5 +1,5 @@
 @mixin fadein-default{
-    @include fadein1s-cubic-bezier;
+    @include fadein-fast-cubic-bezier;
 }
 
 @mixin fadein1s{
@@ -30,7 +30,7 @@
     }
 }
 
-@mixin fadein1s-cubic-bezier{
+@mixin fadein-fast-cubic-bezier{
     @keyframes fadein {
         from {
             opacity: 0;
@@ -40,11 +40,11 @@
         }
     }
     & {
-        animation: fadein 1s cubic-bezier(0.1, 0.5, 0.7, 0.8) forwards;
+        animation: fadein 0.5s cubic-bezier(0.1, 0.5, 0.7, 0.8) forwards;
     }
 }
 
-@mixin fadein5s-cubic-bezier{
+@mixin fadein-slow-cubic-bezier{
     @keyframes fadein {
         from {
             opacity: 0;
