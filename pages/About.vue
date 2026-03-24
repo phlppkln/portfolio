@@ -9,7 +9,10 @@
           <p class="todo-marker">TODO: Add more details about your background and experience:</p>
           <p class="todo-marker">TODO: Add a compelling story or philosophy about your approach to design and engineering:</p>
           <p>
-            Keep it but make it a brief story/philosophy — replace the current bio with something more unique: What's your approach? Why do you do this? One compelling paragraph. Remove everything else. Make it unmissable.
+            Replace the current bio with something more unique: What's your approach? Why do you do this? One compelling paragraph. Remove everything else. Make it unmissable.
+          </p>
+          <p>
+            We have gone from 
           </p>
           <p>
             I design and engineer digital products that transform complex data into intuitive, actionable experiences. My work bridges design thinking and software engineering to solve real problems at the intersection of information visualization, user research, and product development.
