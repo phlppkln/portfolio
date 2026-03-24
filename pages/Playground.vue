@@ -1,6 +1,6 @@
 <template>
-  <div class="container row">
-    <div class="row projects-playground-intro">
+  <div class="container">
+    <div class="row intro-menu-page">
       Playing around can be fun. Here you can find some experimental
       ideas and projects. No guarantees for how they look or what they do.
       Things might be broken and/or unfinished.
@@ -22,7 +22,6 @@
         cardDescription="Experimenting with radial menus to improve user experience by adding more interactivity."
         :cardHeight="0"
         :tags="['nuxt', 'vue', 'ui design', 'ux design', 'interactivity']"
-        v-if="false"
       />
 
       <TheBaseCard
@@ -32,7 +31,6 @@
         cardDescription="Experimenting with p5.js to improve user experience by adding more interactivity."
         :cardHeight="0"
         :tags="['nuxt', 'vue', 'ui design', 'p5.js', 'ux design', 'interactivity']"
-        v-if="false"
       />
 
       <TheBaseCard
@@ -53,8 +51,4 @@
 <script setup lang="ts"></script>
 
 <style scoped lang="scss">
-
-.container {
-  @include fadein-default;
-}
 </style>

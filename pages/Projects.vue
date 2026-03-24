@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <div class="row projects-playground-intro">
+    <div class="row intro-menu-page">
       Here you'll find a selection of projects that I've worked on over the
       years.
     </div>
@@ -126,7 +126,4 @@ const getCardMaxHeight = () => {
 </script>
 
 <style scoped lang="scss">
-.container {
-  @include fadein-default;
-}
 </style>
