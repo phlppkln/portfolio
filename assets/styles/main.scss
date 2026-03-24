@@ -94,3 +94,13 @@ a {
     color: $secondary;
   }
 }
+
+.todo-marker {
+  color: #483d8b;
+  font-weight: bold;
+  background-color: goldenrod;
+  padding: 0.5rem;
+  border: 0.2rem solid darkslateblue;
+  display: flex;
+  justify-content: center;
+}

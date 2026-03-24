@@ -1,65 +1,27 @@
 <template>
   <div class="">
     <div class="row">
-        <div class="photo-container col-md-4">
-          <div class="h1-subtitle">Hi, I am Philipp.</div>
-          <NuxtImg class="image" src="/me.jpg" />
-      </div>
-      <div class="text-container col-md-8">
+      <div class="text-container">
         <div class="text">
+          <h1>Hi, I'm Philipp.</h1>
+          <p>Human-Computer Interaction, UI/UX Design, Information Visualization, Interaction Design, Technology Supported Learning, Web Development / Design, (Digital) Collaboration</p>
+          
+          <p class="todo-marker">TODO: Add more details about your background and experience:</p>
+          <p class="todo-marker">TODO: Add a compelling story or philosophy about your approach to design and engineering:</p>
           <p>
-            I a developer with a focus on building interactive data driven web interfaces.
-            In my work I combine the two fields of design and coding to enable people
-            to gain insights easier and faster. </p>
-          <p>
-            My goal is to write code for humans by building digital experiences
-            that support people in ideation, exploration, and decision making. Thus,
-            I completed a Masters's degree in Computer Science with a specialization in
-            "Media and Human-Centered Computing" at TU Wien and worked in areas such as
-            e-learning, cybersecurity, and interface design.
+            Keep it but make it a brief story/philosophy — replace the current bio with something more unique: What's your approach? Why do you do this? One compelling paragraph. Remove everything else. Make it unmissable.
           </p>
           <p>
-            When not working, you can find me exploring the great
-            outdoors across all sorts of sports. But, I especially enjoy grabbing my bike
-            and going off the beaten path.
+            I design and engineer digital products that transform complex data into intuitive, actionable experiences. My work bridges design thinking and software engineering to solve real problems at the intersection of information visualization, user research, and product development.
+          </p>
+          <p>
+            With a Master's in Human-Centered Computing, I've specialized in interactive systems that enable exploration and informed decision-making. I combine rigorous research methodologies with practical development skills to create interfaces that users genuinely want to use.
           </p>
         </div>
       </div>
-    </div>
 
-    <div class="skills-container">
-<!--       <div class="skills-element">
-          <div class="skills-header"><h2>Education</h2></div>
-          <p>MSc. "Media- and Human-Centered-Computing" and BSc. "Media Informatics and Visual Computing"</p>
-          <p>Technische Universität Wien</p>
-      </div> -->
-      <div class="skills-element col-md-4">
-          <div class="skills-header"><h2><i class="bi bi-diagram-3"></i> InfoVis</h2></div>
-          <p>D3, Bokeh, Chart.js, Tableau, p5.js, Three.js</p>
-      </div>
-      <div class="skills-element col-md-4">
-          <div class="skills-header"><h2><i class="bi bi-code-square"></i> Frontend</h2></div>
-          <p>Vue/Nuxt, React/Next, HTML, CSS, Javascript, Typescript</p>
-      </div>
-      <div class="skills-element col-md-4">
-          <div class="skills-header"><h2> <i class="bi bi-database"></i> Backend</h2></div>
-          <p>Python, Node.js, Strapi, REST, GraphQL</p>
-      </div>
-      <div class="skills-element col-md-4">
-          <div class="skills-header"><h2><i class="bi bi-search"></i> Design and Research</h2></div>
-          <p>Design Thinking, UI/UX, Prototyping, Usability Testing, Interviews</p>
-      </div>
-      <div class="skills-element col-md-4">
-          <div class="skills-header"><h2><i class="bi bi-pencil"></i> Tools</h2></div>
-          <p>Git, VS Code, Figma, Miro, Jira, Adobe CC, Docker, ...</p>
-      </div>
-      <div class="skills-element col-md-4">
-          <div class="skills-header"><h2><i class="bi bi-bookmark-check"></i> Interests</h2></div>
-          <p>Human-Computer Interaction, UI/UX Design, Information Visualization, Interaction Design, Technology Supported Learning, Web Development / Design, (Digital) Collaboration</p>
-      </div>
-      
     </div>
-      <div class="col-md-6">
+      <div class="contact-section">
         <h2>Contact</h2>
         <!-- https://formspree.io/library/contact/contact-me-form/ https://www.sgratzl.com/-->
         <ul>
@@ -90,53 +52,103 @@
 .row {
   display: flex;
   flex-direction: row;
-}
-
-.photo-container {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
   justify-content: center;
-  align-items: center;
-
-  .image {
-    width: 15rem;
-    height: 15rem;
-    object-fit: cover;
-  }
 }
 
 .text-container {
   display: flex;
   flex-direction: column;
-  flex-wrap: nowrap;
-  justify-content: center;
-  align-items: center;
+  max-width: 800px;
+  padding: 2rem;
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
 }
 
-.skills-container{
+.skills-container {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  background-color: $background-darker;
-  margin: 1rem;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 0 2rem;
 
-  .skills-element{
+  .skills-element {
     display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    padding: 1rem;
-    border: 1px solid $primary;
-    
-    .skills-header{
+    margin-bottom: 2rem;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+
+    .skills-header {
       display: flex;
-      flex-direction: row;
-      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: $primary;
+
+      i {
+        font-size: 1.3rem;
+      }
     }
-    h2{
-      color: $header-on-primary ;
-      padding-top: 0.5rem !important;
+
+    p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: inherit;
     }
   }
 }
+
+.contact-section {
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      i {
+        font-size: 1.1rem;
+        color: $primary;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
 </style>
