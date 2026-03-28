@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="base-card-wrapper">
     <NuxtLink class="link" :to="linkTo">
       <div class="card" ref="card">
         <div class="image-container">
@@ -98,6 +98,10 @@ watch(() => cardHeight.value, setCardHeight);
 </script>
 
 <style scoped lang="scss">
+.base-card-wrapper {
+  display: contents;
+}
+
 .link {
   text-decoration: none;
 }
@@ -119,7 +123,7 @@ watch(() => cardHeight.value, setCardHeight);
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: white;
+    background-color: $surface;
     border-bottom: 0.5px solid $primary;
 
     .image{
@@ -159,11 +163,11 @@ watch(() => cardHeight.value, setCardHeight);
   justify-content: center;
   align-items: center;
   font-size: 0.9rem;
-  color: grey;
+  color: $text-secondary;
 }
 .card-status{  
   margin-top: 1rem;
-  border-top: 1px solid black;
+  border-top: 1px solid $border;
 }
 
 .tags-container{

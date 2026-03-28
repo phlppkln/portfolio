@@ -1,15 +1,17 @@
 <template>
   <div class="hero-section">
+    <ClientOnly>
+      <P5Background class="hero-canvas" />
+    </ClientOnly>
     <div class="hero-content">
       <h1 class="hero-name">Philipp Klein</h1>
-      <h2 class="hero-title">UX Engineer & Product Designer</h2>
-      <p class="hero-tagline">Creating interactive, human-centered digital experiences that blend design, technology, and user insights.</p>
-      <div class="hero-bio">
-        <p>With a Master's in Media and Human-Centered Computing, I specialize in building data-driven interfaces that empower users to explore, understand, and make informed decisions. My work spans UX/UI design, frontend engineering, and interaction design, always prioritizing accessibility and innovation.</p>
-      </div>
+      <h2 class="hero-title">Design Engineer</h2>
+      <p class="hero-subtitle">Information Visualization &amp; Interactive Systems</p>
+      <p class="hero-tagline">I design and build interactive systems that help people understand complex information.</p>
       <div class="hero-ctas">
         <NuxtLink to="/projects" class="cta-button primary">View Projects</NuxtLink>
         <NuxtLink to="/playground" class="cta-button secondary">Explore Playground</NuxtLink>
+        <NuxtLink to="/about" class="cta-button tertiary">About</NuxtLink>
       </div>
     </div>
   </div>
@@ -21,18 +23,24 @@
 
 <style scoped lang="scss">
 .hero-section {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background-image: url('/img/background.png');
-  background-size: cover;
-  background-position: center;
   background-color: $background;
   padding: 2rem;
 }
 
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
 .hero-content {
+  position: relative;
+  z-index: 1;
   text-align: center;
   max-width: 800px;
 }
@@ -48,24 +56,21 @@
   font-size: 1.5rem;
   font-weight: normal;
   color: $secondary;
-  margin-bottom: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: $text-secondary;
+  margin-bottom: 1.5rem;
+  font-style: italic;
 }
 
 .hero-tagline {
-  font-size: 1.2rem;
-  color: black;
+  font-size: 1.1rem;
+  color: $text-primary;
   margin-bottom: 2rem;
   line-height: 1.6;
-}
-
-.hero-bio {
-  font-size: 1rem;
-  color: black;
-  margin-bottom: 2rem;
-  line-height: 1.6;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .hero-ctas {
@@ -77,28 +82,39 @@
 
 .cta-button {
   padding: 0.75rem 1.5rem;
-  text-decoration: none;
+  text-decoration: none !important;
   border-radius: 4px;
   font-weight: bold;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 
   &.primary {
     background-color: $primary;
-    color: white;
+    color: $text-on-primary !important;
 
     &:hover {
-      background-color: color.scale(#036, $lightness: -30%);;
+      background-color: color.scale($primary, $lightness: -15%);
     }
   }
 
   &.secondary {
     background-color: transparent;
-    color: $secondary;
+    color: $secondary !important;
     border: 2px solid $secondary;
 
     &:hover {
       background-color: $secondary;
-      color: white;
+      color: $text-on-secondary !important;
+    }
+  }
+
+  &.tertiary {
+    background-color: transparent;
+    color: $text-primary !important;
+    border: 2px solid $border;
+
+    &:hover {
+      border-color: $primary;
+      color: $primary !important;
     }
   }
 }
@@ -113,11 +129,7 @@
   }
 
   .hero-tagline {
-    font-size: 1.1rem;
-  }
-
-  .hero-bio {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .cta-button {

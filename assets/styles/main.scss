@@ -44,7 +44,7 @@ h4 {
 }
 
 p {
-  color: black;
+  color: $text-primary;
 }
 
 ul {
@@ -85,7 +85,7 @@ a {
 
 .page-summary {
   padding: 2rem;
-  background-color: rgb(255, 255, 255);
+  background-color: $surface;
   border: 0.2rem solid $primary;
   margin: 2rem;
 

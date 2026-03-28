@@ -22,7 +22,6 @@ export default defineNuxtConfig({
 						@use "~/assets/styles/_colors.scss" as *; 
 						@use "~/assets/styles/_mixins-fadein.scss" as *; 
 						@use 'sass:color';`,
-						// @use: "~/assets/styles/_colors_new.scss" as *;
 				},
 			},
 		},

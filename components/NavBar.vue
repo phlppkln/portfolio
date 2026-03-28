@@ -14,9 +14,6 @@
         <NuxtLink to="/playground">
           <div class="nav-link">Playground</div>
         </NuxtLink>
-        <NuxtLink to="/blog">
-          <div class="nav-link">Blog</div>
-        </NuxtLink>
         <NuxtLink to="/about">
           <div class="nav-link">About</div>
         </NuxtLink>
@@ -62,7 +59,7 @@ const toggleNavBar = () => {
 .brand-link {
   font-weight: bold;
   font-size: 1.1rem;
-  color: black;
+  color: $text-primary;
 
   &:hover {
     color: $secondary;
@@ -83,7 +80,7 @@ const toggleNavBar = () => {
 
 .nav-link {
   padding: 0.3em;
-  color: black;
+  color: $text-primary;
   font-weight: normal;
   font-size: 1rem;
   text-decoration: none;
@@ -153,7 +150,7 @@ a {
     position: absolute;
     width: 100%;
     height: 3px;
-    background-color: black;
+    background-color: $text-primary;
     transition: all 0.3s ease;
   }
 
@@ -190,7 +187,7 @@ a {
 
 .nav-link {
   padding: 0.3em;
-  color: black;
+  color: $text-primary;
   font-weight: normal;
   font-size: 1rem;
   text-decoration: none;
