@@ -1,24 +1,34 @@
 <template>
   <div class="hero-section">
     <ClientOnly>
-      <P5Background class="hero-canvas" />
+      <P5Background class="hero-canvas" :content-refs="contentRefs" />
     </ClientOnly>
     <div class="hero-content">
-      <h1 class="hero-name">Philipp Klein</h1>
-      <h2 class="hero-title">Design Engineer</h2>
-      <p class="hero-subtitle">Information Visualization &amp; Interactive Systems</p>
-      <p class="hero-tagline">I design and build interactive systems that help people understand complex information.</p>
-      <div class="hero-ctas">
+      <h1 ref="nameRef" class="hero-name">Philipp Klein</h1>
+      <h2 ref="titleRef" class="hero-title"> UX & Design Engineer</h2>
+      <p ref="subtitleRef" class="hero-subtitle">Information Visualization &amp; Interactive Systems</p>
+      <p ref="taglineRef" class="hero-tagline">I design and build interactive systems that help people understand complex information.</p>
+      <div ref="ctasRef" class="hero-ctas">
         <NuxtLink to="/projects" class="cta-button primary">View Projects</NuxtLink>
         <NuxtLink to="/playground" class="cta-button secondary">Explore Playground</NuxtLink>
-        <NuxtLink to="/about" class="cta-button tertiary">About</NuxtLink>
+        <NuxtLink to="/about" class="cta-button secondary">About</NuxtLink>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// No script needed for static content
+import { ref, computed } from 'vue'
+const nameRef = ref<HTMLElement | null>(null)
+const titleRef = ref<HTMLElement | null>(null)
+const subtitleRef = ref<HTMLElement | null>(null)
+const taglineRef = ref<HTMLElement | null>(null)
+const ctasRef = ref<HTMLElement | null>(null)
+const contentRefs = computed(() =>
+  [nameRef.value, titleRef.value, subtitleRef.value, taglineRef.value, ctasRef.value].filter(
+    (el): el is HTMLElement => el !== null,
+  ),
+)
 </script>
 
 <style scoped lang="scss">

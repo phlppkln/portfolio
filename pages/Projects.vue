@@ -49,26 +49,25 @@
           :cardHeight="cardMaxHeight"
         />
       </div>
-      <div class="col-xl-3 col-md-5 col-sm-12" ref="cardSeeMoreRef">
-        <TheBaseCard
-          linkTo="/projects/see-more"
-          imageSrc="/img/projects/seeMore/seemore_logo_transp.png"
-          imageAlt="SeeMore"
-          cardTitle="SeeMore"
-          cardDescription="Project aiming to motivate urban citizens to spend more time in nature to experience their surrounding more consciously."
-          projectStatus="finished"
-          timeRange="2020 - 2021"
-          :tags="[
-            'design thinking',
-            'interaction design',
-            'user research',
-            'ux',
-            'ui',
-            'user tests',
-          ]"
-          :cardHeight="cardMaxHeight"
-        />
-      </div>
+      <TheBaseCard
+        linkTo="/projects/see-more"
+        imageSrc="/img/projects/seeMore/seemore_logo_transp.png"
+        imageAlt="SeeMore"
+        cardTitle="SeeMore"
+        cardDescription="Project aiming to motivate urban citizens to spend more time in nature to experience their surrounding more consciously."
+        projectStatus="finished"
+        timeRange="2020 - 2021"
+        :tags="[
+          'design thinking',
+          'interaction design',
+          'user research',
+          'ux',
+          'ui',
+          'user tests',
+        ]"
+        :cardHeight="cardMaxHeight"
+        v-if="false"
+      />
       <TheBaseCard
         linkTo="/projects/typing-stars"
         imageSrc="/img/projects/typing-stars/typing_stars_logo.png"
