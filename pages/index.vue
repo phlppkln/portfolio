@@ -10,7 +10,6 @@
       <p ref="taglineRef" class="hero-tagline">I design and build interactive systems that help people understand complex information.</p>
       <div ref="ctasRef" class="hero-ctas">
         <NuxtLink to="/projects" class="cta-button primary">View Projects</NuxtLink>
-        <NuxtLink to="/playground" class="cta-button secondary">Explore Playground</NuxtLink>
         <NuxtLink to="/about" class="cta-button secondary">About</NuxtLink>
       </div>
     </div>

@@ -1,5 +1,5 @@
 <template>
-  <div class="app-layout">
+<div class="app-layout">
     <div class="header">
       <NavBar></NavBar>
     </div>
@@ -31,8 +31,7 @@ html, body{
     "footer";
   grid-template-rows: auto 1fr auto;
   grid-template-columns: 100%;
-  height: 100vh;
-  overflow: hidden;
+  min-height: 100vh;
 
   div.header {
     grid-area: header;
@@ -41,12 +40,10 @@ html, body{
 
   div.content {
     grid-area: content;
-    overflow-y: auto;
   }
 
   div.footer {
     grid-area: footer;
-    align-items: center;
   }
 }
 </style>

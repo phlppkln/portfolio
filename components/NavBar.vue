@@ -5,7 +5,9 @@
         <div class="brand-link">Philipp Klein</div>
       </NuxtLink>
       <div class="navbar-toggler" type="button" @click="toggleNavBar">
-        <div :class="{ 'toggler-icon': true, 'toggler-icon-collapsed': isCollapsed }"></div>
+        <div :class="{ 'toggler-icon': true, 'toggler-icon-open': !isCollapsed }">
+          <div></div>
+        </div>
       </div>
       <div class="navbar-nav" :class="{ 'nav-collapsed': isCollapsed }">
         <NuxtLink to="/projects">
@@ -105,26 +107,35 @@ a {
 
 @media (max-width: 768px) {
   .navbar {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas:
+      "left brand toggler"
+      "nav  nav   nav";
+    align-items: center;
     padding: 1rem;
+    row-gap: 0.5rem;
   }
 
   .brand {
-    flex: 1 1 auto;
-    margin-right: auto;
+    grid-area: brand;
+    text-align: center;
   }
 
   .navbar-toggler {
-    display: block !important;
-    flex: 0 0 auto;
+    grid-area: toggler;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
   }
 
   .navbar-nav {
+    grid-area: nav;
     width: 100%;
     flex-direction: column;
     align-items: center;
     gap: 0;
-    margin-top: 0.5rem;
 
     &.nav-collapsed {
       display: none !important;
@@ -138,19 +149,18 @@ a {
 
 .toggler-icon {
   width: 25px;
-  height: 15px;
+  height: 18px;
   position: relative;
   cursor: pointer;
-  transition: transform 0.3s ease;
 
   &::before,
-  &::after,
-  & > div {
+  &::after {
     content: '';
     position: absolute;
     width: 100%;
     height: 3px;
     background-color: $text-primary;
+    left: 0;
     transition: all 0.3s ease;
   }
 
@@ -159,29 +169,35 @@ a {
   }
 
   & > div {
-    top: 5px;
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: $text-primary;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    transition: all 0.3s ease;
   }
 
   &::after {
-    top: 10px;
+    bottom: 0;
   }
 }
 
-.toggler-icon-collapsed {
-  transform: rotate(45deg);
-
+.toggler-icon-open {
   &::before {
-    top: 5px;
-    transform: rotate(90deg);
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
   }
 
   & > div {
-    background-color: transparent;
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0;
   }
 
   &::after {
-    top: 5px;
-    transform: rotate(90deg);
+    bottom: 50%;
+    transform: translateY(50%) rotate(-45deg);
   }
 }
 

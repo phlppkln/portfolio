@@ -11,19 +11,9 @@
           imageSrc="/img/projects/reimagining-design/infinite_canvas_3d-space.png"
           imageAlt="Reimagining Design"
           cardTitle="Reimagining Design"
-          cardDescription="Master thesis exploring the potential of the infinite canvas for the design of interactive articles."
-          projectStatus="ongoing"
-          timeRange="2021-current"
-          :tags="[
-            'web development',
-            'react',
-            'research',
-            'd3.js',
-            'information visualization',
-            'miro',
-            'collaboration',
-            'design thinking',
-          ]"
+          cardDescription="Award-winning master thesis investigating infinite canvas interfaces for collaborative, interactive articles. Recognised at IConCMT 2024."
+          timeRange="2021 – 2023"
+          :tags="['word2vec', 'information visualization', 'HCI research']"
           :cardHeight="cardMaxHeight"
         />
       </div>
@@ -33,51 +23,12 @@
           imageSrc="/img/projects/osa/osa_logo.png"
           imageAlt="OSA Logo"
           cardTitle="Online Self Assessment (OSA)"
-          cardDescription="Web platform assisting in the selection of a study program. The goal is to promote self-reflection by exploring interests and abilities through interactive tasks and information of various study-relevant topics."
-          projectStatus="ongoing"
-          timeRange="2020-2024"
-          :tags="[
-            'web development',
-            'vue.js',
-            'research',
-            'ux',
-            'ui',
-            'information visualization',
-            'interaction design',
-            'e-learning',
-          ]"
+          cardDescription="Interactive e-learning platform helping prospective students discover study programmes through self-reflection tasks and information visualisation. Deployed in TU Wien's 2024 admissions process."          timeRange="2020 – 2024"
+          :tags="['design thinking', 'vue.js', 'e-learning']"
           :cardHeight="cardMaxHeight"
         />
       </div>
-      <TheBaseCard
-        linkTo="/projects/see-more"
-        imageSrc="/img/projects/seeMore/seemore_logo_transp.png"
-        imageAlt="SeeMore"
-        cardTitle="SeeMore"
-        cardDescription="Project aiming to motivate urban citizens to spend more time in nature to experience their surrounding more consciously."
-        projectStatus="finished"
-        timeRange="2020 - 2021"
-        :tags="[
-          'design thinking',
-          'interaction design',
-          'user research',
-          'ux',
-          'ui',
-          'user tests',
-        ]"
-        :cardHeight="cardMaxHeight"
-        v-if="false"
-      />
-      <TheBaseCard
-        linkTo="/projects/typing-stars"
-        imageSrc="/img/projects/typing-stars/typing_stars_logo.png"
-        imageAlt="Typing Stars Logo"
-        cardTitle="Typing Stars"
-        cardDescription="Mobile game aimed at improving writing skills and to observe typing behavior changes when
-            introducing fault tolerance."
-        v-if="false"
-      />
-    </div>
+    </div> 
   </div>
 </template>
 
@@ -91,21 +42,18 @@ const cardReimaginingDesignRef = ref(null);
 const cardMaxHeight = ref(0);
 
 onMounted(() => {
-	//getCardMaxHeight();
+	getCardMaxHeight();
 });
 
 const getCardMaxHeight = () => {
 	const cardOSAElement: HTMLElement | null =
 		cardOSARef.value as HTMLElement | null;
-	const cardSeeMoreElement: HTMLElement | null =
-		cardSeeMoreRef.value as HTMLElement | null;
 	const cardReimaginingDesignElement: HTMLElement | null =
 		cardReimaginingDesignRef.value as HTMLElement | null;
 
 	// find the card with the largest height
 	const cardElements = [
 		cardOSAElement,
-		cardSeeMoreElement,
 		cardReimaginingDesignElement,
 	];
 	let maxHeight = 0;
@@ -117,8 +65,6 @@ const getCardMaxHeight = () => {
 			}
 		}
 	}
-
-	console.log(`The largest BaseCard element is ${maxHeight}px tall.`);
 
 	cardMaxHeight.value = maxHeight;
 };

@@ -29,7 +29,4 @@ export default defineNuxtConfig({
 
 	modules: ["nuxt-bootstrap-icons", "@nuxt/image", "@nuxt/ui"],
 	plugins: ["~/plugins/p5.js"],
-	image: {
-		dir: "assets/images",
-	},
 });
