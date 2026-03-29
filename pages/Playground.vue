@@ -1,18 +1,9 @@
 <template>
   <div class="playground-page">
     <p class="intro-menu-page">
-      Explorations in data visualization, interaction design, and creative coding. This is where I prototype ideas and test boundaries.
+      Explorations in data visualization, interaction design, and creative coding. This is where I prototype and test ideas.
     </p>
     <div class="projects-grid">
-      <TheBaseCard
-        linkTo="/playground/three"
-        imageAlt="Three.js Experiments"
-        cardTitle="Three.js Experiments"
-        cardDescription="Exploring the possibilities of Three.js."
-        :cardHeight="0"
-        v-if="false"
-      />
-
       <TheBaseCard
         linkTo="/playground/radialMenu"
         imageAlt="Radial Menu"
@@ -21,18 +12,8 @@
         :cardHeight="0"
         :tags="['nuxt', 'vue', 'ui design', 'ux design', 'interactivity']"
       />
-
       <TheBaseCard
-        linkTo="/playground/p5"
-        imageAlt="p5.js Experiments"
-        cardTitle="p5.js Experiments"
-        cardDescription="Experimenting with p5.js to improve user experience by adding more interactivity."
-        :cardHeight="0"
-        :tags="['nuxt', 'vue', 'ui design', 'p5.js', 'ux design', 'interactivity']"
-      />
-
-      <TheBaseCard
-        linkTo="/playground/internetUsage"
+        linkTo="/playground/internet-usage"
         imageSrc="/img/playground/wifi.svg"
         imageAlt="The Power of the Internet"
         cardTitle="The Power of the Internet"
