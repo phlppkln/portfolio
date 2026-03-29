@@ -13,6 +13,7 @@
       <!-- Section 2: How I Work / My Approach -->
       <section class="about-section">
         <h2>How I Work</h2>
+        <p>My work sits at the intersection of intuitive, visually compelling design and human cognition. With a background in Human-Computer Interaction focused on information visualization, and hands-on experience as a frontend developer, I create digital experiences that are both meaningful and engaging.</p>
         <p class="todo-marker">TODO: How do you approach a new problem? What's your process? (mention design thinking, research-driven, bridging design and engineering)</p>
         <p class="todo-marker">TODO: What makes your approach different from a pure designer or a pure developer?</p>
       </section>

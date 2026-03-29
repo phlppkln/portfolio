@@ -1,8 +1,16 @@
 <template>
-  <div class="container">
-    <div class="row intro-menu-page">
-      Here you'll find a selection of projects that I've worked on over the
-      years.
+  <div class="projects-page">
+    <!-- Animated header -->
+    <div class="projects-header">
+      <ClientOnly>
+        <P5Background class="header-canvas" />
+      </ClientOnly>
+      <div class="header-content">
+        <h1>Projects</h1>
+        <p class="header-claim">
+          Human-computer interaction, information visualization, e-learning — research-driven work deployed in the real world.
+        </p>
+      </div>
     </div>
     <div class="projects-grid row">
       <div class="col-xl-3 col-md-5 col-sm-12" ref="cardReimaginingDesignRef">
