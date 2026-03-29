@@ -20,7 +20,7 @@
 <style scoped lang="scss">
 
 .footer {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
   display: flex;
   flex-direction: row;
   justify-content: space-evenly;
