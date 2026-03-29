@@ -12,7 +12,7 @@
         </p>
       </div>
     </div>
-    <div class="projects-grid row">
+    <div class="projects-grid row justify-content-center">
       <div class="col-xl-3 col-md-5 col-sm-12" ref="cardReimaginingDesignRef">
         <TheBaseCard
           linkTo="/projects/reimagining-design"
