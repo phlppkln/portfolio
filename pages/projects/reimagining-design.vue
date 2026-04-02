@@ -11,6 +11,10 @@
       timeRange="2021 – 2023"
     />
 
+    <p class="project-hook">
+      A Miro application and user study exploring whether the infinite canvas — the spatially open, zoomable environments found in tools like Miro and Figma — can host collaborative, data-driven interactive articles. Built as my master's thesis at TU Wien, it received the <em>Different Brilliant</em> award at the 2023 IConCMT conference.
+    </p>
+
     <!-- The Problem -->
     <section class="project-section">
       <h2>The Problem</h2>
@@ -159,6 +163,23 @@
         <p class="image-description">The semantic space made visible — clusters reveal patterns in how the group collectively perceives and categorises the images.</p>
       </div>
     </div>
+    <!-- Limitations -->
+    <section class="project-section">
+      <h2>Limitations</h2>
+      <p>
+        The user study had only eight participants — four facilitators, four respondents. The findings are directional rather than generalisable, and a larger study would be needed to validate the design principles more rigorously.
+      </p>
+      <p>
+        The refined prototype (the semantic clustering application) was designed but never implemented or evaluated. Chapter 7 of the thesis is a concept, not a finished artefact. The findings about Gamestorming and GloVe-based clustering remain untested in practice.
+      </p>
+      <p>
+        All findings are grounded in Miro specifically. It is not clear which results are properties of the infinite canvas as a medium and which are artefacts of Miro's particular UI conventions and constraints.
+      </p>
+      <p>
+        The NLP approach (GloVe static word vectors) was already dated at the time of writing. Transformer-based sentence embeddings would produce more accurate semantic similarity, especially for short, ambiguous sticky note text.
+      </p>
+    </section>
+
     <h2>Awards</h2>
     <ul>
       <li>
@@ -179,13 +200,15 @@
     </ul>
 
     <h2>Tools and Languages</h2>
-    <ul>
-      <li>Miro Web SDK &amp; REST API</li>
-      <li>React | Next.js</li>
-      <li>TypeScript</li>
-      <li>D3.js</li>
-      <li>GloVe (word vectors)</li>
-    </ul>
+    <div class="tags">
+      <span class="tag">Miro Web SDK</span>
+      <span class="tag">Miro REST API</span>
+      <span class="tag">React</span>
+      <span class="tag">Next.js</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">D3.js</span>
+      <span class="tag">GloVe</span>
+    </div>
 
     <h2>Links and Resources</h2>
     <div class="row">
@@ -200,7 +223,8 @@
         >GitHub Repository</a
       >
     </div>
-    <h2>References</h2>
+    <details class="references-collapsible">
+      <summary>References</summary>
     <ul>
       <li>
         Bret, V. (2011). Explorable explanations. Retrieved April 27, 2022, from
@@ -258,6 +282,7 @@
         >
       </li>
     </ul>
+    </details>
   </div>
 </template>
 
@@ -267,6 +292,52 @@
 <style scoped lang="scss">
 .project-section {
   margin: 2.5rem 0;
+}
+
+.project-hook {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: $text-secondary;
+  margin: 1.5rem 0 2.5rem;
+  border-left: 3px solid $primary;
+  padding-left: 1rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  background-color: $background-darker;
+  border: 1px solid $border;
+  color: $text-primary;
+}
+
+.references-collapsible {
+  margin: 2rem 0;
+
+  summary {
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    user-select: none;
+    padding: 0.25rem 0;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  ul {
+    margin-top: 1rem;
+  }
 }
 
 .image-gallery-container {
