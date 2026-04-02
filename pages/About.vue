@@ -1,5 +1,10 @@
 <template>
   <div class="about-page">
+    <div class="about-header">
+      <ClientOnly>
+        <P5Background class="header-canvas" />
+      </ClientOnly>
+    </div>
     <div class="about-content">
       <h1>Hi, I'm Philipp.</h1>
 
@@ -70,13 +75,22 @@
 <script setup lang="ts"></script>
 
 <style scoped lang="scss">
-.about-page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.about-header {
+  position: relative;
+  overflow: hidden;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1rem 0;
 }
 
 .about-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
   display: flex;
   flex-direction: column;
   gap: 0;

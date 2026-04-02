@@ -1,10 +1,9 @@
 <template>
   <div class="projects-page">
-    <!-- Animated header -->
-    <div class="projects-header">
       <ClientOnly>
         <P5Background class="header-canvas" />
       </ClientOnly>
+    <div class="projects-header">
       <div class="header-content">
         <h1>Projects</h1>
         <p class="header-claim">
@@ -12,7 +11,7 @@
         </p>
       </div>
     </div>
-    <div class="projects-grid row justify-content-center">
+    <div class="row justify-content-center">
       <div class="col-xl-3 col-md-5 col-sm-12" ref="cardReimaginingDesignRef">
         <TheBaseCard
           linkTo="/projects/reimagining-design"
@@ -35,8 +34,8 @@
           :tags="['design thinking', 'vue.js', 'e-learning']"
           :cardHeight="cardMaxHeight"
         />
-      </div>
-    </div> 
+    </div>
+    </div>
   </div>
 </template>
 
@@ -44,7 +43,6 @@
 import { onMounted, ref } from "vue";
 
 const cardOSARef = ref(null);
-const cardSeeMoreRef = ref(null);
 const cardReimaginingDesignRef = ref(null);
 
 const cardMaxHeight = ref(0);
@@ -79,4 +77,23 @@ const getCardMaxHeight = () => {
 </script>
 
 <style scoped lang="scss">
+.projects-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  background-color: $background;
+}
+
+.projects-header {
+  position: relative;
+  overflow: hidden;
+}
+
+.header-content{
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
 </style>
