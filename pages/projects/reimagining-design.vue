@@ -2,7 +2,7 @@
   <div class="container">
     <h1>Reimagining Design</h1>
     <div class="h1-subtitle">
-      Exploring the Potential of the Infinite Canvas for the Design of
+      Exploring the Potential of the Infinite Canvas for Collaborative
       Interactive Articles
     </div>
 
@@ -30,60 +30,133 @@
       </ul>
     </section>
 
-    <!-- My Approach -->
+    <!-- Approach -->
     <section class="project-section">
-      <h2>My Approach</h2>
+      <h2>Approach</h2>
       <p>
-        I used a human-centered design study methodology, iterating through literature review, prototype design, deployment, and evaluation. The chosen environment was Miro — a production-grade infinite canvas used by real teams — rather than a controlled lab setup. This grounded the work in realistic constraints from the start.
+        I followed a design study methodology (Sedlmair et al., 2012), iterating through literature review, canvas exploration, prototype design, user study, and a refined concept. The chosen environment was Miro — a production-grade infinite canvas used by real teams — rather than a controlled lab setup. This grounded the work in realistic constraints from the start.
       </p>
       <p>
-        Group activities that focus on insight generation and idea formation were identified as the target domain, connecting the infinite canvas to a concrete, valuable use case. I built an application in Miro, then ran a thinking-aloud user study with semi-structured interviews to surface both surface-level usability issues and deeper patterns in how people navigate, annotate, and collaborate.
+        Group activities focusing on insight generation and idea formation were identified as the target domain. The infinite canvas was analyzed through the lens of Visual Analytics: a Miro board acts as a <em>visual database</em> where board items (sticky notes, shapes, connectors, frames) are data entities and their spatial relationships encode meaning. Panels and modals embedded via the Miro Web SDK function as the analytics system, enabling bi-directional data flow between the board and D3-powered visualizations.
       </p>
     </section>
 
     <div class="row image-gallery-container">
       <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/app_flow.jpg" alt="Application flow diagram" />
+        <NuxtImg class="image" src="/img/projects/reimagining-design/miro_va_system_updated.jpg" alt="Miro as a visual analytics system" />
+        <p class="image-description">The Miro board as a visual database: board items are data entities, panels and modals expose them to D3 visualizations.</p>
       </div>
       <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/miro_va_system_updated.jpg" alt="Visual analytics system in Miro" />
+        <NuxtImg class="image" src="/img/projects/reimagining-design/infinite_canvas_3d-space.png" alt="Three-dimensional infinite canvas space" />
+        <p class="image-description">The infinite canvas is conceptually a three-dimensional space — x, y position and zoom level each carry meaning for content organisation.</p>
       </div>
     </div>
+
+    <!-- The Application: Dig Deeper -->
+    <section class="project-section">
+      <h2>The Application: Dig Deeper</h2>
+      <p>
+        The first prototype is a Miro application called <strong>Dig Deeper</strong>. It is built with the Miro Web SDK, React, and D3.js, and is designed around two distinct roles: <strong>facilitators</strong> (who set up and guide the session) and <strong>respondents</strong> (who contribute answers).
+      </p>
+      <p>
+        Facilitators use the app to create two-dimensional <em>input planes</em> — frames on the Miro board with labelled axes representing a question. Respondents place sticky notes on these planes to answer. The spatial position encodes nuance: instead of choosing a single answer, participants can position a response anywhere along two continuous scales simultaneously.
+      </p>
+      <p>
+        Once responses are collected, the facilitator triggers a heatmap visualization inside a Miro modal. D3 reads the sticky note positions directly from the board, aggregates them into a spatial density map, and renders the result — giving a quick holistic overview of how a group collectively answered each question. A granularity control lets facilitators adjust the resolution of the heatmap to reveal coarser or finer patterns.
+      </p>
+    </section>
+
+    <div class="row image-gallery-container">
+      <div class="col-md-6 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/app_flow.jpg" alt="Application flow" />
+        <p class="image-description">The full app lifecycle from session setup through participant input to facilitator insight generation.</p>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/app_lifecycle.jpg" alt="App lifecycle states" />
+        <p class="image-description">Application lifecycle transitions: facilitator configures input planes, respondents fill them, facilitator generates a visualization.</p>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/dig-deeper_planes.png" alt="Input planes on the Miro board" />
+        <p class="image-description">Two-dimensional input planes on the board — each frame is a question with labelled axes. Respondents position sticky note answers anywhere on the surface.</p>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/data_flow.jpg" alt="Data flow diagram" />
+        <p class="image-description">Bidirectional data flow: sticky note positions are read from the board, processed, and rendered as a D3 heatmap inside a Miro modal.</p>
+      </div>
+    </div>
+
+    <div class="row image-gallery-container">
+      <div class="col-md-6 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/prototype_heatmap_granularity7.png" alt="Heatmap visualization" />
+        <p class="image-description">The D3 heatmap visualization of a completed interview. Granularity is adjustable to shift between a broad overview and fine-grained clusters.</p>
+      </div>
+      <div class="col-md-6 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/prototype_heatmap_hover.jpg" alt="Heatmap hover interaction" />
+        <p class="image-description">Details-on-demand: hovering a heatmap cell reveals the underlying sticky note content, connecting the aggregate view back to individual responses.</p>
+      </div>
+      <div class="col-md-12 col-sm-12">
+        <NuxtImg class="image" src="/img/projects/reimagining-design/prototype_scenario_visualization.png" alt="Full scenario visualization" />
+        <p class="image-description">A completed session: input planes with placed sticky notes on the left, the generated heatmap overview on the right.</p>
+      </div>
+    </div>
+
+    <!-- User Study -->
+    <section class="project-section">
+      <h2>User Study</h2>
+      <p>
+        A thinking-aloud user study with semi-structured interviews was conducted with eight participants split across the two roles: four facilitators (questioners) and four respondents. Sessions were held both remotely and in person, as the app installation in Miro's development mode proved too complex for remote self-setup.
+      </p>
+      <p>
+        Two distinct answering strategies emerged among respondents. One group wrote their text answers first and then placed them on the input plane — tending to gravitate toward the extremes of each axis. The other group used the plane itself as inspiration, letting the axes prompt new answers they hadn’t considered, and produced a more distributed, nuanced set of responses. One participant noted they “felt like something is missing in the middle” and added an answer to fill the gap.
+      </p>
+      <p>
+        Participants appreciated the spatial input format: the two-dimensional positioning gave them a sense of ownership over their answers and made the process feel more engaging than a standard form. However, the unconstrained nature of the infinite canvas also revealed design challenges — the endless space allowed multiple ways to complete the same task, making it difficult to ensure consistent data encoding across participants.
+      </p>
+    </section>
 
     <!-- Key Findings -->
     <section class="project-section">
       <h2>Key Findings</h2>
       <p>
-        The infinite canvas provides an immersive virtual space — but collaborative artifact design introduces real challenges. The most important distinction that emerged was between <em>shared artifacts</em> (things the whole group builds together) and <em>individual artifacts</em> (things each person contributes separately). Designing these two types requires fundamentally different spatial and interaction strategies.
+        The infinite canvas provides an immersive virtual space — but collaborative artifact design introduces real challenges. The most critical distinction that emerged was between <em>shared artifacts</em> (built collectively) and <em>individual artifacts</em> (each person contributes separately). These require fundamentally different spatial and interaction strategies.
       </p>
       <p>
-        Two distinct user roles crystallized: <strong>facilitators</strong> who set up the space and guide group activities, and <strong>participants</strong> who contribute ideas and explore content. Treating both roles the same in the interface design was one of the original failure modes.
+        Two distinct user roles are essential for this kind of system: <strong>facilitators</strong> who structure the space and guide group activities, and <strong>participants</strong> who contribute ideas and explore content. Conflating these roles in the interface design was one of the key failure modes of the first prototype.
       </p>
       <p>
-        For inexperienced users, the openness of the infinite canvas was a barrier. Too much freedom created navigation anxiety. Applying Gestalt laws — proximity, continuation, similarity — to spatial organization proved critical for making the canvas readable without imposing traditional page structure.
+        For inexperienced users, the openness of the infinite canvas was a barrier — too much freedom created navigation anxiety and inconsistent data entry. Applying Gestalt principles (proximity, similarity, common region, continuity) to spatial organisation proved critical for making the canvas readable without imposing a traditional page structure.
+      </p>
+      <p>
+        Axis labels on input planes significantly influenced participant responses. The choice of labels is not neutral — it shapes the distribution of answers. This needs to be considered carefully in study design.
       </p>
     </section>
 
-    <!-- Semantic Clustering -->
+    <!-- Semantic Clustering & Refined Prototype -->
     <section class="project-section">
-      <h2>Semantic Space &amp; Future Directions</h2>
+      <h2>Refined Prototype: Semantic Space</h2>
       <p>
-        The refined application combines semantic similarity (word2vec) with Gamestorming as a framework for goal-driven collaboration. Participants annotate images in Miro, creating a semantic space from their language. That semantic space is then used to cluster images based on meaning — surfacing patterns in how people perceive and group information.
+        The user study surfaced a clear direction: participants wanted to explore the <em>meaning</em> in their collective responses, not only see their spatial distribution. The first prototype lacked semantic awareness — it only knew where sticky notes were placed, not what they said.
+      </p>
+      <p>
+        The refined application addresses this. It introduces <strong>Gamestorming</strong> as a framework for goal-driven collaboration: a facilitator guides a group through structured creative activities with a defined opening, exploration, and closing phase. Participants annotate a shared set of images with sticky notes, building a semantic space from their language. GloVe word vectors are then used to compute semantic similarity between notes, and images are clustered on the board based on meaning — surfacing patterns no individual participant entered alone.
+      </p>
+      <p>
+        This shift — from asynchronous individual input to synchronous shared artifacts — also changes the collaboration model. Participants now see each other’s annotations in real time as the semantic structure of the board emerges live.
       </p>
     </section>
 
     <div class="row image-gallery-container">
       <div class="col-md-6 col-sm-12">
         <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_finished_notes.png" alt="Participants annotating images" />
-        <p class="image-description">Participants annotate images, creating a semantic space from their language.</p>
+        <p class="image-description">Participants annotate a shared set of images with sticky notes, building a semantic space from their language.</p>
       </div>
       <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_start_clustering.png" alt="Semantic clustering view" />
-        <p class="image-description">Notes are used to cluster images by semantic similarity — groups find clusters together or individually.</p>
+        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_start_clustering.png" alt="Semantic clustering begins" />
+        <p class="image-description">GloVe word vectors compute semantic similarity between notes. The app initiates clustering — images begin to reorganise by meaning.</p>
       </div>
       <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_finished_clustering.png" alt="Completed clustering" />
-        <p class="image-description">The semantic space becomes explorable — revealing patterns no individual participant entered alone.</p>
+        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_finished_clustering.png" alt="Completed semantic clustering" />
+        <p class="image-description">The semantic space made visible — clusters reveal patterns in how the group collectively perceives and categorises the images.</p>
       </div>
     </div>
     <h2>Awards</h2>
@@ -92,10 +165,9 @@
         <a
           href="https://www.fhstp.ac.at/de/newsroom/news/internationale-fachtagung-zur-medientechnik"
           target="_blank"
-          >5. International Conference on Creative\Media/Technologies
-          (IConCMT)</a
+          >5th International Conference on Creative\Media/Technologies (IConCMT)</a
         >
-        2023 (German)
+        2023
         <ul>
           <li>
             <strong>Different Brilliant:</strong> Award for theses that
@@ -108,11 +180,11 @@
 
     <h2>Tools and Languages</h2>
     <ul>
-      <li>Miro</li>
-      <li>React | Next</li>
-      <li>Typescript</li>
+      <li>Miro Web SDK &amp; REST API</li>
+      <li>React | Next.js</li>
+      <li>TypeScript</li>
       <li>D3.js</li>
-      <li>VS Code</li>
+      <li>GloVe (word vectors)</li>
     </ul>
 
     <h2>Links and Resources</h2>
@@ -137,13 +209,13 @@
         >
       </li>
       <li>
-        Gray, D., Brown, S., & Macanufo, J. (2010). Gamestorming: A playbook for
+        Gray, D., Brown, S., &amp; Macanufo, J. (2010). Gamestorming: A playbook for
         innovators, rulebreakers, and changemakers. O’Reilly Media, Inc.
       </li>
       <li>
-        Heer, J., Van Ham, F., Carpendale, S., Weaver, C., & Isenberg, P.
+        Heer, J., Van Ham, F., Carpendale, S., Weaver, C., &amp; Isenberg, P.
         (2008). Creation and collaboration: Engaging new audiences for
-        information visualization. In A. Kerren,J. T. Stasko, J.-D. Fekete, & C.
+        information visualization. In A. Kerren, J. T. Stasko, J.-D. Fekete, &amp; C.
         North (Eds.), Information visualization (pp. 92–133). Springer Berlin
         Heidelberg.
         <a href="https://doi.org/10.1007/978-3-540-70956-5_5" target="_blank"
@@ -151,26 +223,17 @@
         >
       </li>
       <li>
-        Hohman, F., Conlen, M., Heer, J., & Chau, D. H. (2020). Communicating
+        Hohman, F., Conlen, M., Heer, J., &amp; Chau, D. H. (2020). Communicating
         with Interactive Articles. Distill.
         <a href="https://doi.org/10.23915/distill.00028" target="_blank"
           >https://doi.org/10.23915/distill.00028</a
         >
       </li>
       <li>
-        Johnson, J. (2021). Reading is unnatural. In Designing with the mind in
-        mind (pp. 79–101). Elsevier.
-        <a
-          href="https://doi.org/10.1016/B978-0-12-818202-4.00006-4"
-          target="_blank"
-          >https://doi.org/10.1016/B978-0-12-818202-4.00006-4</a
-        >
-      </li>
-      <li>
         McCloud, S. (2000). Reinventing comics. William Morrow Paperbacks.
       </li>
       <li>
-        Pennington, J., Socher, R., & Manning, C. (2014). Glove: Global vectors
+        Pennington, J., Socher, R., &amp; Manning, C. (2014). GloVe: Global vectors
         for word representation. Proceedings of the 2014 Conference on Empirical
         Methods in Natural Language Processing (EMNLP), 1532–1543.
         <a href="https://doi.org/10.3115/v1/D14-1162" target="_blank"
@@ -178,7 +241,7 @@
         >
       </li>
       <li>
-        Sedlmair, M., Meyer, M., & Munzner, T. (2012). Design study methodology:
+        Sedlmair, M., Meyer, M., &amp; Munzner, T. (2012). Design study methodology:
         Reflections from the trenches and the stacks. IEEE Transactions on
         Visualization and Computer Graphics, 18(12), 2431–2440.
         <a href="https://doi.org/10.1109/TVCG.2012.213" target="_blank"
