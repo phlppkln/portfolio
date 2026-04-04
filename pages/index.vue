@@ -5,9 +5,9 @@
     </ClientOnly>
     <div class="hero-content">
       <h1 ref="nameRef" class="hero-name">Philipp Klein</h1>
-      <h2 ref="titleRef" class="hero-title"> UX & Design Engineer</h2>
-      <p ref="subtitleRef" class="hero-subtitle">Information Visualization &amp; Interactive Systems</p>
-      <p ref="taglineRef" class="hero-tagline">I design and build interactive systems that help people understand complex information.</p>
+      <h2 ref="titleRef" class="hero-title">UX &amp; Design Engineer</h2>
+      <p ref="subtitleRef" class="hero-subtitle">Information Visualization · Interactive Systems · Human-Centered Design</p>
+      <p ref="taglineRef" class="hero-tagline">I combine UX strategy, frontend engineering, and information visualization to reduce cognitive load and empower people to explore complex data on their own terms — fostering curiosity, self-reflection, and informed decision-making.</p>
       <div ref="ctasRef" class="hero-ctas">
         <NuxtLink to="/projects" class="cta-button primary">View Projects</NuxtLink>
         <NuxtLink to="/about" class="cta-button secondary">About</NuxtLink>
