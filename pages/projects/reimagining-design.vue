@@ -322,23 +322,66 @@ a shared goal within a clearly outlined framework.
     <!-- Limitations -->
     <section class="project-section">
       <h2>Limitations and Future Work</h2>
+      <p>
+        Both prototypes pointed toward clear limitations — and equally clear opportunities. The first prototype exposed
+        real friction in the facilitator setup experience: configuring input planes on an open canvas without clear
+        guidance created confusion, and the interface for structuring the design space needs significant refinement
+        before it could be handed to unfamiliar users. The second prototype, while conceptually advanced and showing
+        early promising results for semantic clustering, still requires work on the technical implementation — in
+        particular, how clustering of semantic information is applied and represented <em>on</em> the Miro board itself.
+      </p>
+
+      <p>The thesis also surfaces several directions that remain open for future exploration:</p>
+
+      <div class="future-directions">
+        <div class="future-direction">
+          <h3>Spatial Information</h3>
+          <p>The infinite canvas encodes meaning through the location and size of elements. Further research could
+            explore how spatial encodings can be leveraged more deliberately to enhance communication and interaction
+            design.</p>
+        </div>
+        <div class="future-direction">
+          <h3>Semantic Information</h3>
+          <p>Words, annotations, and tags on the canvas form a latent semantic layer. Extracting and structuring this
+            information could unlock novel collaborative applications beyond what sticky-note clustering currently
+            enables.</p>
+        </div>
+        <div class="future-direction">
+          <h3>Volume Visualization</h3>
+          <p>The infinite canvas is inherently multidimensional — content can overlap, nest, and layer. This overlap
+            with volume visualization techniques is largely unexplored territory for data-driven interactive articles.
+          </p>
+        </div>
+        <div class="future-direction">
+          <h3>Overview Visualization</h3>
+          <p>Embedding traditional information visualization libraries within a Miro board could provide macro-level
+            overviews of participant behavior and perspective — treating the board as a queryable visual database.</p>
+        </div>
+        <div class="future-direction">
+          <h3>Gamestorming</h3>
+          <p>Structured group activities and gamified frameworks introduce shared goals into open-ended canvas
+            collaboration. Integrating gamestorming techniques could make the facilitation challenge more tractable.
+          </p>
+        </div>
+        <div class="future-direction">
+          <h3>Collaborative Storytelling</h3>
+          <p>Narrative techniques and shared story structures could be woven into interactive articles on the canvas,
+            creating more compelling and emotionally engaging participant experiences.</p>
+        </div>
+      </div>
     </section>
 
     <h2>Awards</h2>
-    <ul>
-      <li>
-        <a href="https://www.fhstp.ac.at/de/newsroom/news/internationale-fachtagung-zur-medientechnik"
-          target="_blank">5th International Conference on Creative\Media/Technologies (IConCMT)</a>
-        2023
-        <ul>
-          <li>
-            <strong>Different Brilliant:</strong> Award for theses that
-            represent best-practice approaches to applied and artistic research
-            projects in the field of media, design and media creation.
-          </li>
-        </ul>
-      </li>
-    </ul>
+      <a href="https://www.fhstp.ac.at/de/newsroom/news/internationale-fachtagung-zur-medientechnik"
+        target="_blank">5th International Conference on Creative\Media/Technologies (IConCMT)
+      2023</a>
+      <ul>
+        <li>
+          <strong>Different Brilliant:</strong> Award for theses that
+          represent best-practice approaches to applied and artistic research
+          projects in the field of media, design and media creation.
+        </li>
+      </ul>
 
     <h2>Tools and Languages</h2>
     <div class="tags">
@@ -766,6 +809,40 @@ const currentStep = computed(
   font-size: 0.95rem;
   background: $background-darker;
   border-radius: 0 0.4rem 0.4rem 0;
+}
+
+// --- Future directions grid ---
+.future-directions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.future-direction {
+  border: 1px solid $border;
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: $background-darker;
+
+  h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $primary;
+    margin: 0 0 0.4rem;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: $text-secondary;
+    margin: 0;
+  }
 }
 
 // --- Expandable insight callout ---
