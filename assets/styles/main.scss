@@ -31,16 +31,21 @@ h1 {
 h2 {
   color: $secondary !important;
   font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem !important;
   padding-top: 2rem !important;
 }
 
 h3 {
   color: $secondary !important;
   font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem !important;
+
 }
 
 h4 {
   font-family: "Space Grotesk", sans-serif;
+  color: $secondary !important;
+  font-size: 1.2rem !important;
 }
 
 p {

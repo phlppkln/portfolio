@@ -155,7 +155,7 @@
 
     <!-- Phase 1: Set Up -->
     <section class="project-section phase-section">
-      <h3 class="phase-heading"><span class="phase-num">1</span> Set Up</h3>
+      <h4 class="phase-heading"><span class="phase-num">1</span> Set Up</h4>
       <div class="phase-layout">
         <NuxtImg class="phase-image" src="/img/projects/reimagining-design/prototype_scenario_finished_setup.png"
           alt="Two-dimensional input planes on the Miro board" />
@@ -170,7 +170,7 @@
 
     <!-- Phase 2: Respond -->
     <section class="project-section phase-section">
-      <h3 class="phase-heading"><span class="phase-num">2</span> Respond</h3>
+      <h4 class="phase-heading"><span class="phase-num">2</span> Respond</h4>
       <div class="phase-layout">
         <NuxtImg class="phase-image" src="/img/projects/reimagining-design/prototype_scenario_filled_input_plane.png"
           alt="Application workflow overview" />
@@ -187,7 +187,7 @@ two example answers (text1 and text2) are present on the input plane
 
     <!-- Phase 3: Analyze -->
     <section class="project-section phase-section">
-      <h3 class="phase-heading"><span class="phase-num">3</span> Analyze</h3>
+      <h4 class="phase-heading"><span class="phase-num">3</span> Analyze</h4>
       <p>
         Once responses are collected, the facilitator triggers a D3-powered heatmap inside a Miro modal. Sticky note
         positions are aggregated into a density map — the group's collective perspective made visible at a glance. A
@@ -391,7 +391,7 @@ a shared goal within a clearly outlined framework.
     </section>
 
     <section class="project-section phase-section">
-      <h3 class="phase-heading"><span class="phase-num">1</span> Annotating Images</h3>
+      <h4 class="phase-heading"><span class="phase-num">1</span> Annotating Images</h4>
       <div class="phase-layout">
         <NuxtImg class="phase-image" src="/img/projects/reimagining-design/refined_prototype_design_finished_notes.png"
           alt="Participants annotating images" />
@@ -400,7 +400,7 @@ a shared goal within a clearly outlined framework.
     </section>
 
     <section class="project-section phase-section">
-      <h3 class="phase-heading"><span class="phase-num">2</span> Clustering by Association</h3>
+      <h4 class="phase-heading"><span class="phase-num">2</span> Clustering by Association</h4>
       <div class="phase-layout">
         <NuxtImg class="phase-image" src="/img/projects/reimagining-design/refined_prototype_design_start_clustering.png"
           alt="Semantic clustering begins" />
@@ -409,7 +409,7 @@ a shared goal within a clearly outlined framework.
     </section>
 
     <section class="project-section phase-section">
-      <h3 class="phase-heading"><span class="phase-num">3</span> Game Over</h3>
+      <h4 class="phase-heading"><span class="phase-num">3</span> Game Over</h4>
       <div class="phase-layout">
         <NuxtImg class="phase-image" src="/img/projects/reimagining-design/refined_prototype_design_finished_clustering.png"
           alt="Completed semantic clustering" />
@@ -458,36 +458,36 @@ a shared goal within a clearly outlined framework.
 
       <div class="future-directions">
         <div class="future-direction">
-          <h3>Spatial Information</h3>
+          <h4>Spatial Information</h4>
           <p>The infinite canvas encodes meaning through the location and size of elements. Further research could
             explore how spatial encodings can be leveraged more deliberately to enhance communication and interaction
             design.</p>
         </div>
         <div class="future-direction">
-          <h3>Semantic Information</h3>
+          <h4>Semantic Information</h4>
           <p>Words, annotations, and tags on the canvas form a latent semantic layer. Extracting and structuring this
             information could unlock novel collaborative applications beyond what sticky-note clustering currently
             enables.</p>
         </div>
         <div class="future-direction">
-          <h3>Volume Visualization</h3>
+          <h4>Volume Visualization</h4>
           <p>The infinite canvas is inherently multidimensional — content can overlap, nest, and layer. This overlap
             with volume visualization techniques is largely unexplored territory for data-driven interactive articles.
           </p>
         </div>
         <div class="future-direction">
-          <h3>Overview Visualization</h3>
+          <h4>Overview Visualization</h4>
           <p>Embedding traditional information visualization libraries within a Miro board could provide macro-level
             overviews of participant behavior and perspective — treating the board as a queryable visual database.</p>
         </div>
         <div class="future-direction">
-          <h3>Gamestorming</h3>
+          <h4>Gamestorming</h4>
           <p>Structured group activities and gamified frameworks introduce shared goals into open-ended canvas
             collaboration. Integrating gamestorming techniques could make the facilitation challenge more tractable.
           </p>
         </div>
         <div class="future-direction">
-          <h3>Collaborative Storytelling</h3>
+          <h4>Collaborative Storytelling</h4>
           <p>Narrative techniques and shared story structures could be woven into interactive articles on the canvas,
             creating more compelling and emotionally engaging participant experiences.</p>
         </div>
@@ -1493,7 +1493,7 @@ watch(granularity, renderHeatmaps)
   padding: 1rem 1.25rem;
   background: $background-darker;
 
-  h3 {
+  h4 {
     font-size: 0.95rem;
     font-weight: 700;
     color: $primary;
