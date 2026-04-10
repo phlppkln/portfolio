@@ -3,21 +3,22 @@
     <canvas ref="canvasRef" class="p5-background" />
 
     <!-- Always-visible stats (top-left) -->
-    <DebugStats :particle-count="particleCount" :connection-count="connectionCount" />
-
-    <!-- Standalone chart — desktop only, below stats -->
-    <div class="chart-standalone">
-      <DebugChart :distribution="connDistribution" />
+    <div class="top-left-bar">
+      <DebugStats :particle-count="particleCount" :connection-count="connectionCount" />
     </div>
 
-    <!-- Settings drawer (right side) -->
+    <!-- Standalone chart + settings button — desktop only, below stats -->
+    <div class="chart-standalone">
+      <DebugChart :distribution="connDistribution" />
+      <button class="debug-toggle" @click.stop="debugVisible = !debugVisible">Settings</button>
+    </div>
+
+    <!-- Settings drawer (left side) -->
     <Transition name="debug-fade">
-      <div v-if="debugVisible" class="debug-panel">
+      <div v-if="debugVisible" ref="panelRef" class="debug-panel" @click.stop>
         <DebugPanel :distribution="connDistribution" />
       </div>
     </Transition>
-
-    <button class="debug-toggle" @click="debugVisible = !debugVisible" title="Toggle debug panel">⚙</button>
   </div>
 </template>
 
@@ -29,6 +30,7 @@ import DebugPanel from "./p5/DebugPanel.vue";
 import DebugStats from "./p5/DebugStats.vue";
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
+const panelRef = ref<HTMLElement | null>(null);
 
 const props = defineProps<{
   contentRefs?: HTMLElement[];
@@ -36,6 +38,12 @@ const props = defineProps<{
 
 let animationId: number | null = null;
 const debugVisible = ref(false);
+
+const onClickOutside = (e: MouseEvent) => {
+  if (debugVisible.value && panelRef.value && !panelRef.value.contains(e.target as Node)) {
+    debugVisible.value = false;
+  }
+};
 const particleCount = ref(0);
 const connectionCount = ref(0);
 const connDistribution = shallowRef<number[]>([]);
@@ -211,6 +219,7 @@ onMounted(() => {
   const resizeObserver = new ResizeObserver(() => { resize(); initParticles(); });
   window.addEventListener("mousemove", onMouseMove);
   window.addEventListener("mouseleave", onMouseLeave);
+  document.addEventListener("click", onClickOutside);
   resizeObserver.observe(canvas);
   resize(); initParticles(); draw();
 
@@ -218,6 +227,7 @@ onMounted(() => {
     if (animationId !== null) cancelAnimationFrame(animationId);
     window.removeEventListener("mousemove", onMouseMove);
     window.removeEventListener("mouseleave", onMouseLeave);
+    document.removeEventListener("click", onClickOutside);
     resizeObserver.disconnect();
   });
 });
@@ -238,11 +248,26 @@ onMounted(() => {
   pointer-events: none;
 }
 
+.top-left-bar {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
 .chart-standalone {
   position: absolute;
   top: 42px;
   left: 8px;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   pointer-events: none;
 }
 
@@ -251,28 +276,22 @@ onMounted(() => {
 }
 
 .debug-toggle {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 10;
   pointer-events: auto;
   background: rgba(250, 250, 250, 0.85);
   border: 1px solid #0a6b64;
   border-radius: 6px;
-  padding: 4px 6px;
-  font-size: 30px;
-  line-height: 1;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: monospace;
+  line-height: 1.4;
   cursor: pointer;
   color: #0a6b64;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .debug-panel {
   position: absolute;
-  top: 42px;
-  right: 8px;
+  top: 182px;
+  left: 8px;
   z-index: 10;
   pointer-events: auto;
   width: 280px;

@@ -14,11 +14,6 @@ defineProps<{
 
 <style scoped>
 .debug-stats {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 10;
-  pointer-events: none;
   background: rgba(250, 250, 250, 0.85);
   border: 1px solid #0a6b64;
   border-radius: 4px;
