@@ -44,6 +44,16 @@
             :tags="['ai-assisted development', 'github copilot', 'nuxt', 'vue', 'meta']"
           />
         </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+          <TheBaseCard
+            linkTo="/playground/gaussian-blur"
+            imageAlt="Gaussian Blur"
+            cardTitle="Gaussian Blur"
+            cardDescription="Visualizing Gaussian-blurred density distributions as interactive heatmaps. Sparse 100×100 grids with Gaussian-decayed clusters, rendered with D3."
+            :cardHeight="0"
+            :tags="['d3', 'nuxt', 'data visualization', 'heatmap', 'gaussian']"
+          />
+        </div>
       </div>
     </div>
   </div>
