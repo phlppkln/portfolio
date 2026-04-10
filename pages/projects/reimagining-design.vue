@@ -9,8 +9,7 @@
     <p class="project-meta">TU Wien &middot; Master's Thesis &middot; 2023</p>
 
     <p class="project-hook">
-      A Miro application and user study exploring whether the infinite canvas — the spatially open, zoomable
-      environments found in tools like Miro and Figma — can host collaborative, data-driven interactive articles. Built
+      A Miro application and user study exploring how the infinite canvas and collaborative, data-driven interactive articles can be combined to foster insight generation. Built
       as my master's thesis at TU Wien, it received the <em>Different Brilliant</em> award at the 2023 IConCMT
       conference.
     </p>
@@ -18,6 +17,11 @@
     <!-- Background -->
     <section class="project-section">
       <h2>Background</h2>
+      <p>
+        Interactive Articles use interactivity to turn passive reading into active exploration — letting people engage with information rather than just consume it.
+        The infinite canvas, popularised by tools like Miro and Figma, extends this idea by replacing the fixed scroll of a page with an open, spatially organised environment.
+        This thesis sits at the intersection of these two concepts.
+      </p>
       <details class="background-collapsible">
         <summary>
           <span class="bg-summary-title">Interactive Articles</span>
@@ -32,11 +36,10 @@
           <p>
             Artifacts such as explorable explanations, explorable visualizations, and interactive
             non-fiction emerged to highlight the importance of letting readers actively engage with information. Hohman et al. 
-            coined <strong>Interactive Articles (IA)</strong> as a
-            comprehensive umbrella term for these diverse artifacts that emphasize interactivity to showcase and engage
+            introduced <strong>Interactive Articles (IA)</strong> as an umbrella term for these different scenarios that emphasizes interactivity to showcase and engage
             with information.
           </p>
-          <p>Hohman et al. identified five affordances that characterise IA:</p>
+          <p>Hereby, Hohman et al. identified five affordances that characterise IA:</p>
           <ol class="affordances-list">
             <li><strong>Connecting People and Data</strong></li>
             <li><strong>Making Systems Playful</strong></li>
@@ -75,7 +78,7 @@
             virtual design space.
           </p>
           <p>
-            Today the infinite canvas is a common substrate for creative collaboration. Yet its opportunities and
+            Today the infinite canvas is a common tool for creative collaboration. However, its opportunities and
             limitations specifically for <em>interactive, data-driven articles</em> — the intersection this thesis
             explores — had not been examined before.
           </p>
@@ -89,7 +92,7 @@
       <figure class="float-right">
         <NuxtImg src="/img/projects/reimagining-design/infinite_canvas_3d-space.png"
           alt="The infinite canvas as a three-dimensional space" />
-        <figcaption>The infinite canvas is conceptually three-dimensional — x, y, and zoom level each carry meaning for
+        <figcaption>The infinite canvas is conceptually three-dimensional where x, y, and zoom level each carry meaning for
           spatial organisation.</figcaption>
       </figure>
       <p>
@@ -121,8 +124,8 @@
       <figure class="float-right">
         <NuxtImg src="/img/projects/reimagining-design/miro_va_system_updated.jpg"
           alt="Miro as a visual analytics system" />
-        <figcaption>The Miro board as a visual database: board items are data entities, modals and panels expose them to
-          D3 visualizations via a bi-directional data flow.</figcaption>
+        <figcaption>The Miro board as a visual database: board items are data entities, modals and panels integrate D3 visualization that connect to 
+          the content on the board. This allows to visualize data through a bi-directional data flow.</figcaption>
       </figure>
       <p>
         I followed a design study methodology (Sedlmair et al., 2012), iterating through literature review, canvas
@@ -150,28 +153,63 @@
       </p>
     </section>
 
-    <!-- Interactive: step-through of the three app phases -->
-    <div class="workflow-steps" role="region" aria-label="App walkthrough">
-      <div class="step-tabs" role="tablist">
-        <button v-for="(step, i) in workflowSteps" :key="i" :class="['step-tab', { active: activeStep === i }]"
-          @click="activeStep = i" role="tab" :aria-selected="activeStep === i">
-          <span class="step-num">{{ i + 1 }}</span>
-          {{ step.label }}
-        </button>
+    <!-- Phase 1: Set Up -->
+    <section class="project-section phase-section">
+      <h3 class="phase-heading"><span class="phase-num">1</span> Set Up</h3>
+      <div class="phase-layout">
+        <NuxtImg class="phase-image" src="/img/projects/reimagining-design/prototype_scenario_finished_setup.png"
+          alt="Two-dimensional input planes on the Miro board" />
+        <p>
+          The facilitator creates two-dimensional input planes with the application. These input planes are Miro frames with labelled axes representing a
+          question. A naming convention links each frame to the application, which reads the axis labels and uses them
+          as the question context. The open canvas means the facilitator can arrange multiple planes side by side,
+          each exploring a different dimension of the same topic. 
+        </p>
       </div>
-      <div class="step-content">
-        <NuxtImg class="step-image" :src="currentStep.img" :alt="currentStep.imgAlt" />
-        <p class="step-description">{{ currentStep.description }}</p>
-      </div>
-    </div>
+    </section>
 
-    <figure class="full-width-figure">
-      <NuxtImg class="image full-width-image"
-        src="/img/projects/reimagining-design/prototype_scenario_visualization.png"
-        alt="A completed Dig Deeper session" />
-      <figcaption class="image-description">A completed session: input planes with placed sticky notes on the left, the
-        generated heatmap overview on the right.</figcaption>
-    </figure>
+    <!-- Phase 2: Respond -->
+    <section class="project-section phase-section">
+      <h3 class="phase-heading"><span class="phase-num">2</span> Respond</h3>
+      <div class="phase-layout">
+        <NuxtImg class="phase-image" src="/img/projects/reimagining-design/prototype_scenario_filled_input_plane.png"
+          alt="Application workflow overview" />
+        <p>
+          Respondents place sticky notes anywhere on the input plane. Spatial position encodes nuance — a note near
+          the top-left carries a different meaning than one in the centre. The canvas itself becomes the answer
+          format: no dropdowns, no sliders, just placement. This encourages participants to think about <em>where</em>
+          their answer sits relative to others rather than picking a value on a fixed scale. This image shows an example of an input plane. It features a frame as its
+parent, a text ﬁeld as its title and two axes as the answering dimensions. Additionally,
+two example answers (text1 and text2) are present on the input plane
+        </p>
+      </div>
+    </section>
+
+    <!-- Phase 3: Analyze -->
+    <section class="project-section phase-section">
+      <h3 class="phase-heading"><span class="phase-num">3</span> Analyze</h3>
+      <p>
+        Once responses are collected, the facilitator triggers a D3-powered heatmap inside a Miro modal. Sticky note
+        positions are aggregated into a density map — the group's collective perspective made visible at a glance. A
+        key design decision is the <strong>granularity</strong> of the heatmap grid: a coarser grid surfaces broad
+        patterns across the whole plane, while a finer grid reveals where responses cluster at a local level. Both
+        views expose different truths in the same dataset.
+      </p>
+      <div class="granularity-toggle" role="group" aria-label="Heatmap granularity">
+        <button :class="['gran-btn', { active: granularity === 2 }]" @click="granularity = 2">Granularity 2 — overview</button>
+        <button :class="['gran-btn', { active: granularity === 7 }]" @click="granularity = 7">Granularity 7 — detail</button>
+      </div>
+      <figure class="granularity-figure">
+        <div class="heatmap-stack">
+          <div ref="hmCooking" class="heatmap-block"></div>
+          <div ref="hmCuisines" class="heatmap-block"></div>
+        </div>
+        <figcaption class="image-description">
+          <span v-if="granularity === 2">Granularity 2: a coarse 2×2 grid reads the board at a glance — broad patterns across the whole plane are immediately visible.</span>
+          <span v-else>Granularity 7: a 7×7 grid reveals where responses cluster at a local level and exposes the internal structure of the group's answers.</span>
+        </figcaption>
+      </figure>
+    </section>
 
     <!-- Additional Information -->
     <section class="project-section">
@@ -180,29 +218,121 @@
           <span class="bg-summary-title">How the Data Flows</span>
           <span class="bg-summary-sub">From sticky note positions on the board to the heatmap visualization</span>
         </summary>
-        <div class="bg-body data-flow-layout">
-          <figure class="data-flow-figure">
-            <NuxtImg class="data-flow-image" src="/img/projects/reimagining-design/data_flow.jpg"
-              alt="Flow of data from board items to the heatmap visualization" />
-          </figure>
-          <div class="data-flow-text">
-            <p>
-              Turning spatial interactions on a Miro board into a statistical visualization requires a careful
-              translation pipeline. The raw material is deceptively simple — a sticky note has a position, and a frame
-              has an extent — but making those coordinates meaningful across different board setups takes some work.
-            </p>
-            <p>
-              The process begins by analyzing each input plane individually: the application reads the frame boundaries
-              and constructs a scale for each axis, normalizing positions so that every board, regardless of size or
-              placement, maps to a consistent coordinate space. This step is what allows results from different sessions
-              to be compared at all.
-            </p>
-            <p>
-              With the scales in place, every sticky note gets projected onto them — its raw canvas coordinates become
-              a normalized x/y value within the question's semantic range. These mapped positions form the final dataset
-              that feeds the D3 heatmap renderer, which aggregates them into density cells and exposes a granularity
-              slider for exploring the data at different resolutions.
-            </p>
+        <div class="bg-body">
+          <div class="app-flow-diagram" role="img" aria-label="Application flow diagram">
+      <!-- Participants column -->
+      <div class="afd-col afd-participants"
+        @mouseenter="activeNode = 'participants'"
+        @mouseleave="activeNode = null"
+      >
+        <div class="afd-col-label">Participants</div>
+        <div class="afd-people">
+          <div v-for="(p, i) in participants" :key="i"
+            :class="['afd-person', { 'afd-person--active': activeNode === 'participants' || activeNode === 'ground-truth' }]"
+          >
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="afd-person-label">{{ p }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fan arrows (desktop) / down arrow (mobile) -->
+      <div class="afd-arrow-col">
+        <svg class="afd-arrows-svg" viewBox="0 0 60 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path v-for="(p, i) in participants" :key="i"
+            :d="`M 0 ${participantY(i)} C 30 ${participantY(i)} 30 110 58 110`"
+            :class="['afd-fan-path', { 'afd-fan-path--active': activeNode === 'participants' || activeNode === 'ground-truth' }]"
+            fill="none" />
+          <polygon points="58,106 66,110 58,114"
+            :class="['afd-arrowhead', { 'afd-arrowhead--active': activeNode === 'participants' || activeNode === 'ground-truth' }]" />
+        </svg>
+        <!-- Mobile: single down arrow -->
+        <svg class="afd-down-arrow-svg" viewBox="0 0 20 40" xmlns="http://www.w3.org/2000/svg">
+          <line x1="10" y1="0" x2="10" y2="32"
+            :class="['afd-line', { 'afd-line--active': activeNode === 'participants' || activeNode === 'ground-truth' }]"
+            stroke-width="1.5"/>
+          <polygon points="6,30 10,40 14,30"
+            :class="['afd-arrowhead', { 'afd-arrowhead--active': activeNode === 'participants' || activeNode === 'ground-truth' }]" />
+        </svg>
+      </div>
+
+      <!-- Ground Truth box -->
+      <div
+        :class="['afd-box', { 'afd-box--active': activeNode === 'ground-truth' }]"
+        @mouseenter="activeNode = 'ground-truth'"
+        @mouseleave="activeNode = null"
+      >
+        <div class="afd-box-title">Ground Truth</div>
+        <p class="afd-box-desc">The Miro board acts as a visual database — sticky note positions, frame boundaries, and (spatial) relationships are the raw dataset.</p>
+      </div>
+
+      <!-- Straight arrow (desktop) / down arrow (mobile) -->
+      <div class="afd-straight-arrow">
+        <svg class="afd-horiz-arrow-svg" viewBox="0 0 60 20" xmlns="http://www.w3.org/2000/svg">
+          <line x1="0" y1="10" x2="50" y2="10"
+            :class="['afd-line', { 'afd-line--active': activeNode === 'ground-truth' || activeNode === 'va-system' }]"
+            stroke-width="1.5"/>
+          <polygon points="50,6 60,10 50,14"
+            :class="['afd-arrowhead', { 'afd-arrowhead--active': activeNode === 'ground-truth' || activeNode === 'va-system' }]" />
+        </svg>
+        <svg class="afd-down-arrow-svg" viewBox="0 0 20 40" xmlns="http://www.w3.org/2000/svg">
+          <line x1="10" y1="0" x2="10" y2="32"
+            :class="['afd-line', { 'afd-line--active': activeNode === 'ground-truth' || activeNode === 'va-system' }]"
+            stroke-width="1.5"/>
+          <polygon points="6,30 10,40 14,30"
+            :class="['afd-arrowhead', { 'afd-arrowhead--active': activeNode === 'ground-truth' || activeNode === 'va-system' }]" />
+        </svg>
+      </div>
+
+      <!-- VA System column -->
+      <div class="afd-col afd-va-col"
+        @mouseenter="activeNode = 'va-system'"
+        @mouseleave="activeNode = null"
+      >
+        <div class="afd-col-label">Facilitator</div>
+        <svg class="afd-facilitator-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div :class="['afd-box', { 'afd-box--active': activeNode === 'va-system' }]">
+          <div class="afd-box-title">VA System</div>
+          <p class="afd-box-desc">The facilitator reads the heatmap and explores granularity to surface patterns in the group's collective responses.</p>
+        </div>
+      </div>
+    </div>
+          <p class="data-flow-intro">
+            Turning spatial interactions on a Miro board into a statistical visualization requires a careful
+            translation pipeline. The raw material is deceptively simple — a sticky note has a position, and a frame
+            has an extent — but making those coordinates meaningful across different board setups takes some work.
+          </p>
+          <div class="df-pipeline">
+            <div
+              v-for="(step, i) in dataFlowSteps"
+              :key="i"
+              class="df-step-group"
+            >
+              <div
+                :class="['df-node', `df-node--${step.type}`, { 'df-node--active': activeDataStep === i }]"
+                @click="activeDataStep = activeDataStep === i ? null : i"
+                role="button"
+                :aria-expanded="activeDataStep === i"
+              >
+                <span v-if="step.icon" class="df-node-icon" v-html="step.icon"></span>
+                <span class="df-node-title">{{ step.title }}</span>
+                <span class="df-node-toggle">{{ activeDataStep === i ? '▲' : '▼' }}</span>
+              </div>
+              <div v-if="activeDataStep === i" class="df-node-desc">
+                {{ step.description }}
+              </div>
+              <div v-if="i < dataFlowSteps.length - 1" class="df-connector">
+                <div class="df-connector-line"></div>
+                <span class="df-connector-label">{{ step.connectorLabel }}</span>
+                <div class="df-connector-arrow">▼</div>
+              </div>
+            </div>
           </div>
         </div>
       </details>
@@ -228,45 +358,6 @@
         ownership over their answers and made the process feel more engaging than a standard form. However, the
         unconstrained nature of the infinite canvas also revealed design challenges — the endless space allowed multiple
         ways to complete the same task, making it difficult to ensure consistent data encoding across participants.
-      </p>
-    </section>
-
-    <!-- Key Findings -->
-    <section class="project-section">
-      <h2>Key Findings</h2>
-      <p>
-        The infinite canvas provides an immersive virtual space — but collaborative artifact design introduces real
-        challenges. The most critical distinction that emerged was between <em>shared artifacts</em> (built
-        collectively) and <em>individual artifacts</em> (each person contributes separately). These require
-        fundamentally different spatial and interaction strategies.
-      </p>
-      <p>
-        Two distinct user roles are essential for this kind of system: <strong>facilitators</strong> who structure the
-        space and guide group activities, and <strong>participants</strong> who contribute ideas and explore content.
-        Effectively supporting these roles in the interface design was one of the key challenges of the first prototype.
-      </p>
-      <!-- INTERACTIVE IDEA: A role-switcher toggle — "View as Facilitator / View as Respondent" — that reframes the same feature descriptions from each perspective -->
-      <div class="insight-callout" @click="insightOpen = !insightOpen">
-        <div class="insight-header">
-          <span class="insight-icon" :style="{ transform: insightOpen ? 'rotate(180deg)' : 'none' }">&#9660;</span>
-          <span class="insight-label">The most transferable insight</span>
-        </div>
-        <p v-if="insightOpen" class="insight-body">
-          Treating the canvas as a <em>visual database</em> — where position, size, colour, and tag are all queryable
-          data dimensions — unlocks analytics applications that don’t require any special data import. Board items
-          <em>are</em> the data. This framing is not Miro-specific: any spatially-aware collaborative whiteboard becomes
-          a data source with the same approach.
-        </p>
-      </div>
-      <p>
-        For inexperienced users, the openness of the infinite canvas was a barrier — too much freedom created navigation
-        anxiety and inconsistent data entry. Applying Gestalt principles (proximity, similarity, common region,
-        continuity) to spatial organisation proved critical for making the canvas readable without imposing a
-        traditional page structure.
-      </p>
-      <p>
-        Axis labels on input planes significantly influenced participant responses. The choice of labels is not neutral
-        — it shapes the distribution of answers. This needs to be considered carefully in study design.
       </p>
     </section>
 
@@ -299,29 +390,61 @@ a shared goal within a clearly outlined framework.
       </p>
     </section>
 
-    <div class="row image-gallery-container">
-      <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_finished_notes.png"
+    <section class="project-section phase-section">
+      <h3 class="phase-heading"><span class="phase-num">1</span> Annotating Images</h3>
+      <div class="phase-layout">
+        <NuxtImg class="phase-image" src="/img/projects/reimagining-design/refined_prototype_design_finished_notes.png"
           alt="Participants annotating images" />
-        <p class="image-description">Participants annotate a shared set of images with sticky notes, building a semantic
-          space from their language.</p>
+        <p>Example of frames with images where players also added sticky notes to each image. This creates a dataset where each image features a collection of associated keywords provided by players.</p>
       </div>
-      <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_start_clustering.png"
+    </section>
+
+    <section class="project-section phase-section">
+      <h3 class="phase-heading"><span class="phase-num">2</span> Clustering by Association</h3>
+      <div class="phase-layout">
+        <NuxtImg class="phase-image" src="/img/projects/reimagining-design/refined_prototype_design_start_clustering.png"
           alt="Semantic clustering begins" />
-        <p class="image-description">GloVe word vectors compute semantic similarity between notes. The app initiates
-          clustering — images begin to reorganise by meaning.</p>
+        <p>Example of duplicated images with embedded clustering information based on players associations. The average vector for each image is used to determine the classification into clusters.</p>
       </div>
-      <div class="col-md-6 col-sm-12">
-        <NuxtImg class="image" src="/img/projects/reimagining-design/refined_prototype_design_finished_clustering.png"
+    </section>
+
+    <section class="project-section phase-section">
+      <h3 class="phase-heading"><span class="phase-num">3</span> Game Over</h3>
+      <div class="phase-layout">
+        <NuxtImg class="phase-image" src="/img/projects/reimagining-design/refined_prototype_design_finished_clustering.png"
           alt="Completed semantic clustering" />
-        <p class="image-description">The semantic space made visible — clusters reveal patterns in how the group
-          collectively perceives and categorises the images.</p>
+        <p>When the clusters of all images have been successfully found by players the game is over. It is also possible to use GloVe word vectors to find labels for the image clusters based on their centroid vectors.</p>
       </div>
-    </div>
+    </section>
+
+    <!-- Key Findings -->
+    <section class="project-section">
+      <h2>Conclusion and Key Findings</h2>
+      <p>
+        The infinite canvas provides an immersive virtual space — but collaborative artifact design introduces real
+        challenges. The most critical distinction that emerged was between <em>shared artifacts</em> (built
+        collectively) and <em>individual artifacts</em> (each person contributes separately). These require
+        fundamentally different spatial and interaction strategies.
+      </p>
+      <p>
+        Two distinct user roles are essential for this kind of system: <strong>facilitators</strong> who structure the
+        space and guide group activities, and <strong>participants</strong> who contribute ideas and explore content.
+        Effectively supporting these roles in the interface design was one of the key challenges of the first prototype.
+      </p>
+      <p>
+        For inexperienced users, the openness of the infinite canvas was a barrier — too much freedom created navigation
+        anxiety and inconsistent data entry. Applying Gestalt principles (proximity, similarity, common region,
+        continuity) to spatial organisation proved critical for making the canvas readable without imposing a
+        traditional page structure.
+      </p>
+      <p>
+        Axis labels on input planes significantly influenced participant responses. The choice of labels is not neutral
+        — it shapes the distribution of answers. This needs to be considered carefully in study design.
+      </p>
+    </section>
     <!-- Limitations -->
     <section class="project-section">
-      <h2>Limitations and Future Work</h2>
+      <h2>Limitations and Possible Directions</h2>
       <p>
         Both prototypes pointed toward clear limitations — and equally clear opportunities. The first prototype exposed
         real friction in the facilitator setup experience: configuring input planes on an open canvas without clear
@@ -378,6 +501,9 @@ a shared goal within a clearly outlined framework.
       <ul>
         <li>
           <strong>Different Brilliant:</strong> Award for theses that
+
+
+
           represent best-practice approaches to applied and artistic research
           projects in the field of media, design and media creation.
         </li>
@@ -454,38 +580,217 @@ a shared goal within a clearly outlined framework.
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, onMounted, watch } from 'vue'
+import * as d3 from 'd3'
 
-const activeStep = ref(0)
 const insightOpen = ref(false)
+const granularity = ref<2 | 7>(2)
 
-const workflowSteps = [
+// App flow diagram
+const activeNode = ref<string | null>(null)
+const participants = ['P1', 'P2', 'P3', 'P4', 'P5']
+const participantY = (i: number) => {
+  const total = participants.length
+  const spacing = 200 / (total - 1)
+  return 10 + i * spacing
+}
+
+// Data flow pipeline
+const activeDataStep = ref<number | null>(null)
+const dataFlowSteps = [
   {
-    label: 'Set Up',
-    description:
-      'The facilitator creates two-dimensional input planes — Miro frames with labelled axes representing a question. A naming convention links each frame to the application, which reads the axis labels and uses them as the question context.',
-    img: '/img/projects/reimagining-design/dig-deeper_planes.png',
-    imgAlt: 'Two-dimensional input planes on the Miro board',
+    type: 'source',
+    icon: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="7" rx="8" ry="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 7v5c0 1.66 3.58 3 8 3s8-1.34 8-3V7" stroke="currentColor" stroke-width="1.5"/><path d="M4 12v5c0 1.66 3.58 3 8 3s8-1.34 8-3v-5" stroke="currentColor" stroke-width="1.5"/></svg>',
+    title: 'Data on Miro board — the input planes',
+    description: `The raw material lives entirely on the Miro board: frames define the boundaries of each input plane, their position and size encoding the question's axes. Sticky notes placed by participants carry a canvas x/y coordinate and the text of the answer. Nothing is stored externally — the board is the database.`,
+    connectorLabel: 'for each input plane',
   },
   {
-    label: 'Respond',
-    description:
-      'Respondents place sticky notes anywhere on the input plane. Spatial position encodes nuance — a note near the top-left carries a different meaning than one in the centre. The canvas itself becomes the answer format: no dropdowns, no sliders, just placement.',
-    img: '/img/projects/reimagining-design/app_flow.jpg',
-    imgAlt: 'Application workflow overview',
+    type: 'process',
+    icon: null,
+    title: 'Build scales based on the position of the axes extremes',
+    description: `The application reads each frame's boundaries and constructs a linear scale for each axis — mapping raw canvas coordinates to a normalised 0–1 range. This step ensures that results from boards of any size or position remain comparable across sessions.`,
+    connectorLabel: 'for each sticky note (= answer)',
   },
   {
-    label: 'Analyze',
-    description:
-      "Once responses are collected, the facilitator triggers a D3-powered heatmap inside a Miro modal. Sticky note positions are aggregated into a density map — the group's collective perspective visible at a glance. A granularity slider adjusts cell resolution from broad pattern to fine detail.",
-    img: '/img/projects/reimagining-design/prototype_heatmap_granularity7.png',
-    imgAlt: 'D3 heatmap of collective responses',
+    type: 'process',
+    icon: null,
+    title: 'Assign the sticky note to the scales',
+    description: `Every sticky note is projected onto its parent input plane's scales. Its raw canvas x/y coordinates become a normalised value within the question's semantic range — placing it meaningfully between the axis extremes defined by the facilitator.`,
+    connectorLabel: '',
+  },
+  {
+    type: 'output',
+    icon: null,
+    title: 'Build dataset for visualisation and create heatmap',
+    description: `The mapped positions form the final dataset fed to the D3 heatmap renderer. It aggregates them into density cells and exposes a granularity slider that lets the facilitator move between a broad overview and fine-grained cluster detail.`,
+    connectorLabel: '',
   },
 ]
 
-const currentStep = computed(
-  () => workflowSteps[Math.min(activeStep.value, workflowSteps.length - 1)]!,
-)
+// ── D3 Heatmaps ────────────────────────────────────────────
+const hmCooking = ref<HTMLElement | null>(null)
+const hmCuisines = ref<HTMLElement | null>(null)
+
+type CellTriplet = [number, number, number]
+interface HeatmapDef {
+  title: string
+  size: number
+  xLabelMap: Record<string, string>
+  yLabelMap: Record<string, string>
+  cells: CellTriplet[]
+  maxVal: number
+}
+type GranularityData = Record<string, HeatmapDef[]>
+
+const granularityData = ref<GranularityData | null>(null)
+
+function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
+  const { title, size, xLabelMap, yLabelMap, cells, maxVal } = def
+
+  const cellSize = size <= 5 ? 90 : size <= 15 ? 38 : 4
+  const gap = size >= 50 ? 0 : 2
+  const fontSize = size <= 5 ? 11 : size <= 15 ? 10 : 13
+  const margin = { top: 38, right: 20, bottom: 62, left: 88 }
+  const gridW = size * cellSize
+  const gridH = size * cellSize
+  const svgW = gridW + margin.left + margin.right
+  const svgH = gridH + margin.top + margin.bottom
+
+  const colorFn = (v: number) =>
+    v === 0 ? '#f0f0f0' : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal))
+
+  d3.select(container).selectAll('*').remove()
+
+  const svg = d3
+    .select(container)
+    .append('svg')
+    .attr('viewBox', `0 0 ${svgW} ${svgH}`)
+    .style('width', '100%')
+    .style('height', 'auto')
+    .style('background', '#ffffff')
+    .style('border-radius', '6px')
+    .style('display', 'block')
+
+  // Title
+  svg
+    .append('text')
+    .attr('x', margin.left)
+    .attr('y', 26)
+    .attr('fill', '#1a1a1a')
+    .attr('font-family', "'Space Grotesk', sans-serif")
+    .attr('font-size', 15)
+    .attr('font-weight', 700)
+    .text(title)
+
+  const g = svg
+    .append('g')
+    .attr('transform', `translate(${margin.left},${margin.top})`)
+
+  // Tooltip (rendered last so it floats above cells)
+  const tip = svg.append('g').attr('display', 'none')
+  const tipBg = tip
+    .append('rect')
+    .attr('rx', 3)
+    .attr('fill', '#1a1a1a')
+    .attr('stroke', '#e0e0e0')
+    .attr('stroke-width', 0.5)
+  const tipText = tip
+    .append('text')
+    .attr('fill', '#ffffff')
+    .attr('font-size', Math.max(10, fontSize + 1))
+    .attr('font-family', "'Space Grotesk', sans-serif")
+    .attr('dominant-baseline', 'middle')
+    .attr('text-anchor', 'middle')
+
+  // Light background covering the full grid
+  g.append('rect')
+    .attr('x', 0).attr('y', 0)
+    .attr('width', gridW).attr('height', gridH)
+    .attr('fill', '#f0f0f0')
+
+  // Only render non-zero cells
+  for (const [ri, ci, val] of cells) {
+    if (val === 0 || ri >= size || ci >= size) continue
+    const cx = margin.left + ci * cellSize + (cellSize - gap) / 2
+    const cy = margin.top + ri * cellSize + (cellSize - gap) / 2
+
+    g.append('rect')
+      .attr('x', ci * cellSize)
+      .attr('y', ri * cellSize)
+      .attr('width', Math.max(1, cellSize - gap))
+      .attr('height', Math.max(1, cellSize - gap))
+      .attr('fill', colorFn(val))
+      .attr('rx', gap > 0 ? 2 : 0)
+      .style('cursor', 'default')
+      .on('mouseenter', function () {
+        d3.select(this).attr('opacity', 0.72)
+        const label = `${val} answer${val !== 1 ? 's' : ''}`
+        tipText.text(label)
+        const charW = fontSize * 0.62
+        const padX = 8
+        const padY = 5
+        const tw = label.length * charW + padX * 2
+        const th = fontSize + 2 + padY * 2
+        let tx = cx
+        let ty = cy - (cellSize - gap) / 2 - th / 2 - 4
+        tx = Math.max(tw / 2 + 2, Math.min(svgW - tw / 2 - 2, tx))
+        ty = Math.max(th / 2 + 2, ty)
+        tipBg.attr('x', tx - tw / 2).attr('y', ty - th / 2).attr('width', tw).attr('height', th)
+        tipText.attr('x', tx).attr('y', ty)
+        tip.attr('display', null)
+      })
+      .on('mouseleave', function () {
+        d3.select(this).attr('opacity', 1)
+        tip.attr('display', 'none')
+      })
+  }
+
+  // Y-axis labels (only for positions defined in yLabelMap)
+  for (const [key, label] of Object.entries(yLabelMap)) {
+    const ri = Number(key)
+    const isNumeric = /^\d+$/.test(label)
+    g.append('text')
+      .attr('x', -8)
+      .attr('y', ri * cellSize + Math.max(1, cellSize - gap) / 2)
+      .attr('text-anchor', 'end')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', fontSize)
+      .attr('fill', isNumeric ? '#0a6b64' : '#6b6b6b')
+      .attr('font-family', "'Space Grotesk', sans-serif")
+      .text(label)
+  }
+
+  // X-axis labels (only for positions defined in xLabelMap)
+  for (const [key, label] of Object.entries(xLabelMap)) {
+    const ci = Number(key)
+    const isNumeric = /^\d+$/.test(label)
+    g.append('text')
+      .attr('x', ci * cellSize + Math.max(1, cellSize - gap) / 2)
+      .attr('y', size * cellSize + 12)
+      .attr('text-anchor', 'middle')
+      .attr('dominant-baseline', 'hanging')
+      .attr('font-size', fontSize)
+      .attr('fill', isNumeric ? '#0a6b64' : '#6b6b6b')
+      .attr('font-family', "'Space Grotesk', sans-serif")
+      .text(label)
+  }
+}
+
+function renderHeatmaps() {
+  if (!granularityData.value) return
+  const defs = granularityData.value[String(granularity.value)]
+  if (!defs) return
+  if (hmCooking.value && defs[0]) renderHeatmap(hmCooking.value, defs[0])
+  if (hmCuisines.value && defs[1]) renderHeatmap(hmCuisines.value, defs[1])
+}
+
+onMounted(async () => {
+  const res = await fetch('/data/granularity-data.json')
+  granularityData.value = await res.json()
+  renderHeatmaps()
+})
+watch(granularity, renderHeatmaps)
 </script>
 
 <style scoped lang="scss">
@@ -570,7 +875,348 @@ const currentStep = computed(
   img {
     width: 100%;
     border-radius: 0.5rem;
-    box-shadow: 0 0 1rem $secondary;
+    box-shadow: 0rem 0rem 0.5rem gray;
+    border: 0.2rem solid $primary;
+  }
+
+  figcaption {
+    padding: 0.4rem 0.25rem 0;
+    font-size: 0.82rem;
+    color: $text-secondary;
+    font-style: italic;
+  }
+}
+
+// --- Phase sections ---
+.phase-section {
+  border-left: 3px solid $border;
+  padding-left: 1.25rem;
+  margin-left: 0.25rem;
+}
+
+.phase-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 1rem;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.phase-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: $primary;
+  color: $text-on-primary;
+  flex-shrink: 0;
+}
+
+.phase-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phase-image {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 0.15rem solid $primary;
+  box-shadow: 0 0 0.5rem rgba(0,0,0,0.12);
+}
+
+// --- App flow diagram ---
+.app-flow-diagram {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0.5rem 0 2rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid $border;
+  border-radius: 0.75rem;
+  background: $background-darker;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+.afd-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.afd-col-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+}
+
+.afd-people {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  @media (max-width: 640px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.afd-person {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: $text-secondary;
+  transition: color 0.2s;
+
+  svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  &--active {
+    color: $primary;
+  }
+}
+
+.afd-person-label {
+  font-size: 0.78rem;
+  font-family: 'Space Mono', monospace;
+  white-space: nowrap;
+}
+
+.afd-arrow-col {
+  flex-shrink: 0;
+  width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.afd-arrows-svg {
+  width: 70px;
+  height: 220px;
+  overflow: visible;
+  display: block;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+.afd-down-arrow-svg {
+  display: none;
+  width: 20px;
+  height: 40px;
+  overflow: visible;
+
+  @media (max-width: 640px) {
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+.afd-fan-path {
+  stroke: $border;
+  stroke-width: 1.5px;
+  transition: stroke 0.2s;
+
+  &--active {
+    stroke: $primary;
+  }
+}
+
+.afd-arrowhead {
+  fill: $border;
+  transition: fill 0.2s;
+
+  &--active {
+    fill: $primary;
+  }
+}
+
+.afd-line {
+  stroke: $border;
+  transition: stroke 0.2s;
+
+  &--active {
+    stroke: $primary;
+  }
+}
+
+.afd-straight-arrow {
+  flex-shrink: 0;
+  width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @media (max-width: 640px) {
+    width: 100%;
+  }
+}
+
+.afd-horiz-arrow-svg {
+  width: 60px;
+  height: 20px;
+  overflow: visible;
+  display: block;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
+.afd-box {
+  border: 1.5px solid $border;
+  border-radius: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  min-width: 140px;
+  background: $surface;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: border-color 0.2s;
+
+  &--active {
+    border-color: $primary;
+  }
+
+  @media (max-width: 640px) {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+.afd-box-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $text-primary;
+  font-family: 'Space Grotesk', sans-serif;
+  margin-bottom: 0.35rem;
+}
+
+.afd-box-desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.afd-va-col {
+  gap: 0.35rem;
+
+  @media (max-width: 640px) {
+    align-items: stretch;
+  }
+}
+
+.afd-facilitator-icon {
+  width: 2rem;
+  height: 2rem;
+  color: $text-secondary;
+}
+
+// --- Granularity toggle ---
+.granularity-toggle {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.gran-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 2rem;
+  border: 1.5px solid $border;
+  background: $background-darker;
+  font-size: 0.875rem;
+  font-family: inherit;
+  cursor: pointer;
+  color: $text-secondary;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+
+  &.active {
+    background: $primary;
+    color: $text-on-primary;
+    border-color: $primary;
+    font-weight: 600;
+  }
+
+  &:hover:not(.active) {
+    border-color: $primary;
+    color: $text-primary;
+  }
+}
+
+.granularity-figure {
+  margin: 0;
+  max-width: none;
+}
+
+.heatmap-stack {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.heatmap-block {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+// --- Inline image gallery ---
+.inline-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inline-gallery-item {
+  margin: 0;
+
+  img {
+    width: 100%;
+    border-radius: 0.5rem;
     border: 0.1rem solid $primary;
   }
 
@@ -582,140 +1228,158 @@ const currentStep = computed(
   }
 }
 
-// --- Interactive step-through ---
-.workflow-steps {
-  margin: 0.5rem 0 2rem;
-  border: 1px solid $border;
-  border-radius: 0.75rem;
-  overflow: hidden;
-}
-
-.step-tabs {
-  display: flex;
-  background: $background-darker;
-  border-bottom: 1px solid $border;
-}
-
-.step-tab {
-  flex: 1;
-  padding: 0.75rem 1rem;
-  border: none;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  font-size: 0.95rem;
-  font-family: inherit;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: $text-secondary;
-  transition: background 0.15s, color 0.15s;
-
-  &.active {
-    background: $surface;
-    color: $primary;
-    font-weight: 600;
-    border-bottom-color: $primary;
-  }
-
-  &:hover:not(.active) {
-    background: $surface;
-    color: $text-primary;
-  }
-}
-
-.step-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 700;
-  background: $border;
-  color: $text-secondary;
-  transition: background 0.15s, color 0.15s;
-  flex-shrink: 0;
-
-  .step-tab.active & {
-    background: $primary;
-    color: $text-on-primary;
-  }
-}
-
-.step-content {
+// --- Inline image gallery ---
+.inline-gallery {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
 }
 
-.step-image {
-  width: 100%;
-  border-radius: 0.5rem;
-  border: 0.2rem solid $primary;
-  box-shadow: 0 0 0.75rem $secondary;
+.inline-gallery-item {
+  margin: 0;
+
+  img {
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 0.1rem solid $primary;
+  }
+
+  figcaption {
+    padding: 0.4rem 0.25rem 0;
+    font-size: 0.82rem;
+    color: $text-secondary;
+    font-style: italic;
+  }
 }
 
-.step-description {
+// --- Data flow pipeline ---
+.data-flow-intro {
+  margin-bottom: 1.25rem;
   font-size: 0.95rem;
   line-height: 1.75;
   color: $text-primary;
-  margin: 0;
 }
 
-// --- Full-width standalone figure ---
-.full-width-figure {
-  margin: 1.5rem 0;
-}
-
-.full-width-image {
-  width: 100%;
-  border-radius: 0.5rem;
-  box-shadow: 0 0 1rem $secondary;
-  border: 0.1rem solid $primary;
-}
-
-// --- Data flow figure ---
-.data-flow-layout {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 1.5rem;
+.df-pipeline {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 0;
+}
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
+.df-step-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.df-node {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, border-color 0.15s;
+
+  &--source {
+    border: 1.5px solid $border;
+    background: $background-darker;
+  }
+
+  &--process {
+    border: 1.5px solid rgba($primary, 0.35);
+    background: rgba($primary, 0.06);
+  }
+
+  &--output {
+    border: 1.5px solid $border;
+    background: $background-darker;
+  }
+
+  &--active {
+    border-color: $primary !important;
+    background: $background !important;
+  }
+
+  &:hover:not(&--active) {
+    border-color: $primary;
   }
 }
 
-.data-flow-figure {
-  margin: 0;
+.df-node-icon {
+  flex-shrink: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: $text-secondary;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.df-node-title {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $text-primary;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.df-node-toggle {
+  font-size: 0.65rem;
+  color: $text-primary;
   flex-shrink: 0;
 }
 
-.data-flow-image {
+.df-node-desc {
   width: 100%;
-  border-radius: 0.5rem;
-  border: 1px solid $border;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  max-width: 520px;
+  background: $background;
+  border: 1px solid $primary;
+  border-top: none;
+  border-radius: 0 0 0.5rem 0.5rem;
+  padding: 0.75rem 1.1rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: $text-primary;
 }
 
-.data-flow-text {
-  p {
-    margin-bottom: 0.75rem;
-    font-size: 0.95rem;
-    line-height: 1.75;
-  }
+.df-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0.1rem 0;
+}
 
-  p:last-child {
-    margin-bottom: 0;
-  }
+.df-connector-line {
+  width: 1.5px;
+  height: 18px;
+  background: $border;
+}
+
+.df-connector-label {
+  font-size: 0.75rem;
+  color: $text-primary;
+  font-style: italic;
+  padding: 0.1rem 0;
+}
+
+.df-connector-arrow {
+  font-size: 0.6rem;
+  color: $text-primary;
+  line-height: 1;
 }
 
 // --- Background collapsibles ---
