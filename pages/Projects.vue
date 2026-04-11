@@ -11,30 +11,33 @@
         </p>
       </div>
     </div>
-    <div class="row justify-content-center">
-      <div class="col-xl-3 col-md-5 col-sm-12" ref="cardReimaginingDesignRef">
-        <TheBaseCard
-          linkTo="/projects/reimagining-design"
-          imageSrc="/img/projects/reimagining-design/infinite_canvas_3d-space.png"
-          imageAlt="Reimagining Design"
-          cardTitle="Reimagining Design"
-          cardDescription="Award-winning master thesis investigating infinite canvas interfaces for collaborative, interactive articles. Recognised at IConCMT 2024."
-          timeRange="2021 – 2023"
-          :tags="['word2vec', 'information visualization', 'HCI research']"
-          :cardHeight="cardMaxHeight"
-        />
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-5 col-md-6 col-sm-12" ref="cardReimaginingDesignRef">
+          <TheBaseCard
+            linkTo="/projects/reimagining-design"
+            imageSrc="/img/projects/reimagining-design/infinite_canvas_3d-space.png"
+            imageAlt="Reimagining Design"
+            cardTitle="Reimagining Design"
+            cardDescription="Award-winning master thesis investigating infinite canvas interfaces for collaborative, interactive articles. Recognised at IConCMT 2024."
+            timeRange="2021 – 2023"
+            :tags="['word2vec', 'information visualization', 'HCI research']"
+            :cardHeight="cardMaxHeight"
+          />
+        </div>
+        <div class="col-xl-5 col-md-6 col-sm-12" ref="cardOSARef">
+          <TheBaseCard
+            linkTo="/projects/osa"
+            imageSrc="/img/projects/osa/osa_logo.png"
+            imageAlt="OSA Logo"
+            cardTitle="Online Self Assessment (OSA)"
+            cardDescription="Interactive e-learning platform helping prospective students discover study programmes through self-reflection tasks and information visualisation. Deployed in TU Wien's 2024 admissions process."
+            timeRange="2020 – 2024"
+            :tags="['design thinking', 'vue.js', 'e-learning']"
+            :cardHeight="cardMaxHeight"
+          />
+        </div>
       </div>
-      <div class="col-xl-3 col-md-5 col-sm-12" ref="cardOSARef">
-        <TheBaseCard
-          linkTo="/projects/osa"
-          imageSrc="/img/projects/osa/osa_logo.png"
-          imageAlt="OSA Logo"
-          cardTitle="Online Self Assessment (OSA)"
-          cardDescription="Interactive e-learning platform helping prospective students discover study programmes through self-reflection tasks and information visualisation. Deployed in TU Wien's 2024 admissions process."          timeRange="2020 – 2024"
-          :tags="['design thinking', 'vue.js', 'e-learning']"
-          :cardHeight="cardMaxHeight"
-        />
-    </div>
     </div>
   </div>
 </template>

@@ -580,7 +580,7 @@ a shared goal within a clearly outlined framework.
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import * as d3 from 'd3'
 
 const insightOpen = ref(false)
@@ -665,6 +665,8 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
   const svg = d3
     .select(container)
     .append('svg')
+    .attr('width', svgW)
+    .attr('height', svgH)
     .attr('viewBox', `0 0 ${svgW} ${svgH}`)
     .style('width', '100%')
     .style('height', 'auto')
@@ -785,12 +787,21 @@ function renderHeatmaps() {
   if (hmCuisines.value && defs[1]) renderHeatmap(hmCuisines.value, defs[1])
 }
 
+const handleViewportChange = () => {
+  renderHeatmaps()
+}
+
 onMounted(async () => {
   const res = await fetch('/data/granularity-data.json')
   granularityData.value = await res.json()
   renderHeatmaps()
+  window.addEventListener('resize', handleViewportChange, { passive: true })
 })
 watch(granularity, renderHeatmaps)
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleViewportChange)
+})
 </script>
 
 <style scoped lang="scss">
@@ -1182,21 +1193,27 @@ watch(granularity, renderHeatmaps)
 }
 
 .heatmap-stack {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 
   @media (max-width: 640px) {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 }
 
 .heatmap-block {
-  flex: 1 1 0;
+  width: 100%;
   min-width: 0;
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 }
 
 // --- Inline image gallery ---

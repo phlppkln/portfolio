@@ -26,13 +26,21 @@
 
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 
 const isCollapsed = ref(true);
+const route = useRoute();
 
 const toggleNavBar = () => {
 	isCollapsed.value = !isCollapsed.value;
 };
+
+watch(
+  () => route.fullPath,
+  () => {
+    isCollapsed.value = true;
+  }
+);
 </script>
 
 <style scoped lang="scss">
@@ -66,6 +74,10 @@ const toggleNavBar = () => {
 
   &:hover {
     color: $secondary;
+  }
+  
+  @media screen and (max-width: 768px) {
+    font-size: 1.5rem;
   }
 }
 
@@ -144,7 +156,8 @@ a {
   }
 
   .nav-link {
-    margin-bottom: 3px;
+    margin-top: 0.6rem;
+    font-size: 1.2rem;
   }
 }
 
@@ -199,19 +212,6 @@ a {
   &::after {
     bottom: 50%;
     transform: translateY(50%) rotate(-45deg);
-  }
-}
-
-.nav-link {
-  padding: 0.3em;
-  color: $text-primary;
-  font-weight: normal;
-  font-size: 1rem;
-  text-decoration: none;
-  margin: 0rem 0.3rem 0rem 0.3rem;
-
-  &:hover {
-    cursor: pointer;
   }
 }
 
