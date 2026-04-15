@@ -12,7 +12,7 @@
       from home. It aims to bring the content of a study programme closer to prospective students and thereby
       advise them in their study decision. Its goal is to enable an assessment of one's own interests and abilities
       and to encourage self-reflection. Through interactive tasks and information materials, participants get to
-      know content from a study programme and gain a first insight into various areas. Designed for all programmes,
+      know content from a study programme and gain a first insight into various areas. Designed as a guiding framework for all programmes,
       it has so far been deployed for Computer Science.
     </p>
 
@@ -20,47 +20,27 @@
     <section class="project-section">
       <h2>Introduction</h2>
       <figure class="float-right">
-        <NuxtImg src="/img/projects/osa/TU-Wien-Online-Self-Assessment.png"
+        <NuxtImg src="/img/projects/osa/TU-Wien-Online-Self-Assessment_Home.png"
           alt="TU Wien Online Self Assessment overview" />
         <figcaption>The OSA landing page introducing prospective students to the self-assessment process.</figcaption>
       </figure>
-      <!-- TODO: Add your own introductory text about the problem space — why the OSA was needed, what gap it fills for prospective students at TU Wien. Replace this placeholder with your perspective on the problem. -->
-      <div class="content-placeholder">
-        <strong>TODO:</strong> Your own introductory text about the problem space — why the OSA was needed,
-        what gap it fills for prospective students at TU Wien, and how the idea for the project came about.
-      </div>
+      <p>Deciding one's own educational and career path is one of the most important decisions for young adults. One key part in this lies
+        is which study programme to choose. This decision is often made based on information, such as programme descriptions, brochures, or open days. 
+        Many universities implemented various approaches to support prospective students in their decision process.
+        One method is the usage of online self-assessment tools, which aim to provide a better understanding of the content and requirements of a study programme through 
+        interactive tasks, quizzes, and information materials.
+      </p>
+      <p>
+        However, these online tools may not fully capture the day-to-day content and activities of a programme, leading to mismatches between students' expectations and reality. 
+        The OSA was developed to address this gap by providing prospective students with an interactive and engaging way to experience different areas of a study programme before they commit to it. 
+        By doing so, it aims to help students make informed decisions through self-reflection about their own interests. 
+      </p>
       <p>
         The Online Self Assessment is not to be understood as a test that must be completed and passed
         before starting one's studies. Instead, the OSA aims to provide more clarity about everyday study
         and professional life and thus offer an opportunity to better assess one's own suitability and
         enthusiasm for the programme and its content.
       </p>
-      <details class="background-collapsible">
-        <summary>
-          <span class="bg-summary-title">What is an OSA?</span>
-          <span class="bg-summary-sub">Self-assessment, not an entrance exam</span>
-        </summary>
-        <div class="bg-body">
-          <p>
-            The Online Self Assessment is not to be understood as a test that must be completed and passed
-            before starting one's studies. Instead, the OSA aims to provide more clarity about everyday study
-            and professional life and thus offer an opportunity to better assess one's own suitability and
-            enthusiasm for the programme and its content.
-          </p>
-          <p>
-            Within the OSA, participants get to know fundamental information and tasks of a study programme
-            at TU Wien. With the help of interactive examples, they review their personal interests and should
-            thereby recognise whether they bring the appropriate motivation for learning and working on the
-            content and problems of their desired programme.
-          </p>
-          <p>
-            To this end, participants are introduced to individual subject areas of a programme through
-            independent modules, work on corresponding tasks, and can provide a self-assessment of their
-            abilities and interests. After completing all modules, an individualised feedback is presented
-            that can be incorporated into a well-founded study decision.
-          </p>
-        </div>
-      </details>
     </section>
 
     <!-- Motivation -->
@@ -77,61 +57,164 @@
     <section class="project-section">
       <h2>Overall Approach</h2>
       <p>
-        The overall approach was conducted as a design thinking process, iterating through several stages:
-        a literature review to understand existing self-assessment tools and pedagogical frameworks, a proof
-        of concept to validate the core interactive idea, expert interviews with professors to gather direction
+        The chosen framework was the Design Thinking process, iterating through several stages:
+        a literature review to understand existing self-assessment tools and frameworks, a proof
+        of concept to validate the core interactive idea and different technological and pedagogical approaches, expert interviews to gather direction
         and ideas for the experiments, a first prototype of the full OSA, and a user study that helped identify
         areas for improvement and guided subsequent implementations.
       </p>
-      <h3>Expert Interviews</h3>
       <p>
-        Expert interviews with professors were conducted to gather ideas and direction for the experiments.
-        These interviews helped identify which topics are most representative of the informatics study programme
-        and how they could be translated into interactive, self-contained modules for the OSA.
+        The Design Thinking process was iterative, with multiple rounds of prototyping and testing. Especially for finding the appropriate tech stack and environment for the interactive experiments, several iterations were necessary. 
+        In early versions different problems occured, especially in more rigid enviroments like Moodle, which led to the decision to build a custom solution. The user study was also crucial for iterating on the design of the experiments and the overall structure of the OSA, as it revealed important insights about how participants interacted with the content and where they encountered friction.
       </p>
-      <!-- TODO: Add details about the expert interviews — how many professors were interviewed, which faculties/departments, what key insights emerged, how their input shaped the choice of experiment topics (Variablen, Mit Sicherheit, Datenbanken, Graphen, Sortieren mit System). Add any relevant quotes or findings. -->
-      <div class="content-placeholder">
-        <strong>TODO:</strong> Details about the expert interviews — how many professors were interviewed, which
-        faculties/departments, what key insights emerged, how their input shaped the choice of experiment topics.
-        Add any relevant quotes or findings.
-      </div>
-      <!-- TODO: Add more detail about your design thinking approach — how the stages connected, what you learned at each step, any diagrams or timelines that illustrate the process. Describe how the iterative nature of the approach shaped the final product. -->
-      <div class="content-placeholder">
-        <strong>TODO:</strong> Expand on the design thinking approach — how the stages connected, what you learned
-        at each step, any diagrams or timelines that illustrate the process. Describe how the iterative nature
-        of the approach shaped the final product.
+
+      <details class="background-collapsible">
+        <summary>
+          <span class="bg-summary-title">What is Design Thinking?</span>
+          <span class="bg-summary-sub"></span>
+        </summary>
+        <div class="bg-body">
+          <p>Design thinking is a human-centered approach to innovation that draws from the designer's toolkit to integrate the needs of people, the possibilities of technology, and the requirements for business success. It involves understanding the user, challenging assumptions, and redefining problems in an attempt to identify alternative strategies and solutions that might not be instantly apparent with our initial level of understanding.</p>
+          <p>The design thinking process typically consists of five stages: Empathize, Define, Ideate, Prototype, and Test. These stages are not always sequential and can often occur in parallel or be repeated iteratively. The goal is to foster creativity and innovation while keeping the user's needs at the forefront of the development process.</p>
+        </div>
+      </details>
+      <div class="design-thinking-visual" aria-label="Five-step design thinking process">
+        <div class="design-thinking-flow">
+          <div class="dt-step">
+            <span class="dt-step-num">1</span>
+            <h4>Empathize</h4>
+            <p>Understand prospective students and the context around choosing a programme.</p>
+          </div>
+          <div class="dt-connector" aria-hidden="true"></div>
+          <div class="dt-step">
+            <span class="dt-step-num">2</span>
+            <h4>Define</h4>
+            <p>Translate research into clear decisions and paths forward.</p>
+          </div>
+          <div class="dt-connector" aria-hidden="true"></div>
+          <div class="dt-step">
+            <span class="dt-step-num">3</span>
+            <h4>Ideate</h4>
+            <p>Develop module concepts, task structures, and interaction ideas with stakeholders.</p>
+          </div>
+          <div class="dt-connector" aria-hidden="true"></div>
+          <div class="dt-step">
+            <span class="dt-step-num">4</span>
+            <h4>Prototype</h4>
+            <p>Build and compare technical and pedagogical variants.</p>
+          </div>
+          <div class="dt-connector" aria-hidden="true"></div>
+          <div class="dt-step">
+            <span class="dt-step-num">5</span>
+            <h4>Test</h4>
+            <p>Evaluate clarity, task flow, and technical robustness through user study feedback and iteration.</p>
+          </div>
+        </div>
+        <div class="design-thinking-loop" aria-hidden="true">
+          <span class="design-thinking-loop-line"></span>
+          <span class="design-thinking-loop-arrow design-thinking-loop-arrow--left"></span>
+          <span class="design-thinking-loop-arrow design-thinking-loop-arrow--right"></span>
+        </div>
       </div>
     </section>
 
-    <!-- Proof of Concept -->
+
     <section class="project-section">
-      <h2>Proof of Concept: Selection Sort</h2>
+      <h2>The OSA I</h2>
       <p>
-        The starting point for the proof of concept was the book <em>Abenteuer Informatik</em>, which provided
-        inspiration for how informatics topics can be made tangible and interactive. This early prototype
-        explores the idea of turning a sorting algorithm into a hands-on experience that requires no prior
-        programming knowledge.
+        When exploring the usage of Moodle as the platform for the OSA, it became obvious that using interactivity as a self-reflection tool requires a flexible and customizable environment. Moodle is a powerful learning management system, but it is not designed for interactive experiments that require a high degree of flexibility. 
       </p>
-      <!-- TODO: Expand on how "Abenteuer Informatik" specifically inspired the proof of concept — which ideas or examples from the book were most influential, and how they translated into the interactive prototype below. Also describe what this prototype demonstrates and how it relates to the later OSA experiments. -->
-      <div class="content-placeholder">
-        <strong>TODO:</strong> Expand on how <em>Abenteuer Informatik</em> specifically inspired the proof of concept
-        — which ideas or examples from the book were most influential, and how they translated into the interactive
-        prototype. Also describe what this prototype demonstrates and how it relates to the later OSA experiments.
-      </div>
-      <div class="prototype-embed">
-        <iframe
-          src="https://phlppkln.github.io/selection-sort-osa/"
-          title="Selection Sort OSA Prototype"
-          loading="lazy"
-          sandbox="allow-scripts allow-same-origin"
-          class="prototype-iframe"
-        ></iframe>
-        <p class="prototype-fallback">
-          <a href="https://phlppkln.github.io/selection-sort-osa/" target="_blank" rel="noopener">
-            Open the Selection Sort prototype in a new tab &rarr;
-          </a>
+      <p>
+        A first prototype of an interactive experiment showed Moodle's limitations and the need for a custom solution. Thus the proof of concept became the foundation for the structure and concept of the OSA, which allowed us to design and develop with interactivity as a core principle.
+      </p>
+      <p>
+        After defining the overall structure and concept of the OSA, a first version of the OSA was developed and deployed. It included an introductory module, two experiment/assignment modules, and a personal questionnaire module created in collaboration with external psychologists. The experiments were designed to be interactive and engaging, with a focus on providing a hands-on experience for prospective students. 
+      </p>
+      <p>
+        The first version of the OSA was used as a basis for the user study, which provided valuable feedback for the design and direction of the OSA in subsequent iterations.The combination of interactive experiments and a personal questionnaire aimed to provide a comprehensive self-assessment experience for prospective students, helping them make more informed decisions about their study choices.
+      </p>
+    </section> 
+
+
+    <!-- User Study -->
+    <section class="project-section">
+      <h2>User Study</h2>
+      <p>
+        To validate the interaction and instructional design of the OSA early, a user study was
+        conducted with <strong>[exact number pending]</strong> computer science students, who were given access
+        to the OSA in the state as described before. 
+      </p>
+      <p>
+        The study focused on whether participants understood the assignment flow, which teaching approach they
+        preferred, and where they encountered problems while solving interactive tasks.
+      </p>
+
+      <h3>Methodology</h3>
+        <p>Participants completed two interactive modules with intentionally different didactic styles:</p>
+        <ul>
+          <li>
+            <em>Sortieren mit System</em> followed a more exploratory and self-directed approach with less explanations
+            and a stronger focus on understanding a topic through solving interactive assignments. 
+          </li>
+          <li>
+            <em>Mit Sicherheit</em> followed a more formalized structure with clearer explanatory passages before and
+            between assignments. The assignments were used to apply and deepen the previously introduced concepts.
+          </li>
+        </ul>
+        <p>
+          The feedback of participants was collected through questionnaires about various aspects about their experience.
+          These questionnaires were integrated through comments directly in the OSA, so that participants could provide
+          feedback at the moment they were experiencing a certain aspect of the OSA.
         </p>
-      </div>
+
+      <figure class="float-right">
+        <NuxtImg src="/img/projects/osa/user_study.png"
+          alt="TU Wien Online Self Assessment User Study" />
+        <figcaption>The OSA landing page with integrated user study feedback information.</figcaption>
+      </figure>
+
+      <h3>Key Findings</h3>
+      <p>
+        In <em>Sortieren mit System</em>, participants frequently highlighted the algorithm-creation task as a strong
+        and motivating element. This indicates that the module successfully communicates its core goal: introducing
+        algorithmic thinking, especially in the second assignment. At the same time, multiple participants reported
+        lacking orientation and feeling lost during parts of the module, particularly in the first assignment where
+        the intended path was not always clear.
+      </p>
+      <p>
+        In <em>Mit Sicherheit</em>, participants more often described the experience as informative and well-guided.
+        They especially valued the explanations and perceived the assignments as a practical extension of the
+        previously introduced concepts, for example asymmetric encryption.
+      </p>
+      <p>
+        The comparison suggests that effective modules require both: clear explanatory text and meaningful,
+        interactive self-exploration. Pure exploration without enough framing increases the risk that participants
+        lose orientation.
+      </p>
+
+      <h3>Outcomes for the Product</h3>
+      <ul>
+        <li>A first framework for module design was derived from the study findings.</li>
+        <li>Early pitfalls in task framing and instruction clarity were identified.</li>
+        <li>A first stress test of the platform was successful and uncovered implementation bugs.</li>
+        <li>Backend and database integration were evaluated under realistic usage conditions.</li>
+        <li>Concrete improvement suggestions for assignment and explanation design were collected.</li>
+        <li>Both module structure and explanatory text quality were systematically assessed.</li>
+      </ul>
+
+      <h3>Limitations</h3>
+      <p>
+        The study cohort consisted of computer science students. As a result, participants already had background
+        knowledge in parts of the tested topics, which limits how directly the findings can be generalized to all
+        prospective students.
+      </p>
+
+      <h3>Overall Feedback</h3>
+      <p>
+        Overall feedback was positive. Participants consistently described the interactive assignments as a clear
+        advantage over purely text-based knowledge checks. The main improvement request was clearer explanatory text
+        for assignments and stronger context about each module's goal and practical relevance.
+      </p>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════ -->
@@ -460,29 +543,19 @@
       </div>
     </section>
 
-    <!-- User Study -->
-    <section class="project-section">
-      <h2>User Study</h2>
-      <!-- TODO: Add details about the user study — methodology, number of participants, key findings, what was learned, how it influenced the design of the OSA. -->
-      <div class="content-placeholder">
-        <strong>TODO:</strong> User study details — methodology, number of participants, key findings, what was
-        learned, and how it influenced the design of the OSA. Add any relevant images or diagrams from the study.
-      </div>
-    </section>
-
     <!-- Outcome, Impact & Future Directions -->
     <section class="project-section">
       <h2>Outcome, Impact &amp; Future Directions</h2>
       <p>
         The OSA was first deployed as a mandatory component of TU Wien's
-        computer science admissions in 2024. It serves as both a study-preparation
+        computer science admissions in 2024 and was completed by <strong>[exact number pending]</strong> prospective students. It serves as both a study-preparation
         tool and a signal for prospective students to reflect on fit before committing to a programme.
       </p>
-      <!-- TODO: Add further details — usage statistics, student feedback, how it influenced admissions, expansion plans to other programmes, personal reflections on the project, and future directions. -->
-      <div class="content-placeholder">
-        <strong>TODO:</strong> Further details — usage statistics, student feedback, how it influenced
-        admissions outcomes, expansion plans to other programmes, personal reflections, and future directions.
-      </div>
+      <p>
+        While I am no longer personally involved in the project, I am excited to see how it continues to be used as a guidance tool for prospective students at TU Wien.
+        I am grateful for the opportunity to explore this very interesting topic and to contribute to a project that has the potential to help young people in their educational journey. Working on this project has not only strenghend my skills in research, web development, interaction, and educational design,
+        but also deepened my understanding of the challenges and opportunities in creating effective online learning tools. 
+      </p>
     </section>
 
     <!-- Tools and Languages -->
@@ -685,6 +758,161 @@
   p:last-child {
     margin-bottom: 0;
   }
+}
+
+// --- Design thinking visualization ---
+.design-thinking-visual {
+  margin: 1.75rem 0 0;
+  padding: 1.4rem 1.4rem 1.25rem;
+  border: 1px solid $border;
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(180deg, rgba($primary, 0.06) 0%, rgba($primary, 0.015) 100%),
+    $background-darker;
+}
+
+.design-thinking-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.4rem minmax(0, 1fr) 2.4rem minmax(0, 1fr) 2.4rem minmax(0, 1fr) 2.4rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
+
+  @media (max-width: 980px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dt-step {
+  position: relative;
+  padding: 1rem 0.95rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba($primary, 0.22);
+  background: rgba($surface, 0.72);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+
+  h4 {
+    margin: 0 0 0.45rem;
+    font-size: 0.98rem;
+    color: $primary;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: $text-secondary;
+  }
+}
+
+.dt-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.7rem;
+  border-radius: 50%;
+  background: $primary;
+  color: $text-on-primary;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.dt-connector {
+  position: relative;
+  align-self: center;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba($primary, 0.35), rgba($primary, 0.75), rgba($primary, 0.35));
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-top: 2px solid rgba($primary, 0.85);
+    border-right: 2px solid rgba($primary, 0.85);
+  }
+
+  &::before {
+    left: -0.05rem;
+    transform: translateY(-50%) rotate(-135deg);
+  }
+
+  &::after {
+    right: -0.05rem;
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  @media (max-width: 980px) {
+    display: block;
+    width: 2px;
+    height: 1.15rem;
+    margin: -0.1rem auto;
+    background: linear-gradient(180deg, rgba($primary, 0.35), rgba($primary, 0.75), rgba($primary, 0.35));
+
+    &::before,
+    &::after {
+      left: 50%;
+      width: 0.45rem;
+      height: 0.45rem;
+      border-top: 2px solid rgba($primary, 0.85);
+      border-right: 2px solid rgba($primary, 0.85);
+    }
+
+    &::before {
+      top: 0;
+      transform: translate(-50%, 0) rotate(-45deg);
+    }
+
+    &::after {
+      top: auto;
+      bottom: 0;
+      right: auto;
+      transform: translate(-50%, 0) rotate(135deg);
+    }
+  }
+}
+
+.design-thinking-loop {
+  position: relative;
+  height: 2.4rem;
+  margin: 0.85rem 0 0;
+
+  @media (max-width: 980px) {
+    height: 2rem;
+    margin-top: 0.9rem;
+  }
+}
+
+.design-thinking-loop-line {
+  position: absolute;
+  inset: 0 9% 0 9%;
+  border: 2px solid rgba($primary, 0.42);
+  border-top: 0;
+  border-radius: 0 0 1.25rem 1.25rem;
+}
+
+.design-thinking-loop-arrow {
+  position: absolute;
+  top: -0.05rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-top: 2px solid rgba($primary, 0.88);
+  border-right: 2px solid rgba($primary, 0.88);
+}
+
+.design-thinking-loop-arrow--left {
+  left: calc(9% - 0.35rem);
+  transform: rotate(-45deg);
+}
+
+.design-thinking-loop-arrow--right {
+  right: calc(9% - 0.35rem);
+  transform: rotate(-45deg);
 }
 
 // --- Tags ---
