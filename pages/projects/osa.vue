@@ -10,7 +10,7 @@
 		</p>
 
 		<p class="project-hook">
-			Prospective students often choose study programmes based on ülimited
+			Prospective students often choose study programmes based on limited
 			information such as brochures and open days — and then drop out when
 			reality doesn't match expectations. The OSA is TU Wien's answer to
 			that gap: an interactive self-assessment that lets you experience a
@@ -23,23 +23,18 @@
 		<!-- Motivation -->
 		<section class="project-section">
 			<h2>Motivation</h2>
-			<!-- TODO: Add your personal motivation — why you worked on the OSA, why you think it is important, what drove you to invest years into this project. This should be explanatory and motivational text in your own voice. -->
-			<div class="content-placeholder">
-				<strong>TODO:</strong> Personal motivation text — why you worked
-				on the OSA, why you believe it is important, and what drove you
-				to invest years into this project. This should be explanatory
-				and motivational text in your own voice.
-			</div>
 			<p>
-				The OSA sits at a question I find genuinely interesting: how do
-				you design an experience that helps someone understand
-				themselves better through interactive exploration of new
-				domains, rather than just describing and testing what they read
-				or already know? Most online assessments tell you if you're
-				right or wrong. The OSA was meant to do something harder —
-				surface your own interests and reactions to a domain you've
-				never encountered before. That design challenge kept me engaged
-				for four years.
+				The OSA adresses a question I find very interesting: how do you
+				design an experience that promotes self-reflection through
+				interactive exploration of new domains, rather than describing
+				and testing what has been read or already known? Most online
+				assessments tell you if you're right or wrong. Especially
+				important decisions like choosing a study programme can have
+				long-term consequences. The OSA was meant to support prospective
+				students explore their interests and reactions to a domain they
+				have never encountered before. Designing and implementing
+				solutions to various challenges in this area was a key
+				motivation for me to work on the OSA.
 			</p>
 		</section>
 
@@ -196,6 +191,14 @@
 				for prospective students.
 			</p>
 			<p>
+				The assignment flow was supported by a dedicated feedback system
+				for the experiment modules. It provided contextual help and
+				progressive hints, so participants could keep moving forward
+				without getting stuck on one task, while still preserving the
+				explorative nature of the learning process.
+			</p>
+			<OsaFeedbackFlowChart />
+			<p>
 				One key challenge the psychologists raised was not that such
 				assessments were impossible, but that the first experiment
 				became too time consuming to implement and still did not yield
@@ -232,6 +235,17 @@
 				assignment flow, which teaching approach they preferred, and
 				where they encountered problems while solving interactive tasks.
 			</p>
+			<figure class="float-right">
+				<NuxtImg
+					src="/img/projects/osa/user_study_analysis_overview.png"
+					alt="User study analysis overview"
+				/>
+				<figcaption>
+					User study analysis overview: how feedback from the study
+					was abstracted into a framework for future module design and
+					improvements to the existing OSA modules.
+				</figcaption>
+			</figure>
 
 			<h3>Methodology</h3>
 			<p>
@@ -259,6 +273,13 @@
 				in the OSA, so that participants could provide feedback at the
 				moment they were experiencing a certain aspect of the OSA.
 			</p>
+			<p>
+				This produced not only quantitative ratings, but also a large
+				body of qualitative feedback. Free-text input fields allowed
+				participants to describe confusion, motivation, missing
+				explanations, and suggestions in their own words at the exact
+				moment these reactions occurred.
+			</p>
 
 			<figure class="float-right">
 				<NuxtImg
@@ -270,6 +291,25 @@
 					information.
 				</figcaption>
 			</figure>
+
+			<h3>From Feedback to Framework</h3>
+			<p>
+				The qualitative comments were not treated as isolated quotes.
+				They were collected across all tested modules, compared side by
+				side, and grouped into recurring themes. This made it possible
+				to move from many individual remarks about specific screens or
+				tasks to a more abstract understanding of what worked well and
+				where the OSA needed structural improvements.
+			</p>
+			<p>
+				As the overview diagram shows, the process moved through three
+				levels: concrete in-situ feedback from the experiments, an
+				abstraction step where comments were clustered and categorized,
+				and finally a reusable framework for future module design. The
+				result was not just a list of fixes for the study prototype, but
+				a set of design principles for introductions, explanatory text,
+				task framing, feedback timing, and overall module progression.
+			</p>
 
 			<h3>Key Findings</h3>
 			<p>
@@ -299,8 +339,9 @@
 			<h3>Outcomes for the Product</h3>
 			<ul>
 				<li>
-					A first framework for module design was derived from the
-					study findings.
+					A first framework for module design was derived by
+					abstracting and categorizing the qualitative free-text
+					feedback from the study.
 				</li>
 				<li>
 					Early pitfalls in task framing and instruction clarity were
@@ -354,7 +395,17 @@
 				shows what the OSA includes, what participants must do, and how
 				the results are presented.
 			</p>
-			<!-- TODO: Add your own introductory text for this section — set the scene for showing the finished product. You could describe how it felt to see it deployed, what the final scope turned out to be, etc. -->
+			<figure class="full-width-figure">
+				<NuxtImg
+					src="/img/projects/osa/creating_new_module.jpg"
+					alt="Creating a new OSA module"
+				/>
+				<figcaption>
+					Creating a new module: the design and build process behind
+					OSA modules, showing how new experiment content and
+					structure were crafted and integrated into the platform.
+				</figcaption>
+			</figure>
 			<div class="content-placeholder">
 				<strong>TODO:</strong> Your own introductory text for this
 				section — set the scene for showing the finished product. You
@@ -417,18 +468,11 @@
 					<p>
 						<em>Fit für das Informatikstudium?!</em> — through this
 						questionnaire, participants have the opportunity to
-						learn about their expectations and motivation regarding
-						an informatics programme and the informatics profession.
-						Through well-chosen questions, they find out what suits
-						them and what they find rather uninteresting.
-					</p>
-					<p class="pillar-note">
-						This questionnaire was essential because the
-						psychologists found the original experiment too time
-						consuming to implement and the results did not deliver
-						the reliable character insights we wanted. It remained
-						the best way to capture quantitative self- and external
-						assessments.
+						learn about their suitability regarding the requirements
+						of an informatics programme and the informatics
+						profession. An additional external assessment allows
+						participants to get another perspective from someone who
+						knows them well, such as a friend or family member.
 					</p>
 				</div>
 				<div class="pillar">
@@ -898,6 +942,25 @@
 		color: $text-secondary;
 		font-style: italic;
 	}
+}
+
+.full-width-figure {
+	width: 100%;
+	margin: 1.5rem 0;
+}
+
+.full-width-figure img {
+	width: 100%;
+	border-radius: 0.5rem;
+	box-shadow: 0rem 0rem 0.5rem gray;
+	border: 0.2rem solid $primary;
+}
+
+.full-width-figure figcaption {
+	padding: 0.4rem 0.25rem 0;
+	font-size: 0.82rem;
+	color: $text-secondary;
+	font-style: italic;
 }
 
 // --- Phase sections ---
