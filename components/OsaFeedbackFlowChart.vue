@@ -96,7 +96,7 @@ aria-label="Assignment feedback flow"
 <tspan x="731" dy="15">the action was wrong</tspan>
 </text>
 </svg>
-<figcaption>Feedback system for OSA assignment modules.</figcaption>
+<figcaption>Feedback system for assignments in experiments.</figcaption>
 </figure>
 </template>
 

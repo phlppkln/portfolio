@@ -7,7 +7,7 @@
       <div class="header-content">
         <h1>Playground</h1>
         <p class="header-claim">
-          Explorations in data visualization, interaction design, and creative coding. This is where I prototype and test ideas.
+          Explorations in data visualization, interaction design, and creative coding or just random thoughts. This is where I prototype, test, and document things.
         </p>
       </div>
     </div>
@@ -36,7 +36,7 @@
         </div>
         <div class="col-xl-4 col-md-6 col-sm-12">
           <TheBaseCard
-            linkTo="#"
+            linkTo="/playground/ai-portfolio"
             imageAlt="This Portfolio — Built with AI"
             cardTitle="This Portfolio — Built with AI"
             cardDescription="Meta-exploration: this portfolio was restructured and updated with the help of an AI coding assistant, exploring how human-AI collaboration can accelerate creative development workflows."
@@ -52,6 +52,28 @@
             cardDescription="Visualizing Gaussian-blurred density distributions as interactive heatmaps. Sparse 100×100 grids with Gaussian-decayed clusters, rendered with D3."
             :cardHeight="0"
             :tags="['d3', 'nuxt', 'data visualization', 'heatmap', 'gaussian']"
+          />
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+          <TheBaseCard
+            linkTo="/playground/see-more"
+            imageSrc="/img/projects/seeMore/cp_facebook_post.jpg"
+            imageAlt="SeeMore Design Game"
+            cardTitle="SeeMore Design Game"
+            cardDescription="Design game exploring how people integrate green spaces into their urban paths. Players visited destinations and reduced stress by stopping at fictional green spaces, revealing insights about urban path choices."
+            :cardHeight="0"
+            :tags="['design game', 'user research', 'urban design', 'stress reduction']"
+          />
+        </div>
+        <div class="col-xl-4 col-md-6 col-sm-12">
+          <TheBaseCard
+            linkTo="/playground/typing-stars"
+            imageSrc="/img/projects/typing-stars/ts_game.png"
+            imageAlt="Typing Stars Game"
+            cardTitle="Typing Stars"
+            cardDescription="Mobile game designed to improve typing skills through engaging gameplay. Players type words to control a spaceship, navigating through space and collecting stars while avoiding obstacles."
+            :cardHeight="0"
+            :tags="['mobile game', 'android', 'java', 'game design', 'user testing']"
           />
         </div>
       </div>

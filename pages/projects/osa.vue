@@ -24,7 +24,7 @@
 		<section class="project-section">
 			<h2>Motivation</h2>
 			<p>
-				The OSA adresses a question I find very interesting: how do you
+				The OSA addresses a question I find very interesting: how do you
 				design an experience that promotes self-reflection through
 				interactive exploration of new domains, rather than describing
 				and testing what has been read or already known? Most online
@@ -68,8 +68,8 @@
 				interactive, self-directed experiments we had in mind?
 			</p>
 			<p>
-				Rigid enviroments like Moodle, surfaced different challenges and
-				missed opportunities, which led to the decision to build a
+				Rigid environments like Moodle, surfaced different challenges
+				and missed opportunities, which led to the decision to build a
 				custom solution. After a first proof of concept, a user study
 				was crucial for iterating on the design of the experiments and
 				the overall structure of the OSA. It revealed important insights
@@ -105,8 +105,7 @@
 						user's needs at the forefront of the development
 						process.
 					</p>
-				</div>
-			</details>
+					
 			<div
 				class="design-thinking-visual"
 				aria-label="Five-step design thinking process"
@@ -168,10 +167,12 @@
 					></span>
 				</div>
 			</div>
+				</div>
+			</details>
 		</section>
 
 		<section class="project-section">
-			<h2>The OSA: Proof of Concept</h2>
+			<h2>Proof of Concept</h2>
 			<p>
 				When exploring the usage of Moodle as the platform for the OSA,
 				it became obvious that using interactivity as a self-reflection
@@ -181,14 +182,66 @@
 				flexibility.
 			</p>
 			<p>
-				A first prototype became the foundation for the structure and
-				concept of the OSA, which allowed us to design and develop with
-				interactivity as a core principle. This version was developed
-				with two experiment/assignment modules, and a personal
-				questionnaire module created in collaboration with external
-				psychologists. The experiments were designed to be interactive
-				and engaging, with a focus on providing a hands-on experience
-				for prospective students.
+				Thus we developed a first prototype, with Vue.js as our frontend
+				framework and Strapi as a headless CMS for content management.
+				Strapi provides an extensive backend interface out-of-the-box
+				that provides a REST API to a HeidiSQL database, which made it
+				possible to quickly create a backend service for the OSA. Vue.js
+				allows us to create highly interactive frontend components where
+				experiments can be implemented with the necessary degree of
+				freedom and interactivity. This technical foundation allowed us
+				to quickly design and develop with interactivity as a core
+				principle.
+			</p>
+			<p>
+				The first proof of concept was developed with two
+				experiment/assignment modules, and a personal questionnaire
+				module created in collaboration with an external psychology
+				institute. The experiments were designed to be interactive and
+				engaging, with a focus on providing a hands-on experience for
+				prospective students. One key challenge we encountered early on,
+				was that psychological assessment based on interactive
+				experiments were not always reliable and accurate. Even when
+				guided carefully, the user is still in control in unsupervised
+				environments. Internal factors like motivation, attention, and
+				external factors like distractions can have a significant impact
+				on the results of interactive experiments. We tried to address
+				various of such factors in the first experiment, however it
+				proved to be a time- and resource intensive process.
+			</p>
+			<p>
+				To further improve the reliability of the assessment, we needed
+				to include a psychologically validated questionnaire. Although
+				it is part of the OSA, it follows a different approach
+				than the interactive experiments. The questionnaire is based on
+				a well-established psychological assessment, which has been
+				validated externally. It provides a structured and standardized
+				way to assess certain traits or characteristics that are
+				relevant to the informatics study programme. The interactive
+				experiments, on the other hand, are designed to provide a more
+				experiential and self-directed form of assessment. They allow
+				prospective students to engage with the content in a more
+				hands-on way, which can be valuable for self-reflection and
+				exploration. However, they may not always provide reliable
+				quantitative data due to the various factors mentioned earlier.
+				Therefore, the combination of both approaches allows us to
+				leverage the strengths of each: the questionnaire provides a
+				reliable and validated assessment, while the interactive
+				experiments offer a more engaging and exploratory experience for
+				prospective students.
+			</p>
+			<h3>The Experiments</h3>
+			<p>
+				Each of the two experiments consisted of an introduction, a first
+				interactive task, additional information, and a second, harder
+				interactive task. As a conclusion, more advanced concepts were
+				presented to give the participants the opportunity to explore
+				the topic further. This was intended as a starting point for
+				self-directed learning for participants who wanted to dive
+				deeper into the topic after completing the OSA. The tasks within
+				the OSA were designed to be solvable without prior knowledge,
+				but still required participants to apply new concepts and think
+				critically.
 			</p>
 			<p>
 				The assignment flow was supported by a dedicated feedback system
@@ -197,27 +250,54 @@
 				without getting stuck on one task, while still preserving the
 				explorative nature of the learning process.
 			</p>
-			<OsaFeedbackFlowChart />
+			<div
+				class="flowchart-collapsible"
+				:class="{ 'is-open': flowchartOpen }"
+			>
+				<div
+					class="flowchart-peek-body"
+					@click="!flowchartOpen && (flowchartOpen = true)"
+				>
+					<OsaFeedbackFlowChart />
+				</div>
+				<button
+					class="flowchart-expand-btn"
+					@click="flowchartOpen = !flowchartOpen"
+				>
+					{{ flowchartOpen ? 'Collapse diagram' : 'View full diagram' }}
+				</button>
+			</div>
+
+			<h4>Two Didactic Approaches</h4>
 			<p>
-				One key challenge the psychologists raised was not that such
-				assessments were impossible, but that the first experiment
-				became too time consuming to implement and still did not yield
-				the reliable character insights we wanted. They wanted the
-				questionnaire to remain part of the OSA because it provided
-				important quantitative metrics through self-assessment
-				("Selbsteinschätzung") and external assessment
-				("Fremdeinschätzung"), while the interactive experiments were
-				more useful for qualitative, experience-based feedback.
+				The two modules were deliberately designed with contrasting
+				instructional strategies — a built-in design experiment to
+				determine which approach better serves the OSA's goal of
+				conveying what a computer science programme actually demands.
 			</p>
-			<p>
-				The first version of the OSA was used as a basis for the user
-				study, which provided valuable feedback for the design and
-				direction of the OSA in subsequent iterations.The combination of
-				interactive experiments and a personal questionnaire aimed to
-				provide a comprehensive self-assessment experience for
-				prospective students, helping them make more informed decisions
-				about their study choices.
-			</p>
+			<ul>
+				<li>
+					<strong><em>Sortieren mit System</em> — knowledge through
+					doing:</strong> No upfront explanation is given. The sorting
+					algorithm is introduced progressively <em>during</em> task
+					solving, so understanding is built through hands-on engagement
+					rather than read first and applied second. Tasks: sorting
+					cards manually, then constructing a sorting algorithm from
+					scratch.
+				</li>
+				<li>
+					<strong><em>Mit Sicherheit</em> — explanation before
+					application:</strong> Detailed information is provided
+					<em>before</em> each task; assignments then verify whether
+					participants can apply what they learned. The module also
+					introduces <em>storytelling</em>: the first task is framed
+					around decrypting an intercepted message to catch a criminal,
+					the second around establishing an encrypted channel between
+					friends — testing whether narrative context improves engagement
+					with abstract concepts.
+				</li>
+			</ul>
+			
 		</section>
 
 		<!-- User Study -->
@@ -226,46 +306,36 @@
 			<p>
 				To validate the interaction and instructional design of the OSA
 				early, a user study was conducted with
-				<strong>[exact number pending]</strong> computer science
-				students, who were given access to the OSA in the state as
-				described before.
+				28 computer science
+				students, who were given access to the OSA prototype.
 			</p>
 			<p>
 				The study focused on whether participants understood the
 				assignment flow, which teaching approach they preferred, and
 				where they encountered problems while solving interactive tasks.
 			</p>
+
 			<figure class="float-right">
 				<NuxtImg
-					src="/img/projects/osa/user_study_analysis_overview.png"
-					alt="User study analysis overview"
+					src="/img/projects/osa/user_study.png"
+					alt="TU Wien Online Self Assessment User Study"
 				/>
 				<figcaption>
-					User study analysis overview: how feedback from the study
-					was abstracted into a framework for future module design and
-					improvements to the existing OSA modules.
+					The OSA landing page with integrated user study feedback
+					information.
 				</figcaption>
 			</figure>
 
 			<h3>Methodology</h3>
 			<p>
-				Participants completed two interactive modules with
-				intentionally different didactic styles:
+				Participants completed both modules described above — the
+				exploration-first <em>Sortieren mit System</em> and the
+				explanation-first <em>Mit Sicherheit</em> — and rated each
+				separately before comparing them directly. The study asked
+				which module was better suited for conveying study requirements,
+				more informative, more enjoyable to work through, and more
+				appealing overall.
 			</p>
-			<ul>
-				<li>
-					<em>Sortieren mit System</em> followed a more exploratory
-					and self-directed approach with less explanations and a
-					stronger focus on understanding a topic through solving
-					interactive assignments.
-				</li>
-				<li>
-					<em>Mit Sicherheit</em> followed a more formalized structure
-					with clearer explanatory passages before and between
-					assignments. The assignments were used to apply and deepen
-					the previously introduced concepts.
-				</li>
-			</ul>
 			<p>
 				The feedback of participants was collected through
 				questionnaires about various aspects about their experience.
@@ -280,37 +350,6 @@
 				explanations, and suggestions in their own words at the exact
 				moment these reactions occurred.
 			</p>
-
-			<figure class="float-right">
-				<NuxtImg
-					src="/img/projects/osa/user_study.png"
-					alt="TU Wien Online Self Assessment User Study"
-				/>
-				<figcaption>
-					The OSA landing page with integrated user study feedback
-					information.
-				</figcaption>
-			</figure>
-
-			<h3>From Feedback to Framework</h3>
-			<p>
-				The qualitative comments were not treated as isolated quotes.
-				They were collected across all tested modules, compared side by
-				side, and grouped into recurring themes. This made it possible
-				to move from many individual remarks about specific screens or
-				tasks to a more abstract understanding of what worked well and
-				where the OSA needed structural improvements.
-			</p>
-			<p>
-				As the overview diagram shows, the process moved through three
-				levels: concrete in-situ feedback from the experiments, an
-				abstraction step where comments were clustered and categorized,
-				and finally a reusable framework for future module design. The
-				result was not just a list of fixes for the study prototype, but
-				a set of design principles for introductions, explanatory text,
-				task framing, feedback timing, and overall module progression.
-			</p>
-
 			<h3>Key Findings</h3>
 			<p>
 				In <em>Sortieren mit System</em>, participants frequently
@@ -329,41 +368,43 @@
 				practical extension of the previously introduced concepts, for
 				example asymmetric encryption.
 			</p>
+
 			<p>
 				The comparison suggests that effective modules require both:
 				clear explanatory text and meaningful, interactive
 				self-exploration. Pure exploration without enough framing
 				increases the risk that participants lose orientation.
 			</p>
+			<figure class="float-right">
+				<NuxtImg
+					src="/img/projects/osa/user_study_analysis_overview.png"
+					alt="User study analysis overview"
+				/>
+				<figcaption>
+					User study analysis overview: how feedback from the study
+					was abstracted into a framework for future module design and
+					improvements to the existing OSA modules.
+				</figcaption>
+			</figure>
 
-			<h3>Outcomes for the Product</h3>
-			<ul>
-				<li>
-					A first framework for module design was derived by
-					abstracting and categorizing the qualitative free-text
-					feedback from the study.
-				</li>
-				<li>
-					Early pitfalls in task framing and instruction clarity were
-					identified.
-				</li>
-				<li>
-					A first stress test of the platform was successful and
-					uncovered implementation bugs.
-				</li>
-				<li>
-					Backend and database integration were evaluated under
-					realistic usage conditions.
-				</li>
-				<li>
-					Concrete improvement suggestions for assignment and
-					explanation design were collected.
-				</li>
-				<li>
-					Both module structure and explanatory text quality were
-					systematically assessed.
-				</li>
-			</ul>
+			<h3>From Feedback to Framework</h3>
+			<p>
+				The qualitative comments were not treated as isolated quotes.
+				They were collected across all tested modules, compared side by
+				side, and grouped into recurring themes. This made it possible
+				to move from many individual remarks about specific screens or
+				tasks to a more abstract understanding of what worked well and
+				where the OSA needed structural improvements.
+			</p>
+			<p>
+				As the overview diagram shows, the process moved through four
+				levels: concrete in-situ feedback from the experiments, an
+				organizational step where irrelevant comments were discarded and similar comments categorized,
+				an abstraction step where key insights were distilled, and finally a reusable framework for future module design. The
+				result was not just a list of fixes for the study prototype, but
+				a set of design principles for introductions, explanatory text,
+				task framing, feedback timing, and overall module progression.
+			</p>
 
 			<h3>Limitations</h3>
 			<p>
@@ -372,28 +413,14 @@
 				of the tested topics, which limits how directly the findings can
 				be generalized to all prospective students.
 			</p>
-
-			<h3>Overall Feedback</h3>
-			<p>
-				Overall feedback was positive. Participants consistently
-				described the interactive assignments as a clear advantage over
-				purely text-based knowledge checks. The main improvement request
-				was clearer explanatory text for assignments and stronger
-				context about each module's goal and practical relevance.
-			</p>
 		</section>
 
-		<!-- ═══════════════════════════════════════════════════════ -->
-		<!-- The OSA — the finished product                         -->
-		<!-- ═══════════════════════════════════════════════════════ -->
 		<section class="project-section">
-			<h2>The OSA: The Finished Product</h2>
+			<h2>The Finished Product</h2>
 			<p>
-				The following presents the finished and released Online Self
-				Assessment — the product that emerged from the design thinking
-				process, proof of concept, expert interviews, and user study. It
-				shows what the OSA includes, what participants must do, and how
-				the results are presented.
+				After successfully validating the core idea and gather insights from the user study participants, 
+				we created our next experiment modules. The design and development of these modules was guided by the framework we derived from the user study feedback.
+				This gave us a structure way to apply the gained insights to new modules as show here:
 			</p>
 			<figure class="full-width-figure">
 				<NuxtImg
@@ -401,37 +428,41 @@
 					alt="Creating a new OSA module"
 				/>
 				<figcaption>
-					Creating a new module: the design and build process behind
+					Creating a new module: an early design and build process behind
 					OSA modules, showing how new experiment content and
-					structure were crafted and integrated into the platform.
+					structure were crafted.
 				</figcaption>
 			</figure>
-			<div class="content-placeholder">
-				<strong>TODO:</strong> Your own introductory text for this
-				section — set the scene for showing the finished product. You
-				could describe how it felt to see it deployed, what the final
-				scope turned out to be, etc.
-			</div>
+			<p>
+				Each of the next modules was based on the same structure, but adapted to the specific topic and domain. 
+				The framework allowed us to design and implement new modules in a more efficient way, while still ensuring that they were engaging, informative, and well-structured.
+			</p>
+			<p>
+				These modules followed the same structure:
+			</p>
+			<ol>
+				<li>Introduction to the topic and its relevance to the informatics domain.</li>
+				<li>If applicable a brief overview of background information.</li>
+				<li>A first interactive assignment with a tutorial to minimize UX and UI confusion during the assignment.</li>
+				<li>A bridge section that gives explanatory text and more advanced information leading to the second assignment.</li>
+				<li>A second, more challenging interactive assignment. If necessary another tutorial is provided to assist participants before starting the assignment.</li>
+				<li>A conclusion that presents more advanced concepts and encourages further exploration of the topic.</li>
+			</ol>
 		</section>
 
 		<!-- The OSA: How It Works -->
 		<section class="project-section">
-			<h3>How It Works</h3>
+			<h3>Integration into the Admission Process</h3>
 			<p>
-				No specialised preparation is required for the OSA. The OSA can
-				be interrupted and resumed later, but it is recommended to
-				complete it in one sitting. For a full completion, participants
-				should allow approximately 90–120 minutes.
+				After finishing five experiments, a final version was integrated as a mandatory part of the admission process of the Bachelor program "Computer Science" at the Technische Universität Wien. 
+				Thus following requirements were formulated: 
 			</p>
-			<p>
-				After selecting the OSA for a programme, participants see a
-				group of independent modules that must be fully completed. The
-				individual modules can be worked through in any order, but since
-				some content may build on previous modules, it is recommended to
-				follow the suggested order. The information sections and results
-				can be reviewed at any time, but the tasks and questionnaires
-				cannot be repeated.
-			</p>
+			<ul>
+				<li>No specialized preparation is required for the OSA.</li>
+				<li>The OSA can be interrupted and resumed later, but it is recommended to complete it in one sitting. A full completion takes approximately 90-120 minutes.</li>
+				<li>The individual modules can be worked through in any order.</li>
+				<li>Although the experiments can be repeated, only the first completion is recorded for the final results.</li>
+			</ul>
 			<p>The OSA Computer Science consists of four parts:</p>
 
 			<!-- Four Parts -->
@@ -607,7 +638,7 @@
 						In this module, participants learn how graphs are used
 						in informatics and what different types of graphs exist.
 						They learn the fundamentals applied in informatics to
-						create and analyse graphs, and try to represent data in
+						create and analyze graphs, and try to represent data in
 						a new way.
 					</p>
 				</div>
@@ -856,7 +887,7 @@
 				While I am no longer personally involved in the project, I am
 				excited to see how it continues to be used as a guidance tool
 				for prospective students at TU Wien. Working on this project has
-				not only strenghend my skills in research, web development,
+				not only strengthened my skills in research, web development,
 				interaction, and educational design, but also deepened my
 				understanding of the challenges and opportunities in creating
 				effective online learning tools.
@@ -892,7 +923,10 @@
 	</div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+const flowchartOpen = ref(false)
+</script>
 
 <style scoped lang="scss">
 .project-section {
@@ -943,6 +977,32 @@
 		font-style: italic;
 	}
 }
+.float-left {
+	float: left;
+	width: 40%;
+	margin: 0.25rem 2rem 1.5rem 0;
+
+	@media (max-width: 768px) {
+		float: none;
+		width: 100%;
+		margin: 1.5rem 0;
+	}
+
+	img {
+		width: 100%;
+		border-radius: 0.5rem;
+		box-shadow: 0rem 0rem 0.5rem gray;
+		border: 0.2rem solid $primary;
+	}
+
+	figcaption {
+		padding: 0.4rem 0.25rem 0;
+		font-size: 0.82rem;
+		color: $text-secondary;
+		font-style: italic;
+	}
+}
+
 
 .full-width-figure {
 	width: 100%;
@@ -1093,15 +1153,6 @@
 .design-thinking-visual {
 	margin: 1.75rem 0 0;
 	padding: 1.4rem 1.4rem 1.25rem;
-	border: 1px solid $border;
-	border-radius: 0.75rem;
-	background:
-		linear-gradient(
-			180deg,
-			rgba($primary, 0.06) 0%,
-			rgba($primary, 0.015) 100%
-		),
-		$background-darker;
 }
 
 .design-thinking-flow {
@@ -1111,6 +1162,7 @@
 		2.4rem minmax(0, 1fr) 2.4rem minmax(0, 1fr);
 	gap: 0.75rem;
 	align-items: stretch;
+	
 
 	@media (max-width: 980px) {
 		grid-template-columns: 1fr;
@@ -1413,6 +1465,64 @@
 		&:hover {
 			text-decoration: underline;
 		}
+	}
+}
+
+// --- Flowchart peek/expand ---
+.flowchart-collapsible {
+	margin: 1.25rem 0;
+	border: 1px solid $border;
+	border-radius: 0.5rem;
+	overflow: hidden;
+}
+
+.flowchart-peek-body {
+	max-height: 155px;
+	overflow: hidden;
+	transition: max-height 0.4s ease;
+	position: relative;
+	cursor: pointer;
+
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 80px;
+		background: linear-gradient(to bottom, transparent, $background);
+		pointer-events: none;
+		transition: opacity 0.3s;
+	}
+
+	.is-open & {
+		max-height: 1200px;
+		cursor: default;
+
+		&::after {
+			opacity: 0;
+		}
+	}
+}
+
+.flowchart-expand-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 0.55rem;
+	border: none;
+	border-top: 1px solid $border;
+	background: $background-darker;
+	color: $primary;
+	font-size: 0.83rem;
+	font-family: 'Space Grotesk', sans-serif;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s;
+
+	&:hover {
+		background: $border;
 	}
 }
 

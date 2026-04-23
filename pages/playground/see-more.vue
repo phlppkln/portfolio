@@ -59,24 +59,6 @@
       <div class="col-md-5 col-xl-6 col-sm-12">
         <NuxtImg class="image" src="/img/projects/seeMore/dg_box1.jpg" />
       </div>
-<!--       <div class="col-md-5 col-xl-6 col-sm-12">
-        <NuxtImg
-          class="image"
-          src="/img/seemore/dg_3d_printing.jpg"
-        />
-      </div>
-      <div class="col-md-5 col-xl-6 col-sm-12">
-        <NuxtImg
-          class="image"
-          src="/img/seemore/dg_map.png"
-        />
-      </div>
-      <div class="col-md-5 col-xl-6 col-sm-12">
-        <NuxtImg
-          class="image"
-          src="/img/seemore/dg_session.jpg"
-        />
-      </div> -->
     </div>
 
     
