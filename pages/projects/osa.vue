@@ -105,68 +105,78 @@
 						user's needs at the forefront of the development
 						process.
 					</p>
-					
-			<div
-				class="design-thinking-visual"
-				aria-label="Five-step design thinking process"
-			>
-				<div class="design-thinking-flow">
-					<div class="dt-step">
-						<span class="dt-step-num">1</span>
-						<h4>Empathize</h4>
-						<p>
-							Understand prospective students and the context
-							around choosing a programme.
-						</p>
+
+					<div
+						class="design-thinking-visual"
+						aria-label="Five-step design thinking process"
+					>
+						<div class="design-thinking-flow">
+							<div class="dt-step">
+								<div class="pillar-header">
+									<div class="pillar-num">1</div>
+									<h4>Empathize</h4>
+								</div>
+								<p>
+									Understand prospective students and the
+									context around choosing a programme.
+								</p>
+							</div>
+							<div class="dt-connector" aria-hidden="true"></div>
+							<div class="dt-step">
+								<div class="pillar-header">
+									<div class="pillar-num">2</div>
+									<h4>Define</h4>
+								</div>
+								<p>
+									Translate research into clear decisions and
+									paths forward.
+								</p>
+							</div>
+							<div class="dt-connector" aria-hidden="true"></div>
+							<div class="dt-step">
+								<div class="pillar-header">
+									<div class="pillar-num">3</div>
+									<h4>Ideate</h4>
+								</div>
+								<p>
+									Develop module concepts, task structures,
+									and interaction ideas with stakeholders.
+								</p>
+							</div>
+							<div class="dt-connector" aria-hidden="true"></div>
+							<div class="dt-step">
+								<div class="pillar-header">
+									<div class="pillar-num">4</div>
+									<h4>Prototype</h4>
+								</div>
+								<p>
+									Build and compare technical and pedagogical
+									variants.
+								</p>
+							</div>
+							<div class="dt-connector" aria-hidden="true"></div>
+							<div class="dt-step">
+								<div class="pillar-header">
+									<div class="pillar-num">5</div>
+									<h4>Test</h4>
+								</div>
+								<p>
+									Evaluate clarity, task flow, and technical
+									robustness through user study feedback and
+									iteration.
+								</p>
+							</div>
+						</div>
+						<div class="design-thinking-loop" aria-hidden="true">
+							<span class="design-thinking-loop-line"></span>
+							<span
+								class="design-thinking-loop-arrow design-thinking-loop-arrow--left"
+							></span>
+							<span
+								class="design-thinking-loop-arrow design-thinking-loop-arrow--right"
+							></span>
+						</div>
 					</div>
-					<div class="dt-connector" aria-hidden="true"></div>
-					<div class="dt-step">
-						<span class="dt-step-num">2</span>
-						<h4>Define</h4>
-						<p>
-							Translate research into clear decisions and paths
-							forward.
-						</p>
-					</div>
-					<div class="dt-connector" aria-hidden="true"></div>
-					<div class="dt-step">
-						<span class="dt-step-num">3</span>
-						<h4>Ideate</h4>
-						<p>
-							Develop module concepts, task structures, and
-							interaction ideas with stakeholders.
-						</p>
-					</div>
-					<div class="dt-connector" aria-hidden="true"></div>
-					<div class="dt-step">
-						<span class="dt-step-num">4</span>
-						<h4>Prototype</h4>
-						<p>
-							Build and compare technical and pedagogical
-							variants.
-						</p>
-					</div>
-					<div class="dt-connector" aria-hidden="true"></div>
-					<div class="dt-step">
-						<span class="dt-step-num">5</span>
-						<h4>Test</h4>
-						<p>
-							Evaluate clarity, task flow, and technical
-							robustness through user study feedback and
-							iteration.
-						</p>
-					</div>
-				</div>
-				<div class="design-thinking-loop" aria-hidden="true">
-					<span class="design-thinking-loop-line"></span>
-					<span
-						class="design-thinking-loop-arrow design-thinking-loop-arrow--left"
-					></span>
-					<span
-						class="design-thinking-loop-arrow design-thinking-loop-arrow--right"
-					></span>
-				</div>
-			</div>
 				</div>
 			</details>
 		</section>
@@ -212,9 +222,9 @@
 			<p>
 				To further improve the reliability of the assessment, we needed
 				to include a psychologically validated questionnaire. Although
-				it is part of the OSA, it follows a different approach
-				than the interactive experiments. The questionnaire is based on
-				a well-established psychological assessment, which has been
+				it is part of the OSA, it follows a different approach than the
+				interactive experiments. The questionnaire is based on a
+				well-established psychological assessment, which has been
 				validated externally. It provides a structured and standardized
 				way to assess certain traits or characteristics that are
 				relevant to the informatics study programme. The interactive
@@ -232,12 +242,12 @@
 			</p>
 			<h3>The Experiments</h3>
 			<p>
-				Each of the two experiments consisted of an introduction, a first
-				interactive task, additional information, and a second, harder
-				interactive task. As a conclusion, more advanced concepts were
-				presented to give the participants the opportunity to explore
-				the topic further. This was intended as a starting point for
-				self-directed learning for participants who wanted to dive
+				Each of the two experiments consisted of an introduction, a
+				first interactive task, additional information, and a second,
+				harder interactive task. As a conclusion, more advanced concepts
+				were presented to give the participants the opportunity to
+				explore the topic further. This was intended as a starting point
+				for self-directed learning for participants who wanted to dive
 				deeper into the topic after completing the OSA. The tasks within
 				the OSA were designed to be solvable without prior knowledge,
 				but still required participants to apply new concepts and think
@@ -264,7 +274,9 @@
 					class="flowchart-expand-btn"
 					@click="flowchartOpen = !flowchartOpen"
 				>
-					{{ flowchartOpen ? 'Collapse diagram' : 'View full diagram' }}
+					{{
+						flowchartOpen ? "Collapse diagram" : "View full diagram"
+					}}
 				</button>
 			</div>
 
@@ -277,27 +289,32 @@
 			</p>
 			<ul>
 				<li>
-					<strong><em>Sortieren mit System</em> — knowledge through
-					doing:</strong> No upfront explanation is given. The sorting
-					algorithm is introduced progressively <em>during</em> task
-					solving, so understanding is built through hands-on engagement
-					rather than read first and applied second. Tasks: sorting
-					cards manually, then constructing a sorting algorithm from
+					<strong
+						><em>Sortieren mit System</em> — knowledge through
+						doing:</strong
+					>
+					No upfront explanation is given. The sorting algorithm is
+					introduced progressively <em>during</em> task solving, so
+					understanding is built through hands-on engagement rather
+					than read first and applied second. Tasks: sorting cards
+					manually, then constructing a sorting algorithm from
 					scratch.
 				</li>
 				<li>
-					<strong><em>Mit Sicherheit</em> — explanation before
-					application:</strong> Detailed information is provided
-					<em>before</em> each task; assignments then verify whether
-					participants can apply what they learned. The module also
-					introduces <em>storytelling</em>: the first task is framed
-					around decrypting an intercepted message to catch a criminal,
-					the second around establishing an encrypted channel between
-					friends — testing whether narrative context improves engagement
-					with abstract concepts.
+					<strong
+						><em>Mit Sicherheit</em> — explanation before
+						application:</strong
+					>
+					Detailed information is provided <em>before</em> each task;
+					assignments then verify whether participants can apply what
+					they learned. The module also introduces
+					<em>storytelling</em>: the first task is framed around
+					decrypting an intercepted message to catch a criminal, the
+					second around establishing an encrypted channel between
+					friends — testing whether narrative context improves
+					engagement with abstract concepts.
 				</li>
 			</ul>
-			
 		</section>
 
 		<!-- User Study -->
@@ -305,8 +322,7 @@
 			<h2>User Study</h2>
 			<p>
 				To validate the interaction and instructional design of the OSA
-				early, a user study was conducted with
-				28 computer science
+				early, a user study was conducted with 28 computer science
 				students, who were given access to the OSA prototype.
 			</p>
 			<p>
@@ -331,10 +347,10 @@
 				Participants completed both modules described above — the
 				exploration-first <em>Sortieren mit System</em> and the
 				explanation-first <em>Mit Sicherheit</em> — and rated each
-				separately before comparing them directly. The study asked
-				which module was better suited for conveying study requirements,
-				more informative, more enjoyable to work through, and more
-				appealing overall.
+				separately before comparing them directly. The study asked which
+				module was better suited for conveying study requirements, more
+				informative, more enjoyable to work through, and more appealing
+				overall.
 			</p>
 			<p>
 				The feedback of participants was collected through
@@ -399,11 +415,13 @@
 			<p>
 				As the overview diagram shows, the process moved through four
 				levels: concrete in-situ feedback from the experiments, an
-				organizational step where irrelevant comments were discarded and similar comments categorized,
-				an abstraction step where key insights were distilled, and finally a reusable framework for future module design. The
-				result was not just a list of fixes for the study prototype, but
-				a set of design principles for introductions, explanatory text,
-				task framing, feedback timing, and overall module progression.
+				organizational step where irrelevant comments were discarded and
+				similar comments categorized, an abstraction step where key
+				insights were distilled, and finally a reusable framework for
+				future module design. The result was not just a list of fixes
+				for the study prototype, but a set of design principles for
+				introductions, explanatory text, task framing, feedback timing,
+				and overall module progression.
 			</p>
 
 			<h3>Limitations</h3>
@@ -418,9 +436,12 @@
 		<section class="project-section">
 			<h2>The Finished Product</h2>
 			<p>
-				After successfully validating the core idea and gather insights from the user study participants, 
-				we created our next experiment modules. The design and development of these modules was guided by the framework we derived from the user study feedback.
-				This gave us a structure way to apply the gained insights to new modules as show here:
+				After successfully validating the core idea and gather insights
+				from the user study participants, we created our next experiment
+				modules. The design and development of these modules was guided
+				by the framework we derived from the user study feedback. This
+				gave us a structured way to apply the gained insights to new
+				modules as show in this early concept of an experiment:
 			</p>
 			<figure class="full-width-figure">
 				<NuxtImg
@@ -428,102 +449,45 @@
 					alt="Creating a new OSA module"
 				/>
 				<figcaption>
-					Creating a new module: an early design and build process behind
-					OSA modules, showing how new experiment content and
+					Creating a new module: an early design and build process
+					behind OSA modules, showing how new experiment content and
 					structure were crafted.
 				</figcaption>
 			</figure>
 			<p>
-				Each of the next modules was based on the same structure, but adapted to the specific topic and domain. 
-				The framework allowed us to design and implement new modules in a more efficient way, while still ensuring that they were engaging, informative, and well-structured.
+				Each of the next modules was based on the same structure, but
+				adapted to the specific topic and domain. The framework allowed
+				us to design and implement new modules in a more efficient way,
+				while still ensuring that they were engaging, informative, and
+				well-structured.
 			</p>
-			<p>
-				These modules followed the same structure:
-			</p>
+			<p>These modules followed the same structure:</p>
 			<ol>
-				<li>Introduction to the topic and its relevance to the informatics domain.</li>
-				<li>If applicable a brief overview of background information.</li>
-				<li>A first interactive assignment with a tutorial to minimize UX and UI confusion during the assignment.</li>
-				<li>A bridge section that gives explanatory text and more advanced information leading to the second assignment.</li>
-				<li>A second, more challenging interactive assignment. If necessary another tutorial is provided to assist participants before starting the assignment.</li>
-				<li>A conclusion that presents more advanced concepts and encourages further exploration of the topic.</li>
+				<li>
+					Introduction to the topic and its relevance to the
+					informatics domain.
+				</li>
+				<li>
+					If applicable a brief overview of background information.
+				</li>
+				<li>
+					A first interactive assignment with a tutorial to minimize
+					UX and UI confusion during the assignment.
+				</li>
+				<li>
+					A bridge section that gives explanatory text and more
+					advanced information leading to the second assignment.
+				</li>
+				<li>
+					A second, more challenging interactive assignment. If
+					necessary another tutorial is provided to assist
+					participants before starting the assignment.
+				</li>
+				<li>
+					A conclusion that presents more advanced concepts and
+					encourages further exploration of the topic.
+				</li>
 			</ol>
-		</section>
-
-		<!-- The OSA: How It Works -->
-		<section class="project-section">
-			<h3>Integration into the Admission Process</h3>
-			<p>
-				After finishing five experiments, a final version was integrated as a mandatory part of the admission process of the Bachelor program "Computer Science" at the Technische Universität Wien. 
-				Thus following requirements were formulated: 
-			</p>
-			<ul>
-				<li>No specialized preparation is required for the OSA.</li>
-				<li>The OSA can be interrupted and resumed later, but it is recommended to complete it in one sitting. A full completion takes approximately 90-120 minutes.</li>
-				<li>The individual modules can be worked through in any order.</li>
-				<li>Although the experiments can be repeated, only the first completion is recorded for the final results.</li>
-			</ul>
-			<p>The OSA Computer Science consists of four parts:</p>
-
-			<!-- Four Parts -->
-			<div class="pillars pillars--four">
-				<div class="pillar">
-					<div class="pillar-num">1</div>
-					<h4>About Informatics</h4>
-					<p>
-						An introductory module providing an overview of the
-						field and application area of informatics. Participants
-						learn about the breadth of informatics as a discipline
-						and what can be studied at the Faculty of Informatics at
-						TU Wien.
-					</p>
-				</div>
-				<div class="pillar">
-					<div class="pillar-num">2</div>
-					<h4>Experiments</h4>
-					<p>
-						Solving everyday problems using the tools of
-						informatics. While working on these tasks, participants
-						experience how informatics thinks and operates. They can
-						check for themselves to what extent such requirements
-						suit them.
-					</p>
-					<p class="pillar-note">
-						At least four of the five experiment modules must be
-						completed to unlock the results.
-					</p>
-				</div>
-				<div class="pillar">
-					<div class="pillar-num">3</div>
-					<h4>Personal Questionnaire</h4>
-					<p>
-						<em>Fit für das Informatikstudium?!</em> — through this
-						questionnaire, participants have the opportunity to
-						learn about their suitability regarding the requirements
-						of an informatics programme and the informatics
-						profession. An additional external assessment allows
-						participants to get another perspective from someone who
-						knows them well, such as a friend or family member.
-					</p>
-				</div>
-				<div class="pillar">
-					<div class="pillar-num">4</div>
-					<h4>Results</h4>
-					<p>
-						After completing all modules of the OSA, participants
-						find a detailed presentation of their results. It can be
-						surprising or confirming to see what was accomplished
-						throughout the OSA.
-					</p>
-				</div>
-			</div>
-
-			<!-- TODO: Add an image showing the four parts in context (e.g. a screenshot of the OSA module selection or an overview diagram). -->
-			<div class="content-placeholder">
-				<strong>TODO:</strong> Image showing the four parts in context —
-				e.g. a screenshot of the OSA module selection or an overview
-				diagram illustrating how the parts relate.
-			</div>
 		</section>
 
 		<!-- The OSA: Experiments -->
@@ -839,6 +803,99 @@
 			</div>
 		</section>
 
+		<!-- The OSA: How It Works -->
+		<section class="project-section">
+			<h3>Integration into the Admission Process</h3>
+			<p>
+				After finishing five experiments, a final version was integrated
+				as a mandatory part of the admission process of the Bachelor
+				program "Computer Science" at the Technische Universität Wien.
+				Thus following requirements were formulated:
+			</p>
+			<ul>
+				<li>No specialized preparation is required for the OSA.</li>
+				<li>
+					The OSA can be interrupted and resumed later, but it is
+					recommended to complete it in one sitting. A full completion
+					takes approximately 90-120 minutes.
+				</li>
+				<li>
+					The individual modules can be worked through in any order.
+				</li>
+				<li>
+					Although the experiments can be repeated, only the first
+					completion is recorded for the final results.
+				</li>
+			</ul>
+			<p>
+				After implementing three more experiments following the design
+				framework described above, the OSA Computer Science consists of
+				four parts:
+			</p>
+
+			<!-- Four Parts -->
+			<div class="pillars pillars--four">
+				<div class="pillar">
+					<div class="pillar-header">
+						<div class="pillar-num">1</div>
+						<h4>About Informatics</h4>
+					</div>
+					<p>
+						An introductory module providing an overview of the
+						field and application area of informatics. Furthermore,
+						it gives basic information about the study program at
+						the TU Wien. Participants learn about the breadth of
+						informatics as a discipline and what can be studied at
+						the Faculty of Informatics at TU Wien.
+					</p>
+				</div>
+				<div class="pillar">
+					<div class="pillar-header">
+						<div class="pillar-num">2</div>
+						<h4>Experiments</h4>
+					</div>
+					<p>
+						Solving everyday problems using the tools of
+						informatics. While working on these tasks, participants
+						experience how informatics thinks and operates. They can
+						check for themselves to what extent such requirements
+						suit them.
+					</p>
+					<p class="pillar-note">
+						At least four of the five experiment modules must be
+						completed to unlock the results.
+					</p>
+				</div>
+				<div class="pillar">
+					<div class="pillar-header">
+						<div class="pillar-num">3</div>
+						<h4>Personal Questionnaire</h4>
+					</div>
+					<p>
+						<em>Fit für das Informatikstudium?!</em> — through this
+						questionnaire, participants have the opportunity to
+						learn about their suitability regarding the requirements
+						of an informatics programme and the informatics
+						profession. An additional external assessment allows
+						participants to get another perspective from someone who
+						knows them well, such as a friend or family member.
+					</p>
+				</div>
+				<div class="pillar">
+					<div class="pillar-header">
+						<div class="pillar-num">4</div>
+						<h4>Results</h4>
+					</div>
+					<p>
+						After completing all modules of the OSA, participants
+						find a detailed presentation of their results. It can be
+						surprising or confirming to see what was accomplished
+						throughout the OSA.
+					</p>
+				</div>
+			</div>
+		</section>
+
 		<!-- Results & Analysis -->
 		<section class="project-section">
 			<h2>Results &amp; Analysis</h2>
@@ -924,8 +981,8 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-const flowchartOpen = ref(false)
+import { ref } from "vue";
+const flowchartOpen = ref(false);
 </script>
 
 <style scoped lang="scss">
@@ -1002,7 +1059,6 @@ const flowchartOpen = ref(false)
 		font-style: italic;
 	}
 }
-
 
 .full-width-figure {
 	width: 100%;
@@ -1162,7 +1218,6 @@ const flowchartOpen = ref(false)
 		2.4rem minmax(0, 1fr) 2.4rem minmax(0, 1fr);
 	gap: 0.75rem;
 	align-items: stretch;
-	
 
 	@media (max-width: 980px) {
 		grid-template-columns: 1fr;
@@ -1380,6 +1435,12 @@ const flowchartOpen = ref(false)
 	}
 }
 
+.pillar-header {
+	display: flex;
+	flex-direction: row;
+	gap: 0.65rem;
+}
+
 .pillar-num {
 	display: inline-flex;
 	align-items: center;
@@ -1484,7 +1545,7 @@ const flowchartOpen = ref(false)
 	cursor: pointer;
 
 	&::after {
-		content: '';
+		content: "";
 		position: absolute;
 		bottom: 0;
 		left: 0;
@@ -1516,7 +1577,7 @@ const flowchartOpen = ref(false)
 	background: $background-darker;
 	color: $primary;
 	font-size: 0.83rem;
-	font-family: 'Space Grotesk', sans-serif;
+	font-family: "Space Grotesk", sans-serif;
 	font-weight: 600;
 	cursor: pointer;
 	transition: background 0.15s;
