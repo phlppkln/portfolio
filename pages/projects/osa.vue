@@ -505,7 +505,7 @@
 			</p>
 			<p>The following experiments were created for the OSA:</p>
 
-			<details class="background-collapsible">
+			<details class="background-collapsible review-highlight">
 				<summary>
 					<span class="bg-summary-title">Variablen</span>
 					<span class="bg-summary-sub"
@@ -515,23 +515,46 @@
 				</summary>
 				<div class="bg-body">
 					<p>
-						In informatics, variables play a fundamental role as
-						basic building blocks of programming and data
-						processing. Variables serve as storage locations in a
-						computer's working memory where values can be stored and
-						retrieved or changed during the runtime of a programme.
+						Variables are fundamental building blocks of programming
+						— storage locations in a computer's working memory where
+						values can be stored, retrieved, and changed at runtime.
 					</p>
 					<p>
-						In this module, participants learn what variables are
-						and how they are constructed, where they are needed, how
-						they can be meaningfully used in a programme, and how
-						values can be swapped between variables — with
-						interactive examples.
+						The module introduces variables through a character
+						named Alex and visual containers that make the concept
+						tangible. Participants learn how variables are declared
+						and used in code, and solve two interactive tasks:
+						assigning values to variables, then swapping the
+						contents of variables using a spice jar puzzle.
 					</p>
+					<div class="experiment-screenshots">
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/variables-intro.png"
+								alt="Variablen module introduction screen with Alex character and variable containers"
+							/>
+							<figcaption>
+								Introduction: variables visualised as named
+								containers with the guide character Alex.
+							</figcaption>
+						</figure>
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/variables-assignment2.png"
+								alt="Variablen task 2: Das vierte Glas — swap spice jar variables puzzle"
+							/>
+							<figcaption>
+								Task 2 <em>Das vierte Glas</em>: participants
+								swap the contents of variable containers — a
+								hands-on introduction to the swap pattern in
+								programming.
+							</figcaption>
+						</figure>
+					</div>
 				</div>
 			</details>
 
-			<details class="background-collapsible">
+			<details class="background-collapsible review-highlight">
 				<summary>
 					<span class="bg-summary-title">Mit Sicherheit</span>
 					<span class="bg-summary-sub"
@@ -541,21 +564,46 @@
 				</summary>
 				<div class="bg-body">
 					<p>
-						Most people have heard of hacking attacks. They know
-						that caution is required with sensitive data on the
-						internet. To protect such data, different methods of
-						encryption are used. But how does encryption on the
-						internet actually work?
+						This module explores encryption — one of the most
+						practically relevant topics in informatics. Participants
+						learn how symmetric and asymmetric encryption work and
+						why they matter.
 					</p>
 					<p>
-						In this module, participants learn which encryption
-						methods exist and how they are applied in informatics.
-						They interactively try out decryption themselves.
+						Storytelling is used to frame both tasks: the first has
+						participants decrypt an intercepted message to catch a
+						criminal (<em>Das Versteck</em>); the second has them
+						set up an encrypted channel between two friends using
+						asymmetric keys (<em>Geheimniskrämer:innen</em>).
 					</p>
+					<div class="experiment-screenshots">
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/mit_sicherheit_assign1.png"
+								alt="Mit Sicherheit task 1: Das Versteck — substitution cipher decryption interface"
+							/>
+							<figcaption>
+								Task 1 <em>Das Versteck</em>: participants
+								decode a substitution cipher to find a hidden
+								location.
+							</figcaption>
+						</figure>
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/mit_sicherheit_assign2.png"
+								alt="Mit Sicherheit task 2: Geheimniskrämer:innen — asymmetric key assignment"
+							/>
+							<figcaption>
+								Task 2 <em>Geheimniskrämer:innen</em>:
+								participants assign public and private keys to
+								establish an encrypted communication channel.
+							</figcaption>
+						</figure>
+					</div>
 				</div>
 			</details>
 
-			<details class="background-collapsible">
+			<details class="background-collapsible review-highlight">
 				<summary>
 					<span class="bg-summary-title">Datenbanken</span>
 					<span class="bg-summary-sub"
@@ -564,24 +612,22 @@
 				</summary>
 				<div class="bg-body">
 					<p>
-						Databases enable the capture, storage, and provision of
-						related, structured data with well-defined data formats.
-						They support the efficient querying, modification, and
-						analysis of this data to fulfil information needs in
-						various application areas.
+						Databases are central to how software systems store and
+						retrieve structured information. This module introduces
+						the fundamentals of relational databases and SQL —
+						including querying, filtering, and modifying data —
+						through hands-on tasks that require no prior knowledge.
 					</p>
-					<p>
-						In this module, participants explore the fundamentals of
-						databases, including the structure of SQL (Structured
-						Query Language), methods for adding and querying data,
-						as well as essential DBMS statements and functions, with
-						particular attention to syntax — through hands-on
-						application.
-					</p>
+					<div class="content-placeholder">
+						<strong>TODO:</strong> Add 1–2 screenshots of the
+						Datenbanken module (e.g. the SQL input interface and/or
+						the result visualisation). Export from the OSA or record
+						a screen capture of a participant view.
+					</div>
 				</div>
 			</details>
 
-			<details class="background-collapsible">
+			<details class="background-collapsible review-highlight">
 				<summary>
 					<span class="bg-summary-title">Graphen</span>
 					<span class="bg-summary-sub"
@@ -591,24 +637,44 @@
 				</summary>
 				<div class="bg-body">
 					<p>
-						Complex data structures with countless connections
-						between individual data points can quickly become
-						confusing. Through graphs, we can represent this data in
-						a structured and understandable way. They are therefore
-						a nearly ubiquitous topic in informatics and allow data
-						to be displayed in a visual form.
+						Graphs let us represent and reason about connected data
+						— a concept that appears across almost every area of
+						informatics. This module introduces graph types,
+						directionality, and cycle detection through an
+						interactive graph-building interface.
 					</p>
 					<p>
-						In this module, participants learn how graphs are used
-						in informatics and what different types of graphs exist.
-						They learn the fundamentals applied in informatics to
-						create and analyze graphs, and try to represent data in
-						a new way.
+						Participants start by constructing graphs from scratch
+						in a guided tutorial, then apply what they learned to
+						identify all cycles in a given graph in the second task.
 					</p>
+					<div class="experiment-screenshots">
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/graphs-tutorial.png"
+								alt="Graphen interactive tutorial: adding nodes and edges to build a graph"
+							/>
+							<figcaption>
+								Tutorial: participants build a graph step by
+								step by adding nodes and directed edges.
+							</figcaption>
+						</figure>
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/graphs-assignment2.png"
+								alt="Graphen task 2: identify all cycles in a graph"
+							/>
+							<figcaption>
+								Task 2: participants identify all cycles in a
+								directed graph — applying their understanding of
+								graph traversal.
+							</figcaption>
+						</figure>
+					</div>
 				</div>
 			</details>
 
-			<details class="background-collapsible">
+			<details class="background-collapsible review-highlight">
 				<summary>
 					<span class="bg-summary-title">Sortieren mit System</span>
 					<span class="bg-summary-sub"
@@ -617,17 +683,28 @@
 				</summary>
 				<div class="bg-body">
 					<p>
-						Humans are usually able to intuitively sort a few
-						elements by a characteristic. But they quickly reach
-						their limits with larger quantities. For a computer,
-						however, it makes hardly any difference. But how do
-						computer programmes actually sort?
+						Sorting algorithms are among the most classic topics in
+						computer science education. This module introduces
+						algorithmic thinking through hands-on sorting — without
+						explaining the algorithm upfront. Participants first
+						sort cards manually using peek and pin controls, then
+						construct a sorting algorithm from scratch.
 					</p>
-					<p>
-						In this module, participants learn how to teach a
-						computer to sort. To do this, they create a so-called
-						sorting algorithm. It is interactive and fun.
-					</p>
+					<div
+						class="experiment-screenshots experiment-screenshots--single"
+					>
+						<figure>
+							<NuxtImg
+								src="/img/projects/osa/sortieren_mit_system.png"
+								alt="Sortieren mit System: card-sorting interface with peek and pin controls"
+							/>
+							<figcaption>
+								Task 1: participants sort a sequence of cards
+								using a minimal set of allowed operations —
+								peeking at values and pinning cards in place.
+							</figcaption>
+						</figure>
+					</div>
 				</div>
 			</details>
 		</section>
@@ -897,57 +974,46 @@
 		</section>
 
 		<!-- Results & Analysis -->
-		<section class="project-section">
+		<section class="project-section review-highlight">
 			<h2>Results &amp; Analysis</h2>
 			<p>
-				After completing all modules of the OSA, participants find a
-				detailed presentation of their results. All modules above must
-				have been completed first. It can be surprising or confirming to
-				see what was accomplished throughout the OSA.
+				After completing all modules, participants receive a detailed
+				results view. It brings together data from across the OSA:
+				attempt counts and hint usage per experiment task, a summary of
+				the personal questionnaire scores, and an overview of module
+				completion. The goal is to let participants reflect on how they
+				engaged with the content — not just whether they answered
+				correctly, but how they got there.
 			</p>
-			<p>
-				After completing the experiments, the OSA provides participants
-				with an analysis of how the experiments were solved. This gives
-				prospective students feedback on their approach and helps them
-				understand how they performed relative to the tasks.
-			</p>
-			<p>
-				The results section is where the data collected across all
-				modules comes together. Participants see a breakdown of how they
-				approached each experiment — not just whether they got it right,
-				but how many attempts it took, where they used hints, and how
-				they performed in the modules. They also get a summary of the
-				questionnaires, to be able to reflect on quantitative metrics as
-				well.
-			</p>
-			<!-- TODO: Add further details about results and experiment analysis — what exactly they show (e.g. comparison with other participants, correctness rates, solving process visualization). Add a screenshot of the results/analysis view. -->
 			<div class="content-placeholder">
-				<strong>TODO:</strong> Further details about the results and
-				experiment analysis — what exactly they show (e.g. comparison
-				with other participants, correctness rates, solving process
-				visualization). Add a screenshot of the results/analysis view.
+				<strong>TODO:</strong> Add a screenshot of the results /
+				analysis view. Also confirm what the results page exactly shows
+				— e.g. does it include a comparison to other participants? A
+				per-experiment solving-process visualisation? Update the
+				paragraph above accordingly.
 			</div>
 		</section>
 
 		<!-- Outcome, Impact & Future Directions -->
-		<section class="project-section">
+		<section class="project-section review-highlight">
 			<h2>Outcome, Impact &amp; Future Directions</h2>
 			<p>
-				The OSA was first deployed as a mandatory component of TU Wien's
-				computer science admissions in 2024 and was completed by
-				<strong>[exact number pending]</strong> prospective students. It
-				serves as both a study-preparation tool and a signal for
-				prospective students to reflect on fit before committing to a
-				programme.
+				The OSA launched as a mandatory component of TU Wien's computer
+				science admissions in 2024 and supported over 1,600
+				registrations in its first official release.
+				<span class="inline-todo"
+					>TODO: confirm exact number and whether "registrations" is
+					the right metric — or completions?</span
+				>
+				It serves as both a study-preparation tool and an early signal
+				for prospective students to reflect on fit before committing to
+				a programme.
 			</p>
 			<p>
-				While I am no longer personally involved in the project, I am
-				excited to see how it continues to be used as a guidance tool
-				for prospective students at TU Wien. Working on this project has
-				not only strengthened my skills in research, web development,
-				interaction, and educational design, but also deepened my
-				understanding of the challenges and opportunities in creating
-				effective online learning tools.
+				Though my direct involvement ended with the project phase, the
+				work shaped how I think about designing for exploration and
+				self-reflection — problems that sit at the intersection of
+				interaction design, educational research, and engineering.
 			</p>
 		</section>
 
@@ -972,10 +1038,15 @@
 				>Selection Sort Prototype (GitHub Pages)</a
 			>
 		</div>
-		<!-- TODO: Add link to the GitHub repository and any other relevant resources (e.g. the live OSA, publications, etc.) -->
 		<div class="content-placeholder">
-			<strong>TODO:</strong> Add link to the GitHub repository and any
-			other relevant resources (e.g. the live OSA, publications, etc.)
+			<strong>TODO:</strong> Add links to:
+			<ul style="margin: 0.5rem 0 0; padding-left: 1.25rem">
+				<li>Live OSA (if publicly accessible)</li>
+				<li>OSA GitHub repository (if public)</li>
+				<li>
+					Any thesis, paper, or publication related to the project
+				</li>
+			</ul>
 		</div>
 	</div>
 </template>
@@ -1631,4 +1702,83 @@ const flowchartOpen = ref(false);
 		height: 100%;
 	}
 }
+
+// --- Experiment screenshots grid (inside collapsibles) ---
+.experiment-screenshots {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	margin-top: 1.25rem;
+
+	@media (max-width: 640px) {
+		grid-template-columns: 1fr;
+	}
+
+	figure {
+		margin: 0;
+	}
+
+	img {
+		width: 100%;
+		border-radius: 0.4rem;
+		border: 0.15rem solid $border;
+		box-shadow: 0 0 0.4rem rgba(0, 0, 0, 0.1);
+		display: block;
+	}
+
+	figcaption {
+		margin-top: 0.35rem;
+		font-size: 0.8rem;
+		color: $text-secondary;
+		font-style: italic;
+		line-height: 1.5;
+	}
+}
+
+.experiment-screenshots--single {
+	grid-template-columns: 1fr;
+	max-width: 520px;
+}
+
+// --- Inline TODO marker ---
+.inline-todo {
+	display: inline-block;
+	margin: 0 0.15rem;
+	padding: 0.1rem 0.4rem;
+	border-radius: 0.25rem;
+	font-size: 0.78rem;
+	font-style: normal;
+	background: rgba($secondary, 0.1);
+	border: 1px solid rgba($secondary, 0.35);
+	color: $secondary;
+	vertical-align: middle;
+}
+
+// =====================================================
+// REVIEW HIGHLIGHT — remove .review-highlight from
+// elements and delete this block when review is done
+// =====================================================
+.review-highlight {
+	position: relative;
+	outline: 2px dashed #e8a317;
+	outline-offset: 3px;
+	border-radius: 0.5rem;
+
+	&::before {
+		content: "UPDATED";
+		position: absolute;
+		top: -0.7rem;
+		right: 0.75rem;
+		z-index: 10;
+		padding: 0.1rem 0.45rem;
+		border-radius: 0.25rem;
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		font-family: "Space Grotesk", sans-serif;
+		background: #e8a317;
+		color: #fff;
+	}
+}
+// =====================================================
 </style>
