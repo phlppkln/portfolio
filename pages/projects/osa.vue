@@ -20,24 +20,6 @@
 			the admission process of the informatics study program.
 		</p>
 
-		<!-- Motivation -->
-		<section class="project-section">
-			<h2>Motivation</h2>
-			<p>
-				The OSA addresses a question I find very interesting: how do you
-				design an experience that promotes self-reflection through
-				interactive exploration of new domains, rather than describing
-				and testing what has been read or already known? Most online
-				assessments tell you if you're right or wrong. Especially
-				important decisions like choosing a study programme can have
-				long-term consequences. The OSA was meant to support prospective
-				students explore their interests and reactions to a domain they
-				have never encountered before. Designing and implementing
-				solutions to various challenges in this area was a key
-				motivation for me to work on the OSA.
-			</p>
-		</section>
-
 		<!-- Approach -->
 		<section class="project-section">
 			<h2>Overall Approach</h2>
@@ -52,29 +34,12 @@
 				</figcaption>
 			</figure>
 			<p>
-				The chosen framework was the Design Thinking process, iterating
-				through several stages: a literature review to understand
-				existing self-assessment tools and frameworks, a proof of
-				concept to validate the core interactive idea and different
-				technological and pedagogical approaches, expert interviews to
-				gather direction and ideas for the experiments, a first
-				prototype of the full OSA, and a user study that helped identify
-				areas for improvement and guided subsequent implementations.
-			</p>
-			<p>
-				The Design Thinking process was iterative, with multiple rounds
-				of prototyping and testing. The project began with an open
-				question about platform: could Moodle support the kind of
-				interactive, self-directed experiments we had in mind?
-			</p>
-			<p>
-				Rigid environments like Moodle, surfaced different challenges
-				and missed opportunities, which led to the decision to build a
-				custom solution. After a first proof of concept, a user study
-				was crucial for iterating on the design of the experiments and
-				the overall structure of the OSA. It revealed important insights
-				about how participants interacted with the content and where
-				they encountered friction.
+				The project followed the Design Thinking process across several
+				stages: a literature review, a proof of concept, expert
+				interviews, a full prototype, and a user study that guided
+				subsequent iterations. Moodle proved too rigid for the kind of
+				interactive, self-directed experiments we had in mind, which led
+				to the decision to build a custom solution.
 			</p>
 
 			<details class="background-collapsible">
@@ -204,55 +169,17 @@
 				principle.
 			</p>
 			<p>
-				The first proof of concept was developed with two
-				experiment/assignment modules, and a personal questionnaire
-				module created in collaboration with an external psychology
-				institute. The experiments were designed to be interactive and
-				engaging, with a focus on providing a hands-on experience for
-				prospective students. One key challenge we encountered early on,
-				was that psychological assessment based on interactive
-				experiments were not always reliable and accurate. Even when
-				guided carefully, the user is still in control in unsupervised
-				environments. Internal factors like motivation, attention, and
-				external factors like distractions can have a significant impact
-				on the results of interactive experiments. We tried to address
-				various of such factors in the first experiment, however it
-				proved to be a time- and resource intensive process.
-			</p>
-			<p>
-				To further improve the reliability of the assessment, we needed
-				to include a psychologically validated questionnaire. Although
-				it is part of the OSA, it follows a different approach than the
-				interactive experiments. The questionnaire is based on a
-				well-established psychological assessment, which has been
-				validated externally. It provides a structured and standardized
-				way to assess certain traits or characteristics that are
-				relevant to the informatics study programme. The interactive
-				experiments, on the other hand, are designed to provide a more
-				experiential and self-directed form of assessment. They allow
-				prospective students to engage with the content in a more
-				hands-on way, which can be valuable for self-reflection and
-				exploration. However, they may not always provide reliable
-				quantitative data due to the various factors mentioned earlier.
-				Therefore, the combination of both approaches allows us to
-				leverage the strengths of each: the questionnaire provides a
-				reliable and validated assessment, while the interactive
-				experiments offer a more engaging and exploratory experience for
-				prospective students.
+				The first proof of concept included two interactive experiment
+				modules and a personal questionnaire developed with an external
+				psychology institute. A key challenge emerged early: in
+				unsupervised environments, interactive experiments are sensitive
+				to factors like motivation and distraction, making reliable
+				psychological assessment difficult. The validated questionnaire
+				was added to complement the experiments — covering what
+				structured assessment does well, while the interactive tasks
+				provide a more exploratory, self-directed experience.
 			</p>
 			<h3>The Experiments</h3>
-			<p>
-				Each of the two experiments consisted of an introduction, a
-				first interactive task, additional information, and a second,
-				harder interactive task. As a conclusion, more advanced concepts
-				were presented to give the participants the opportunity to
-				explore the topic further. This was intended as a starting point
-				for self-directed learning for participants who wanted to dive
-				deeper into the topic after completing the OSA. The tasks within
-				the OSA were designed to be solvable without prior knowledge,
-				but still required participants to apply new concepts and think
-				critically.
-			</p>
 			<p>
 				The assignment flow was supported by a dedicated feedback system
 				for the experiment modules. It provided contextual help and
@@ -344,27 +271,13 @@
 
 			<h3>Methodology</h3>
 			<p>
-				Participants completed both modules described above — the
-				exploration-first <em>Sortieren mit System</em> and the
-				explanation-first <em>Mit Sicherheit</em> — and rated each
-				separately before comparing them directly. The study asked which
-				module was better suited for conveying study requirements, more
-				informative, more enjoyable to work through, and more appealing
-				overall.
-			</p>
-			<p>
-				The feedback of participants was collected through
-				questionnaires about various aspects about their experience.
-				These questionnaires were integrated through comments directly
-				in the OSA, so that participants could provide feedback at the
-				moment they were experiencing a certain aspect of the OSA.
-			</p>
-			<p>
-				This produced not only quantitative ratings, but also a large
-				body of qualitative feedback. Free-text input fields allowed
-				participants to describe confusion, motivation, missing
-				explanations, and suggestions in their own words at the exact
-				moment these reactions occurred.
+				Participants completed both modules — the exploration-first
+				<em>Sortieren mit System</em> and the explanation-first
+				<em>Mit Sicherheit</em> — and rated each separately before
+				comparing them directly. Feedback was collected through
+				questionnaires embedded directly in the OSA, capturing
+				quantitative ratings and free-text comments at the moment
+				participants experienced each part.
 			</p>
 			<h3>Key Findings</h3>
 			<p>
@@ -405,23 +318,11 @@
 
 			<h3>From Feedback to Framework</h3>
 			<p>
-				The qualitative comments were not treated as isolated quotes.
-				They were collected across all tested modules, compared side by
-				side, and grouped into recurring themes. This made it possible
-				to move from many individual remarks about specific screens or
-				tasks to a more abstract understanding of what worked well and
-				where the OSA needed structural improvements.
-			</p>
-			<p>
-				As the overview diagram shows, the process moved through four
-				levels: concrete in-situ feedback from the experiments, an
-				organizational step where irrelevant comments were discarded and
-				similar comments categorized, an abstraction step where key
-				insights were distilled, and finally a reusable framework for
-				future module design. The result was not just a list of fixes
-				for the study prototype, but a set of design principles for
-				introductions, explanatory text, task framing, feedback timing,
-				and overall module progression.
+				Qualitative comments were grouped into recurring themes across
+				all modules, moving from individual remarks about specific
+				screens to a reusable set of design principles — covering
+				introductions, task framing, feedback timing, and module
+				progression.
 			</p>
 
 			<h3>Limitations</h3>
@@ -436,12 +337,8 @@
 		<section class="project-section">
 			<h2>The Finished Product</h2>
 			<p>
-				After successfully validating the core idea and gather insights
-				from the user study participants, we created our next experiment
-				modules. The design and development of these modules was guided
-				by the framework we derived from the user study feedback. This
-				gave us a structured way to apply the gained insights to new
-				modules as show in this early concept of an experiment:
+				The user study framework guided the design and development of
+				three further experiment modules:
 			</p>
 			<figure class="full-width-figure">
 				<NuxtImg
@@ -707,177 +604,6 @@
 					</div>
 				</div>
 			</details>
-		</section>
-
-		<!-- Experiment Flow -->
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">1</span> Introductory Text &amp; Topic
-				Description
-			</h4>
-			<div class="phase-layout">
-				<NuxtImg
-					class="phase-image"
-					src="/img/projects/osa/mit_sicherheit.png"
-					alt="Introduction page of a module"
-				/>
-				<p>
-					Each experiment begins with an introductory text that
-					describes the topic and provides context. Participants learn
-					what the module is about and why the subject is relevant to
-					informatics.
-				</p>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">2</span> Optional Interactive Tutorial
-			</h4>
-			<div class="phase-layout">
-				<p>
-					Some experiments include an optional interactive tutorial
-					before the first task. This tutorial walks participants
-					through the mechanics and concepts they will need, ensuring
-					they can approach the task with confidence.
-				</p>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">3</span> First Interactive Task (Easy)
-			</h4>
-			<div class="phase-layout">
-				<NuxtImg
-					class="phase-image"
-					src="/img/projects/osa/mit_sicherheit_assign1.png"
-					alt="An easy interactive task"
-				/>
-				<p>
-					The first interactive task introduces the core concept at a
-					beginner-friendly level. Participants solve the task
-					hands-on — no prior knowledge is required.
-				</p>
-				<p>
-					Every interactive task uses a three-step feedback logic when
-					a participant answers incorrectly:
-				</p>
-				<ol class="feedback-steps">
-					<li>
-						<strong>Something is wrong</strong> — the participant is
-						told that their answer is incorrect, without further
-						detail.
-					</li>
-					<li>
-						<strong>What is wrong</strong> — the participant is told
-						specifically what part of their answer is wrong.
-					</li>
-					<li>
-						<strong>The solution</strong> — the correct answer is
-						revealed, so every participant can move forward.
-					</li>
-				</ol>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">4</span> Additional Information
-			</h4>
-			<div class="phase-layout">
-				<p>
-					After the first task, participants receive more information
-					about the topic — deepening what was covered in the first
-					task and providing general context for what follows.
-				</p>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">5</span> Introduction to Harder Task
-			</h4>
-			<div class="phase-layout">
-				<p>
-					A bridging section introduces the harder task. It explains
-					what makes the next challenge more complex and what new
-					concepts or techniques are involved.
-				</p>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">6</span> Optional Tutorial for Second
-				Task
-			</h4>
-			<div class="phase-layout">
-				<p>
-					Again, an optional interactive tutorial may be provided to
-					prepare participants for the harder task ahead.
-				</p>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">7</span> Second Interactive Task
-				(Harder)
-			</h4>
-			<div class="phase-layout">
-				<NuxtImg
-					class="phase-image"
-					src="/img/projects/osa/mit_sicherheit_assign2.png"
-					alt="A harder interactive task"
-				/>
-				<p>
-					The second interactive task raises the difficulty.
-					Participants apply what they have learned to a more
-					challenging problem. The same three-step feedback logic
-					applies here:
-				</p>
-				<ol class="feedback-steps">
-					<li>
-						<strong>Something is wrong</strong> — the participant is
-						told that their answer is incorrect.
-					</li>
-					<li>
-						<strong>What is wrong</strong> — the participant
-						receives a specific hint about their mistake.
-					</li>
-					<li>
-						<strong>The solution</strong> — the correct answer is
-						shown, ensuring everyone can complete the experiment.
-					</li>
-				</ol>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">8</span> Further Information
-			</h4>
-			<div class="phase-layout">
-				<p>
-					After the harder task, additional information is provided
-					about the topic — covering details and broader context
-					related to the tasks that were completed.
-				</p>
-			</div>
-		</section>
-
-		<section class="project-section phase-section">
-			<h4 class="phase-heading">
-				<span class="phase-num">9</span> Optional Appendix
-			</h4>
-			<div class="phase-layout">
-				<p>
-					Some experiments include an optional appendix with
-					supplementary material about the topic for participants who
-					want to explore further.
-				</p>
-			</div>
 		</section>
 
 		<!-- The OSA: How It Works -->
