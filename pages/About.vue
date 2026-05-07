@@ -1,111 +1,43 @@
 <template>
 	<div class="about-page">
-		<div class="about-header">
-			<ClientOnly>
-				<P5Background class="header-canvas" />
-			</ClientOnly>
-		</div>
-		<div class="about-content">
-			<h1>Hi, I'm Philipp</h1>
+		<ClientOnly>
+			<P5Background class="header-canvas" :content-refs="contentRefs" />
+		</ClientOnly>
+		<div ref="aboutContentRef" class="about-content">
+			<h1 ref="headingRef">Hi, I'm Philipp</h1>
 
 			<!-- Section 1: Opening / Who I Am -->
-			<section class="about-section">
+			<section ref="aboutSectionRef" class="about-section">
 				<p>
-					I'm an engineer, passionate about how we interact with
-					digital technology and how design shapes these interactions.
-					My primary focus lies on the broad area of Human-Computer
-					Interaction, with a particular interest in information
-					visualization and interactive data exploration.
-				</p>
-				<p>
-					I have a background in research and development and am
-					currently working as a frontend developer at a cybersecurity
-					company. My work revolves around making data accessible to
-					enable informed decision-making, (self-)exploration, and a
-					deeper understanding of complex systems.
+					I'm an engineer, passionate about how we interact with all
+					the technology around us. In my work I focus on
+					understanding our experience when interacting with digital
+					environments and how we can improve the interactions that
+					shape this world. I have a background in the area of
+					Human-Computer Interaction, with a particular interest in
+					information visualization and interactive data exploration.
 				</p>
 				<p>
-					I strive to bridge the gap between design and engineering,
-					combining coding and user-centered design to create
-					intuitive digital experiences.
+					Currently I am a frontend developer at a cybersecurity
+					company with a focus on building user-friendly interfaces
+					for a SaaS platform. Before that, I worked in a small team
+					that created a modern web-based Online Self Assessment tool
+					for prospective informatics students at TU Wien, where I
+					also completed my Master's in Media and Human-Centered
+					Computing. My thesis focused on using information
+					visualization techniques to design collaborative content on
+					an infinite canvas.
 				</p>
-				<p>When I am not in front of a screen you can</p>
-			</section>
-
-			<!-- Section 2: How I Work / My Approach -->
-			<section class="about-section">
-				<h2>How I Work</h2>
-				<p class="todo-marker">
-					TODO: How do you approach a new problem? What's your
-					process? (mention design thinking, research-driven, bridging
-					design and engineering)
-				</p>
-				<p class="todo-marker">
-					TODO: What makes your approach different from a pure
-					designer or a pure developer?
-				</p>
-			</section>
-
-			<!-- Section 3: Professional Experience -->
-			<section class="about-section">
-				<h2>Professional Experience</h2>
-				<p class="todo-marker">
-					TODO: Describe your current role as a Frontend Developer at
-					a cybersecurity company. You can't share specifics due to
-					confidentiality, but describe WHAT you do (e.g., building
-					secure interfaces, dashboards, monitoring tools), what
-					technologies you use, and what you've learned. Frame it as:
-					"I build [type of interfaces] under strict confidentiality.
-					I'm happy to discuss my role, responsibilities, and
-					technical decisions in conversation."
-				</p>
-				<p class="todo-marker">
-					TODO: Describe your work at TU Wien on the OSA project and
-					how it shaped your approach to product design.
-				</p>
-			</section>
-
-			<!-- Section 4: Education & Research Background -->
-			<section class="about-section">
-				<h2>Education &amp; Research</h2>
-				<p class="todo-marker">
-					TODO: Your Master's in Media and Human-Centered Computing —
-					what did you focus on? How did your thesis (infinite canvas
-					+ word2vec) shape your thinking?
-				</p>
-				<p class="todo-marker">
-					TODO: What research areas excite you? (HCI, information
-					visualization, cognitive atrophy, human-AI interaction)
-				</p>
-			</section>
-
-			<!-- Section 5: What I'm Looking For / Goals -->
-			<section class="about-section">
-				<h2>What I'm Looking For</h2>
-				<p class="todo-marker">
-					TODO: What kind of work are you looking for? What role, what
-					environment, what problems?
-				</p>
-				<p class="todo-marker">
-					TODO: Where do you want to be in 2–3 years? What do you want
-					to contribute to?
-				</p>
-			</section>
-
-			<!-- Section 6: Interests & Values -->
-			<section class="about-section">
-				<h2>Interests &amp; Values</h2>
-				<p class="todo-marker">
-					TODO: What do you care about beyond work? What values guide
-					how you work with others?
-				</p>
-				<p class="todo-marker">
-					TODO: What's a topic you could talk about for hours?
+				<p>
+					When I am not in front of a screen there's a good chance I
+					am either riding a bike or working on my bike fleet where I
+					am cursing at the 50.000th different type of standard on a
+					bike.
 				</p>
 			</section>
 		</div>
 
-		<div class="contact-section">
+		<div ref="contactSectionRef" class="contact-section">
 			<h2>Contact</h2>
 			<ul>
 				<li>
@@ -133,9 +65,37 @@
 	</div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { computed, ref } from "vue";
+
+const headingRef = ref<HTMLElement | null>(null);
+const aboutContentRef = ref<HTMLElement | null>(null);
+const aboutSectionRef = ref<HTMLElement | null>(null);
+const contactSectionRef = ref<HTMLElement | null>(null);
+
+const contentRefs = computed(() =>
+	[
+		headingRef.value,
+		aboutContentRef.value,
+		aboutSectionRef.value,
+		contactSectionRef.value,
+	].filter((el): el is HTMLElement => el !== null),
+);
+</script>
 
 <style scoped lang="scss">
+.about-page {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	background-color: $background;
+}
+h1 {
+	font-size: 2.5rem !important;
+	margin-bottom: 1rem;
+}
 .about-header {
 	position: relative;
 	overflow: hidden;
@@ -151,7 +111,6 @@
 .about-content {
 	max-width: 800px;
 	margin: 0 auto;
-	padding: 0 2rem;
 	display: flex;
 	flex-direction: column;
 	gap: 0;
@@ -165,8 +124,6 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	margin: 2rem auto;
-	padding: 0 2rem;
 
 	h2 {
 		margin-bottom: 1rem;
