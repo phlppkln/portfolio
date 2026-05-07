@@ -1,149 +1,168 @@
 <template>
-  <div class="hero-section">
-    <ClientOnly>
-      <P5Background class="hero-canvas" :content-refs="contentRefs" />
-    </ClientOnly>
-    <div class="hero-content">
-      <h1 ref="nameRef" class="hero-name">Philipp Klein</h1>
-      <h2 ref="titleRef" class="hero-title">UX &amp; Design Engineer</h2>
-      <p ref="subtitleRef" class="hero-subtitle">Information Visualization · Interactive Systems · Human-Centered Design</p>
-      <p ref="taglineRef" class="hero-tagline">I combine UX strategy, frontend engineering, and information visualization to reduce cognitive load and empower people to explore complex data on their own terms — fostering curiosity, self-reflection, and informed decision-making.</p>
-      <div ref="ctasRef" class="hero-ctas">
-        <NuxtLink to="/projects" class="cta-button primary">View Projects</NuxtLink>
-        <NuxtLink to="/about" class="cta-button secondary">About</NuxtLink>
-      </div>
-    </div>
-  </div>
+	<div class="hero-section">
+		<ClientOnly>
+			<P5Background class="hero-canvas" :content-refs="contentRefs" />
+		</ClientOnly>
+		<div class="hero-content">
+			<h1 ref="nameRef" class="hero-name">Philipp Klein</h1>
+			<h2 ref="titleRef" class="hero-title">HCI &amp; Design Engineer</h2>
+			<p ref="subtitleRef" class="hero-subtitle">
+				Interactive Systems · Information Visualization · Human-Centered
+				Design
+			</p>
+			<p ref="taglineRef" class="hero-tagline">
+				I combine research-based design and frontend engineering, from
+				ideation to implementation. By using HCI principles, I aim to
+				reduce cognitive load and improve the understandability of
+				complex data in interactive systems.
+			</p>
+			<div ref="ctasRef" class="hero-ctas">
+				<NuxtLink to="/projects" class="cta-button primary"
+					>View Projects</NuxtLink
+				>
+				<NuxtLink to="/about" class="cta-button secondary"
+					>About</NuxtLink
+				>
+			</div>
+		</div>
+	</div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-const nameRef = ref<HTMLElement | null>(null)
-const titleRef = ref<HTMLElement | null>(null)
-const subtitleRef = ref<HTMLElement | null>(null)
-const taglineRef = ref<HTMLElement | null>(null)
-const ctasRef = ref<HTMLElement | null>(null)
+import { ref, computed } from "vue";
+const nameRef = ref<HTMLElement | null>(null);
+const titleRef = ref<HTMLElement | null>(null);
+const subtitleRef = ref<HTMLElement | null>(null);
+const taglineRef = ref<HTMLElement | null>(null);
+const ctasRef = ref<HTMLElement | null>(null);
 const contentRefs = computed(() =>
-  [nameRef.value, titleRef.value, subtitleRef.value, taglineRef.value, ctasRef.value].filter(
-    (el): el is HTMLElement => el !== null,
-  ),
-)
+	[
+		nameRef.value,
+		titleRef.value,
+		subtitleRef.value,
+		taglineRef.value,
+		ctasRef.value,
+	].filter((el): el is HTMLElement => el !== null)
+);
 </script>
 
 <style scoped lang="scss">
 .hero-section {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  background-color: $background;
-  padding: 2rem;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	background-color: $background;
+	padding: 2rem;
 }
 
 .hero-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+	position: absolute;
+	inset: 0;
+	z-index: 0;
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  max-width: 800px;
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	max-width: 800px;
 }
 
 .hero-name {
-  font-size: 3rem;
-  font-weight: bold;
-  color: $primary;
-  margin-bottom: 0.5rem;
+	font-size: 3rem;
+	font-weight: bold;
+	color: $primary;
+	margin-bottom: 0.5rem;
 }
 
 .hero-title {
-  font-size: 1.5rem;
-  font-weight: normal;
-  color: $secondary;
-  margin-bottom: 0.25rem;
+	font-size: 1.5rem;
+	font-weight: normal;
+	color: $secondary;
+	margin-bottom: 0.25rem;
 }
 
 .hero-subtitle {
-  font-size: 1rem;
-  color: $text-secondary;
-  margin-bottom: 1.5rem;
-  font-style: italic;
+	font-size: 1rem;
+	color: $text-secondary;
+	margin-bottom: 1.5rem;
+	font-style: italic;
 }
 
 .hero-tagline {
-  font-size: 1.1rem;
-  color: $text-primary;
-  margin-bottom: 2rem;
-  line-height: 1.6;
+	font-size: 1.1rem;
+	color: $text-primary;
+	margin-bottom: 2rem;
+	line-height: 1.6;
 }
 
 .hero-ctas {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+	flex-wrap: wrap;
 }
 
 .cta-button {
-  padding: 0.75rem 1.5rem;
-  text-decoration: none !important;
-  border-radius: 4px;
-  font-weight: bold;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+	padding: 0.75rem 1.5rem;
+	text-decoration: none !important;
+	border-radius: 4px;
+	font-weight: bold;
+	transition:
+		background-color 0.3s ease,
+		color 0.3s ease,
+		border-color 0.3s ease;
 
-  &.primary {
-    background-color: $primary;
-    color: $text-on-primary !important;
+	&.primary {
+		background-color: $primary;
+		color: $text-on-primary !important;
 
-    &:hover {
-      background-color: color.scale($primary, $lightness: -15%);
-    }
-  }
+		&:hover {
+			background-color: color.scale($primary, $lightness: -15%);
+		}
+	}
 
-  &.secondary {
-    background-color: transparent;
-    color: $secondary !important;
-    border: 2px solid $secondary;
+	&.secondary {
+		background-color: transparent;
+		color: $secondary !important;
+		border: 2px solid $secondary;
 
-    &:hover {
-      background-color: $secondary;
-      color: $text-on-secondary !important;
-    }
-  }
+		&:hover {
+			background-color: $secondary;
+			color: $text-on-secondary !important;
+		}
+	}
 
-  &.tertiary {
-    background-color: transparent;
-    color: $text-primary !important;
-    border: 2px solid $border;
+	&.tertiary {
+		background-color: transparent;
+		color: $text-primary !important;
+		border: 2px solid $border;
 
-    &:hover {
-      border-color: $primary;
-      color: $primary !important;
-    }
-  }
+		&:hover {
+			border-color: $primary;
+			color: $primary !important;
+		}
+	}
 }
 
 @media (max-width: 768px) {
-  .hero-name {
-    font-size: 2.5rem;
-  }
+	.hero-name {
+		font-size: 2.5rem;
+	}
 
-  .hero-title {
-    font-size: 1.3rem;
-  }
+	.hero-title {
+		font-size: 1.3rem;
+	}
 
-  .hero-tagline {
-    font-size: 1rem;
-  }
+	.hero-tagline {
+		font-size: 1rem;
+	}
 
-  .cta-button {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
-  }
+	.cta-button {
+		padding: 0.6rem 1.2rem;
+		font-size: 0.9rem;
+	}
 }
 </style>
