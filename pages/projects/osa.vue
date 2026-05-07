@@ -42,108 +42,100 @@
 				to the decision to build a custom solution.
 			</p>
 
-			<details class="background-collapsible">
-				<summary>
-					<span class="bg-summary-title"
-						>What is Design Thinking?</span
-					>
-					<span class="bg-summary-sub"></span>
-				</summary>
-				<div class="bg-body">
-					<p>
-						Design thinking is a human-centered approach to
-						innovation that draws from the designer's toolkit to
-						integrate the needs of people, the possibilities of
-						technology, and the requirements for business success.
-						It involves understanding the user, challenging
-						assumptions, and redefining problems in an attempt to
-						identify alternative strategies and solutions that might
-						not be instantly apparent with our initial level of
-						understanding.
-					</p>
-					<p>
-						The design thinking process typically consists of five
-						stages: Empathize, Define, Ideate, Prototype, and Test.
-						These stages are not always sequential and can often
-						occur in parallel or be repeated iteratively. The goal
-						is to foster creativity and innovation while keeping the
-						user's needs at the forefront of the development
-						process.
-					</p>
+			<RdBackgroundCollapsible title="What is Design Thinking?" subtitle="">
+				<p>
+					Design thinking is a human-centered approach to
+					innovation that draws from the designer's toolkit to
+					integrate the needs of people, the possibilities of
+					technology, and the requirements for business success.
+					It involves understanding the user, challenging
+					assumptions, and redefining problems in an attempt to
+					identify alternative strategies and solutions that might
+					not be instantly apparent with our initial level of
+					understanding.
+				</p>
+				<p>
+					The design thinking process typically consists of five
+					stages: Empathize, Define, Ideate, Prototype, and Test.
+					These stages are not always sequential and can often
+					occur in parallel or be repeated iteratively. The goal
+					is to foster creativity and innovation while keeping the
+					user's needs at the forefront of the development
+					process.
+				</p>
 
-					<div
-						class="design-thinking-visual"
-						aria-label="Five-step design thinking process"
-					>
-						<div class="design-thinking-flow">
-							<div class="dt-step">
-								<div class="pillar-header">
-									<div class="pillar-num">1</div>
-									<h4>Empathize</h4>
-								</div>
-								<p>
-									Understand prospective students and the
-									context around choosing a programme.
-								</p>
+				<div
+					class="design-thinking-visual"
+					aria-label="Five-step design thinking process"
+				>
+					<div class="design-thinking-flow">
+						<div class="dt-step">
+							<div class="pillar-header">
+								<div class="pillar-num">1</div>
+								<h4>Empathize</h4>
 							</div>
-							<div class="dt-connector" aria-hidden="true"></div>
-							<div class="dt-step">
-								<div class="pillar-header">
-									<div class="pillar-num">2</div>
-									<h4>Define</h4>
-								</div>
-								<p>
-									Translate research into clear decisions and
-									paths forward.
-								</p>
-							</div>
-							<div class="dt-connector" aria-hidden="true"></div>
-							<div class="dt-step">
-								<div class="pillar-header">
-									<div class="pillar-num">3</div>
-									<h4>Ideate</h4>
-								</div>
-								<p>
-									Develop module concepts, task structures,
-									and interaction ideas with stakeholders.
-								</p>
-							</div>
-							<div class="dt-connector" aria-hidden="true"></div>
-							<div class="dt-step">
-								<div class="pillar-header">
-									<div class="pillar-num">4</div>
-									<h4>Prototype</h4>
-								</div>
-								<p>
-									Build and compare technical and pedagogical
-									variants.
-								</p>
-							</div>
-							<div class="dt-connector" aria-hidden="true"></div>
-							<div class="dt-step">
-								<div class="pillar-header">
-									<div class="pillar-num">5</div>
-									<h4>Test</h4>
-								</div>
-								<p>
-									Evaluate clarity, task flow, and technical
-									robustness through user study feedback and
-									iteration.
-								</p>
-							</div>
+							<p>
+								Understand prospective students and the
+								context around choosing a programme.
+							</p>
 						</div>
-						<div class="design-thinking-loop" aria-hidden="true">
-							<span class="design-thinking-loop-line"></span>
-							<span
-								class="design-thinking-loop-arrow design-thinking-loop-arrow--left"
-							></span>
-							<span
-								class="design-thinking-loop-arrow design-thinking-loop-arrow--right"
-							></span>
+						<div class="dt-connector" aria-hidden="true"></div>
+						<div class="dt-step">
+							<div class="pillar-header">
+								<div class="pillar-num">2</div>
+								<h4>Define</h4>
+							</div>
+							<p>
+								Translate research into clear decisions and
+								paths forward.
+							</p>
+						</div>
+						<div class="dt-connector" aria-hidden="true"></div>
+						<div class="dt-step">
+							<div class="pillar-header">
+								<div class="pillar-num">3</div>
+								<h4>Ideate</h4>
+							</div>
+							<p>
+								Develop module concepts, task structures,
+								and interaction ideas with stakeholders.
+							</p>
+						</div>
+						<div class="dt-connector" aria-hidden="true"></div>
+						<div class="dt-step">
+							<div class="pillar-header">
+								<div class="pillar-num">4</div>
+								<h4>Prototype</h4>
+							</div>
+							<p>
+								Build and compare technical and pedagogical
+								variants.
+							</p>
+						</div>
+						<div class="dt-connector" aria-hidden="true"></div>
+						<div class="dt-step">
+							<div class="pillar-header">
+								<div class="pillar-num">5</div>
+								<h4>Test</h4>
+							</div>
+							<p>
+								Evaluate clarity, task flow, and technical
+								robustness through user study feedback and
+								iteration.
+							</p>
 						</div>
 					</div>
+					<div class="design-thinking-loop" aria-hidden="true">
+						<span class="design-thinking-loop-line"></span>
+						<span
+							class="design-thinking-loop-arrow design-thinking-loop-arrow--left"
+						></span>
+						<span
+							class="design-thinking-loop-arrow design-thinking-loop-arrow--right"
+						></span>
+					</div>
 				</div>
-			</details>
+			</RdBackgroundCollapsible>
 		</section>
 
 		<section class="project-section">
@@ -402,208 +394,185 @@
 			</p>
 			<p>The following experiments were created for the OSA:</p>
 
-			<details class="background-collapsible review-highlight">
-				<summary>
-					<span class="bg-summary-title">Variablen</span>
-					<span class="bg-summary-sub"
-						>Variables as fundamental building blocks of
-						programming</span
-					>
-				</summary>
-				<div class="bg-body">
-					<p>
-						Variables are fundamental building blocks of programming
-						— storage locations in a computer's working memory where
-						values can be stored, retrieved, and changed at runtime.
-					</p>
-					<p>
-						The module introduces variables through a character
-						named Alex and visual containers that make the concept
-						tangible. Participants learn how variables are declared
-						and used in code, and solve two interactive tasks:
-						assigning values to variables, then swapping the
-						contents of variables using a spice jar puzzle.
-					</p>
-					<div class="experiment-screenshots">
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/variables-intro.png"
-								alt="Variablen module introduction screen with Alex character and variable containers"
-							/>
-							<figcaption>
-								Introduction: variables visualised as named
-								containers with the guide character Alex.
-							</figcaption>
-						</figure>
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/variables-assignment2.png"
-								alt="Variablen task 2: Das vierte Glas — swap spice jar variables puzzle"
-							/>
-							<figcaption>
-								Task 2 <em>Das vierte Glas</em>: participants
-								swap the contents of variable containers — a
-								hands-on introduction to the swap pattern in
-								programming.
-							</figcaption>
-						</figure>
-					</div>
+			<RdBackgroundCollapsible
+				class="review-highlight"
+				title="Variablen"
+				subtitle="Variables as fundamental building blocks of programming"
+			>
+				<p>
+					Variables are fundamental building blocks of programming
+					— storage locations in a computer's working memory where
+					values can be stored, retrieved, and changed at runtime.
+				</p>
+				<p>
+					The module introduces variables through a character
+					named Alex and visual containers that make the concept
+					tangible. Participants learn how variables are declared
+					and used in code, and solve two interactive tasks:
+					assigning values to variables, then swapping the
+					contents of variables using a spice jar puzzle.
+				</p>
+				<div class="experiment-screenshots">
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/variables-intro.png"
+							alt="Variablen module introduction screen with Alex character and variable containers"
+						/>
+						<figcaption>
+							Introduction: variables visualised as named
+							containers with the guide character Alex.
+						</figcaption>
+					</figure>
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/variables-assignment2.png"
+							alt="Variablen task 2: Das vierte Glas — swap spice jar variables puzzle"
+						/>
+						<figcaption>
+							Task 2 <em>Das vierte Glas</em>: participants
+							swap the contents of variable containers — a
+							hands-on introduction to the swap pattern in
+							programming.
+						</figcaption>
+					</figure>
 				</div>
-			</details>
+			</RdBackgroundCollapsible>
 
-			<details class="background-collapsible review-highlight">
-				<summary>
-					<span class="bg-summary-title">Mit Sicherheit</span>
-					<span class="bg-summary-sub"
-						>Encryption methods and how they are applied in
-						informatics</span
-					>
-				</summary>
-				<div class="bg-body">
-					<p>
-						This module explores encryption — one of the most
-						practically relevant topics in informatics. Participants
-						learn how symmetric and asymmetric encryption work and
-						why they matter.
-					</p>
-					<p>
-						Storytelling is used to frame both tasks: the first has
-						participants decrypt an intercepted message to catch a
-						criminal (<em>Das Versteck</em>); the second has them
-						set up an encrypted channel between two friends using
-						asymmetric keys (<em>Geheimniskrämer:innen</em>).
-					</p>
-					<div class="experiment-screenshots">
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/mit_sicherheit_assign1.png"
-								alt="Mit Sicherheit task 1: Das Versteck — substitution cipher decryption interface"
-							/>
-							<figcaption>
-								Task 1 <em>Das Versteck</em>: participants
-								decode a substitution cipher to find a hidden
-								location.
-							</figcaption>
-						</figure>
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/mit_sicherheit_assign2.png"
-								alt="Mit Sicherheit task 2: Geheimniskrämer:innen — asymmetric key assignment"
-							/>
-							<figcaption>
-								Task 2 <em>Geheimniskrämer:innen</em>:
-								participants assign public and private keys to
-								establish an encrypted communication channel.
-							</figcaption>
-						</figure>
-					</div>
+			<RdBackgroundCollapsible
+				class="review-highlight"
+				title="Mit Sicherheit"
+				subtitle="Encryption methods and how they are applied in informatics"
+			>
+				<p>
+					This module explores encryption — one of the most
+					practically relevant topics in informatics. Participants
+					learn how symmetric and asymmetric encryption work and
+					why they matter.
+				</p>
+				<p>
+					Storytelling is used to frame both tasks: the first has
+					participants decrypt an intercepted message to catch a
+					criminal (<em>Das Versteck</em>); the second has them
+					set up an encrypted channel between two friends using
+					asymmetric keys (<em>Geheimniskrämer:innen</em>).
+				</p>
+				<div class="experiment-screenshots">
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/mit_sicherheit_assign1.png"
+							alt="Mit Sicherheit task 1: Das Versteck — substitution cipher decryption interface"
+						/>
+						<figcaption>
+							Task 1 <em>Das Versteck</em>: participants
+							decode a substitution cipher to find a hidden
+							location.
+						</figcaption>
+					</figure>
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/mit_sicherheit_assign2.png"
+							alt="Mit Sicherheit task 2: Geheimniskrämer:innen — asymmetric key assignment"
+						/>
+						<figcaption>
+							Task 2 <em>Geheimniskrämer:innen</em>:
+							participants assign public and private keys to
+							establish an encrypted communication channel.
+						</figcaption>
+					</figure>
 				</div>
-			</details>
+			</RdBackgroundCollapsible>
 
-			<details class="background-collapsible review-highlight">
-				<summary>
-					<span class="bg-summary-title">Datenbanken</span>
-					<span class="bg-summary-sub"
-						>Fundamentals of databases and SQL</span
-					>
-				</summary>
-				<div class="bg-body">
-					<p>
-						Databases are central to how software systems store and
-						retrieve structured information. This module introduces
-						the fundamentals of relational databases and SQL —
-						including querying, filtering, and modifying data —
-						through hands-on tasks that require no prior knowledge.
-					</p>
-					<div class="content-placeholder">
-						<strong>TODO:</strong> Add 1–2 screenshots of the
-						Datenbanken module (e.g. the SQL input interface and/or
-						the result visualisation). Export from the OSA or record
-						a screen capture of a participant view.
-					</div>
+			<RdBackgroundCollapsible
+				class="review-highlight"
+				title="Datenbanken"
+				subtitle="Fundamentals of databases and SQL"
+			>
+				<p>
+					Databases are central to how software systems store and
+					retrieve structured information. This module introduces
+					the fundamentals of relational databases and SQL —
+					including querying, filtering, and modifying data —
+					through hands-on tasks that require no prior knowledge.
+				</p>
+				<div class="content-placeholder">
+					<strong>TODO:</strong> Add 1–2 screenshots of the
+					Datenbanken module (e.g. the SQL input interface and/or
+					the result visualisation). Export from the OSA or record
+					a screen capture of a participant view.
 				</div>
-			</details>
+			</RdBackgroundCollapsible>
 
-			<details class="background-collapsible review-highlight">
-				<summary>
-					<span class="bg-summary-title">Graphen</span>
-					<span class="bg-summary-sub"
-						>Structured representation of complex data through
-						graphs</span
-					>
-				</summary>
-				<div class="bg-body">
-					<p>
-						Graphs let us represent and reason about connected data
-						— a concept that appears across almost every area of
-						informatics. This module introduces graph types,
-						directionality, and cycle detection through an
-						interactive graph-building interface.
-					</p>
-					<p>
-						Participants start by constructing graphs from scratch
-						in a guided tutorial, then apply what they learned to
-						identify all cycles in a given graph in the second task.
-					</p>
-					<div class="experiment-screenshots">
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/graphs-tutorial.png"
-								alt="Graphen interactive tutorial: adding nodes and edges to build a graph"
-							/>
-							<figcaption>
-								Tutorial: participants build a graph step by
-								step by adding nodes and directed edges.
-							</figcaption>
-						</figure>
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/graphs-assignment2.png"
-								alt="Graphen task 2: identify all cycles in a graph"
-							/>
-							<figcaption>
-								Task 2: participants identify all cycles in a
-								directed graph — applying their understanding of
-								graph traversal.
-							</figcaption>
-						</figure>
-					</div>
+			<RdBackgroundCollapsible
+				class="review-highlight"
+				title="Graphen"
+				subtitle="Structured representation of complex data through graphs"
+			>
+				<p>
+					Graphs let us represent and reason about connected data
+					— a concept that appears across almost every area of
+					informatics. This module introduces graph types,
+					directionality, and cycle detection through an
+					interactive graph-building interface.
+				</p>
+				<p>
+					Participants start by constructing graphs from scratch
+					in a guided tutorial, then apply what they learned to
+					identify all cycles in a given graph in the second task.
+				</p>
+				<div class="experiment-screenshots">
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/graphs-tutorial.png"
+							alt="Graphen interactive tutorial: adding nodes and edges to build a graph"
+						/>
+						<figcaption>
+							Tutorial: participants build a graph step by
+							step by adding nodes and directed edges.
+						</figcaption>
+					</figure>
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/graphs-assignment2.png"
+							alt="Graphen task 2: identify all cycles in a graph"
+						/>
+						<figcaption>
+							Task 2: participants identify all cycles in a
+							directed graph — applying their understanding of
+							graph traversal.
+						</figcaption>
+					</figure>
 				</div>
-			</details>
+			</RdBackgroundCollapsible>
 
-			<details class="background-collapsible review-highlight">
-				<summary>
-					<span class="bg-summary-title">Sortieren mit System</span>
-					<span class="bg-summary-sub"
-						>Teaching a computer how to sort</span
-					>
-				</summary>
-				<div class="bg-body">
-					<p>
-						Sorting algorithms are among the most classic topics in
-						computer science education. This module introduces
-						algorithmic thinking through hands-on sorting — without
-						explaining the algorithm upfront. Participants first
-						sort cards manually using peek and pin controls, then
-						construct a sorting algorithm from scratch.
-					</p>
-					<div
-						class="experiment-screenshots experiment-screenshots--single"
-					>
-						<figure>
-							<NuxtImg
-								src="/img/projects/osa/sortieren_mit_system.png"
-								alt="Sortieren mit System: card-sorting interface with peek and pin controls"
-							/>
-							<figcaption>
-								Task 1: participants sort a sequence of cards
-								using a minimal set of allowed operations —
-								peeking at values and pinning cards in place.
-							</figcaption>
-						</figure>
-					</div>
+			<RdBackgroundCollapsible
+				class="review-highlight"
+				title="Sortieren mit System"
+				subtitle="Teaching a computer how to sort"
+			>
+				<p>
+					Sorting algorithms are among the most classic topics in
+					computer science education. This module introduces
+					algorithmic thinking through hands-on sorting — without
+					explaining the algorithm upfront. Participants first
+					sort cards manually using peek and pin controls, then
+					construct a sorting algorithm from scratch.
+				</p>
+				<div
+					class="experiment-screenshots experiment-screenshots--single"
+				>
+					<figure>
+						<NuxtImg
+							src="/img/projects/osa/sortieren_mit_system.png"
+							alt="Sortieren mit System: card-sorting interface with peek and pin controls"
+						/>
+						<figcaption>
+							Task 1: participants sort a sequence of cards
+							using a minimal set of allowed operations —
+							peeking at values and pinning cards in place.
+						</figcaption>
+					</figure>
 				</div>
-			</details>
+			</RdBackgroundCollapsible>
 		</section>
 
 		<!-- The OSA: How It Works -->
@@ -874,132 +843,6 @@ const flowchartOpen = ref(false);
 	font-size: 0.82rem;
 	color: $text-secondary;
 	font-style: italic;
-}
-
-// --- Phase sections ---
-.phase-section {
-	border-left: 3px solid $border;
-	padding-left: 1.25rem;
-	margin-left: 0.25rem;
-}
-
-.phase-heading {
-	display: flex;
-	align-items: center;
-	gap: 0.65rem;
-	font-size: 1.1rem;
-	font-weight: 700;
-	color: $text-primary;
-	margin-bottom: 1rem;
-	font-family: "Space Grotesk", sans-serif;
-}
-
-.phase-num {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 1.6rem;
-	height: 1.6rem;
-	border-radius: 50%;
-	font-size: 0.8rem;
-	font-weight: 700;
-	background: $primary;
-	color: $text-on-primary;
-	flex-shrink: 0;
-}
-
-.phase-layout {
-	display: grid;
-	grid-template-columns: 380px 1fr;
-	gap: 1.5rem;
-	align-items: start;
-
-	@media (max-width: 768px) {
-		grid-template-columns: 1fr;
-	}
-}
-
-.phase-image {
-	width: 100%;
-	border-radius: 0.5rem;
-	border: 0.15rem solid $primary;
-	box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.12);
-}
-
-// --- Background collapsibles ---
-.background-collapsible {
-	border: 1px solid $border;
-	border-radius: 0.5rem;
-	margin-bottom: 0.75rem;
-	overflow: hidden;
-
-	summary {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-		padding: 0.9rem 2.75rem 0.9rem 1.25rem;
-		cursor: pointer;
-		user-select: none;
-		background: $background-darker;
-		list-style: none;
-		transition: background 0.15s;
-
-		&::-webkit-details-marker {
-			display: none;
-		}
-
-		&::after {
-			content: "";
-			position: absolute;
-			right: 1.35rem;
-			top: 50%;
-			width: 10px;
-			height: 10px;
-			border-right: 2px solid $primary;
-			border-bottom: 2px solid $primary;
-			transform: translateY(-75%) rotate(45deg);
-			transition: transform 0.2s;
-		}
-
-		&:hover {
-			background: $border;
-		}
-	}
-
-	&[open] > summary::after {
-		transform: translateY(-25%) rotate(-135deg);
-	}
-
-	&[open] > summary {
-		border-bottom: 1px solid $border;
-	}
-}
-
-.bg-summary-title {
-	font-size: 1rem;
-	font-weight: 700;
-	color: $primary;
-	font-family: "Space Grotesk", sans-serif;
-}
-
-.bg-summary-sub {
-	font-size: 0.82rem;
-	color: $text-secondary;
-}
-
-.bg-body {
-	padding: 1.25rem 1.5rem;
-
-	p {
-		margin-bottom: 0.75rem;
-		font-size: 0.95rem;
-		line-height: 1.75;
-	}
-
-	p:last-child {
-		margin-bottom: 0;
-	}
 }
 
 // --- Design thinking visualization ---
