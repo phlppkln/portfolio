@@ -1,48 +1,73 @@
 <template>
-  <div class="container">
-    <h1>Percentage of individuals using the internet</h1>
-    <p>
-      D3 experiments to visualize the percentage of individuals using the
-      internet from UN data (<a
-        href="http://data.un.org/Data.aspx?d=ITU&f=ind1Code%3aI99H#ITU"
-        target="_blank"
-        >http://data.un.org/Data.aspx?d=ITU&f=ind1Code%3aI99H#ITU</a
-      > & <a href="http://data.un.org/Data.aspx?q=gdp&d=SNAAMA&f=grID%3a101%3bcurrID%3aUSD%3bpcFlag%3a1" target="_blank">http://data.un.org/Data.aspx?q=gdp&d=SNAAMA&f=grID%3a101%3bcurrID%3aUSD%3bpcFlag%3a1</a>) 
-      and <a href="https://ourworldindata.org/happiness-and-life-satisfaction" target="_blank">https://ourworldindata.org/happiness-and-life-satisfaction</a>
-    </p>
+	<div class="container">
+		<h1>Percentage of individuals using the internet</h1>
+		<p>
+			D3 experiments to visualize the percentage of individuals using the
+			internet from UN data (<a
+				href="http://data.un.org/Data.aspx?d=ITU&f=ind1Code%3aI99H#ITU"
+				target="_blank"
+				>http://data.un.org/Data.aspx?d=ITU&f=ind1Code%3aI99H#ITU</a
+			>
+			&
+			<a
+				href="http://data.un.org/Data.aspx?q=gdp&d=SNAAMA&f=grID%3a101%3bcurrID%3aUSD%3bpcFlag%3a1"
+				target="_blank"
+				>http://data.un.org/Data.aspx?q=gdp&d=SNAAMA&f=grID%3a101%3bcurrID%3aUSD%3bpcFlag%3a1</a
+			>) and
+			<a
+				href="https://ourworldindata.org/happiness-and-life-satisfaction"
+				target="_blank"
+				>https://ourworldindata.org/happiness-and-life-satisfaction</a
+			>
+		</p>
 
+		<div class="current-challenges">
+			<h2>TODOS:</h2>
+			<div v-for="challenge in currentChallenges" :key="challenge.name">
+				<div
+					class="challenge-item"
+					:class="{ 'challenge-item-done': challenge.done }"
+				>
+					{{ challenge.name }}
+				</div>
+				<div class="challenge-description" v-if="challenge.description">
+					{{ challenge.description }}
+				</div>
+			</div>
+		</div>
 
-    <div class="current-challenges">
-    <h2>TODOS: </h2>
-    <div v-for="challenge in currentChallenges">
-      <div class="challenge-item" :class="{ 'challenge-item-done': challenge.done }">{{ challenge.name }}</div>
-      <div class="challenge-description" v-if="challenge.description">{{ challenge.description }}</div>
-    </div>
-  </div>
+		<h2>Chart</h2>
+		<USelect
+			v-model="selectedCountry"
+			:options="countries"
+			placeholder="Search..."
+		>
+			<template #leading>
+				<UIcon name="i-heroicons-flag" class="w-5 h-5" /> Search
+				countries...
+			</template>
+		</USelect>
 
-    <h2>Chart</h2>
-    <USelect v-model="selectedCountry" :options="countries" placeholder="Search...">
-      <template #leading>
-        <UIcon name="i-heroicons-flag" class="w-5 h-5" /> Search countries... </template
-      >/>
-    </USelect>
+		<USelect
+			v-model="selectedContinent"
+			:options="continents"
+			placeholder="Search..."
+			style="margin-top: 1rem; margin-bottom: 2rem"
+		>
+			<template #leading>
+				<UIcon name="i-heroicons-flag" class="w-5 h-5" /> Search
+				continents...
+			</template>
+		</USelect>
 
-    
-    <USelect v-model="selectedContinent" :options="continents" placeholder="Search..." style="margin-top: 1rem; margin-bottom: 2rem">
-      <template #leading>
-        <UIcon name="i-heroicons-flag" class="w-5 h-5" /> Search continents... </template
-      >/>
-    </USelect>
-
-    <div class="scene-container">
-      <div ref="chart"></div>
-    </div>
-  </div>
+		<div class="scene-container">
+			<div ref="chart"></div>
+		</div>
+	</div>
 </template>
 
 <script setup lang="ts">
 import * as d3 from "d3";
-import type { NumberValue } from "d3";
 import { onMounted, ref, watch } from "vue";
 
 import {
@@ -53,8 +78,8 @@ import {
 const chart = ref<HTMLElement | null>(null);
 const countries = ref<string[]>([]);
 const continents = ref<string[]>([]);
-const selectedCountry = ref(countries.value[0]);
-const selectedContinent = ref(continents.value[0]);
+const selectedCountry = ref<string>("");
+const selectedContinent = ref<string>("");
 
 interface Challenge {
 	name: string;
@@ -181,8 +206,15 @@ const getDataStats = (myData: DataPointVisualization[]) => {
 
 const updateChartData = async (
 	data: DataPointVisualization[],
-	dataStats: DataStats,
+	dataStats: DataStats
 ) => {
+	if (!chart.value) {
+		return;
+	}
+
+	// Keep only one chart instance when filters change.
+	d3.select(chart.value).selectAll("svg").remove();
+
 	console.log(data);
 	// Declare the chart dimensions and margins.
 	const width = 928;
@@ -246,36 +278,31 @@ const updateChartData = async (
 		.y((d) => yScaleInternet(d.internetUsage));
 
 	// Add the x-axis.
-	svg
-		.append("g")
+	svg.append("g")
 		.attr("transform", `translate(0,${height - marginBottom})`)
 		.call(d3.axisBottom(x).tickFormat((d) => String(d)));
 
 	// Add the y-axis, remove the domain line, add grid lines and a label.
 
-	svg
-		.append("g")
-		.call((g) =>
-			g
-				.append("text")
-				.attr("x", 100)
-				.attr("y", 40)
-				.attr("fill", "currentColor")
-				.attr("text-anchor", "start")
+	svg.append("g").call((g) =>
+		g
+			.append("text")
+			.attr("x", 100)
+			.attr("y", 40)
+			.attr("fill", "currentColor")
+			.attr("text-anchor", "start")
 			.text(selectedCountry.value || "")
-				.attr("style", "font-size: 30px;"),
-		);
+			.attr("style", "font-size: 30px;")
+	);
 
 	/** AXIS INTERNET */
 	const yAxisInternet = d3.axisLeft(yScaleInternet);
-	svg
-		.append("g")
+	svg.append("g")
 		.attr("transform", `translate(0, 0)`)
 		.attr("stroke", "green")
 		.call(yAxisInternet);
 
-	svg
-		.append("text")
+	svg.append("text")
 		.attr("class", "y label")
 		.attr("text-anchor", "end")
 		.attr("y", 0)
@@ -286,14 +313,12 @@ const updateChartData = async (
 
 	/** AXIS LIFE SATISFACTION */
 	const yAxisLifeSat = d3.axisLeft(yScaleLifeSat);
-	svg
-		.append("g")
+	svg.append("g")
 		.attr("transform", `translate(-70, 0)`)
 		.attr("stroke", "orange")
 		.call(yAxisLifeSat);
 
-	svg
-		.append("text")
+	svg.append("text")
 		.attr("class", "y label")
 		.attr("text-anchor", "end")
 		.attr("y", -70)
@@ -304,14 +329,12 @@ const updateChartData = async (
 
 	/** AXIS GDP */
 	const yAxisGDP = d3.axisLeft(yScaleGDP);
-	svg
-		.append("g")
+	svg.append("g")
 		.attr("transform", `translate(-130, 0)`)
 		.attr("stroke", "steelblue")
 		.call(yAxisGDP);
 
-	svg
-		.append("text")
+	svg.append("text")
 		.attr("class", "y label")
 		.attr("text-anchor", "end")
 		.attr("y", -130)
@@ -320,22 +343,19 @@ const updateChartData = async (
 		.text("→ GDP per Capita");
 	/**------------------------------------------------------- */
 
-	svg
-		.append("path")
+	svg.append("path")
 		.attr("fill", "none")
 		.attr("stroke", "steelblue")
 		.attr("stroke-width", 1.5)
 		.attr("d", lineGDP(data));
 
-	svg
-		.append("path")
+	svg.append("path")
 		.attr("fill", "none")
 		.attr("stroke", "orange")
 		.attr("stroke-width", 1.5)
 		.attr("d", lineLifeSat(data));
 
-	svg
-		.append("path")
+	svg.append("path")
 		.attr("fill", "none")
 		.attr("stroke", "green")
 		.attr("stroke-width", 1.5)
@@ -350,10 +370,10 @@ onMounted(async () => {
 
 const composeData = async () => {
 	const dataInternetUsage = await d3.csv(
-		"/data/UNdata_Export_20240623_internet-usage.csv",
+		"/data/UNdata_Export_20240623_internet-usage.csv"
 	);
 	const dataLifeSatisfaction = await d3.csv(
-		"/data/happiness-cantril-ladder.csv",
+		"/data/happiness-cantril-ladder.csv"
 	);
 	const dataGDP = await d3.csv("/data/UNdata_Export_20240723_gdp.csv");
 
@@ -380,9 +400,12 @@ const composeData = async () => {
 		dataInternetUsage.forEach((d2) => {
 			if (d.name === d2["Country or Area"]) {
 				const yearNumber = Number(d2.Year);
-				d.years.forEach((d3) => {
-					if (d3.year === yearNumber && d2.Value !== undefined) {
-						d3.internetUsage = +d2.Value;
+				d.years.forEach((yearEntry) => {
+					if (
+						yearEntry.year === yearNumber &&
+						d2.Value !== undefined
+					) {
+						yearEntry.internetUsage = +d2.Value;
 					}
 				});
 			}
@@ -391,9 +414,12 @@ const composeData = async () => {
 		dataLifeSatisfaction.forEach((d2) => {
 			if (d.name === d2["Country or Area"]) {
 				const yearNumber = Number(d2.Year);
-				d.years.forEach((d3) => {
-					if (d3.year === yearNumber && d2.Value !== undefined) {
-						d3.lifeSatisfaction = +d2.Value;
+				d.years.forEach((yearEntry) => {
+					if (
+						yearEntry.year === yearNumber &&
+						d2.Value !== undefined
+					) {
+						yearEntry.lifeSatisfaction = +d2.Value;
 					}
 				});
 			}
@@ -402,9 +428,12 @@ const composeData = async () => {
 		dataGDP.forEach((d2) => {
 			if (d.name === d2["Country or Area"]) {
 				const yearNumber = Number(d2.Year);
-				d.years.forEach((d3) => {
-					if (d3.year === yearNumber && d2.Value !== undefined) {
-						d3.gdp = +d2.Value;
+				d.years.forEach((yearEntry) => {
+					if (
+						yearEntry.year === yearNumber &&
+						d2.Value !== undefined
+					) {
+						yearEntry.gdp = +d2.Value;
 					}
 				});
 			}
@@ -428,6 +457,14 @@ const fillSelects = () => {
 		"Asia",
 	];
 	continentsNames.map((d) => continents.value.push(d));
+
+	if (countries.value.length > 0) {
+		selectedCountry.value = countries.value[0] ?? "";
+	}
+
+	if (continents.value.length > 0) {
+		selectedContinent.value = continents.value[0] ?? "";
+	}
 };
 
 const continentAfrica = [
@@ -688,14 +725,14 @@ const continentAsia = [
 
 <style scoped lang="scss">
 .challenge-item {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid $primary;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1rem;
+	border-bottom: 1px solid $primary;
 }
-.challenge-item-done{
-  text-decoration: line-through;
+.challenge-item-done {
+	text-decoration: line-through;
 }
 </style>
