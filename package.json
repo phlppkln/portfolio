@@ -3,10 +3,10 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build": "mise exec -- nuxt build",
+		"build": "nuxt build",
 		"dev": "mise exec -- nuxt dev",
-		"generate": "mise exec -- nuxt generate",
-		"preview": "mise exec -- nuxt preview",
+		"generate": "nuxt generate",
+		"preview": "nuxt preview",
 		"postinstall": "nuxt prepare"
 	},
 	"dependencies": {
