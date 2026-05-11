@@ -101,4 +101,8 @@
 		font-style: italic;
 	}
 }
+
+:deep(.background-collapsible) {
+	clear: both;
+}
 </style>
