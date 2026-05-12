@@ -1,20 +1,53 @@
 <template>
-	<section class="project-section review-highlight">
+	<section class="project-section">
 		<h3>Results &amp; Analysis</h3>
 		<p>
 			After completing all modules, participants receive a detailed
-			results view. It brings together data from across the OSA: attempt
-			counts and hint usage per experiment task, a summary of the personal
-			questionnaire scores, and an overview of module completion. The goal
-			is to let participants reflect on how they engaged with the content
-			— not just whether they answered correctly, but how they got there.
+			results view. Depending on the experiment, it shows information such
+			as how many attempts were needed and whether hints were used to give
+			participants insight into where they struggled or succeeded.
+			Alongside this, the results include scores from the FiT-I
+			questionnaire. Together, these two data sources let participants
+			reflect not just on what they achieved, but on how they engaged with
+			the content.
 		</p>
-		<div class="content-placeholder">
-			<strong>TODO:</strong> Add a screenshot of the results / analysis
-			view. Also confirm what the results page exactly shows — e.g. does
-			it include a comparison to other participants? A per-experiment
-			solving-process visualisation? Update the paragraph above
-			accordingly.
+
+		<div class="results-grid">
+			<div class="results-col">
+				<figure>
+					<NuxtImg
+						src="/img/projects/osa/sorting_result1.png"
+						alt="Sorting experiment results — attempt counts and hint usage, part 1"
+					/>
+					<figcaption>
+						Sorting task results: attempt counts and hint usage per
+						participant for the first sorting experiment.
+					</figcaption>
+				</figure>
+				<figure>
+					<NuxtImg
+						src="/img/projects/osa/sorting_result2.png"
+						alt="Sorting experiment results — attempt counts and hint usage, part 2"
+					/>
+					<figcaption>
+						Sorting task results: attempt counts and hint usage per
+						participant for the second sorting experiment.
+					</figcaption>
+				</figure>
+			</div>
+			<div class="results-col">
+				<figure>
+					<NuxtImg
+						src="/img/projects/osa/fiti-result.png"
+						alt="FiTI questionnaire results — participants' self-reported answers and the optional 'Fremdeinschätzung'"
+					/>
+					<figcaption>
+						FiTI flow questionnaire results: participants'
+						self-reported answers and the optional
+						"Fremdeinschätzung".
+					</figcaption>
+				</figure>
+			</div>
 		</div>
 	</section>
 </template>
@@ -25,42 +58,40 @@
 	overflow: auto;
 }
 
-.content-placeholder {
-	margin: 1rem 0;
-	padding: 1rem 1.25rem;
-	border: 2px dashed $secondary;
-	border-radius: 0.5rem;
-	background: rgba($secondary, 0.05);
-	font-size: 0.9rem;
-	color: $text-secondary;
-	line-height: 1.6;
-}
+.results-grid {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 1rem;
+	margin: 1.5rem 0;
 
-// =====================================================
-// REVIEW HIGHLIGHT — remove .review-highlight from
-// elements and delete this block when review is done
-// =====================================================
-.review-highlight {
-	position: relative;
-	outline: 2px dashed #e8a317;
-	outline-offset: 3px;
-	border-radius: 0.5rem;
-
-	&::before {
-		content: "UPDATED";
-		position: absolute;
-		top: -0.7rem;
-		right: 0.75rem;
-		z-index: 10;
-		padding: 0.1rem 0.45rem;
-		border-radius: 0.25rem;
-		font-size: 0.65rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		font-family: "Space Grotesk", sans-serif;
-		background: #e8a317;
-		color: #fff;
+	@media (max-width: 600px) {
+		flex-direction: column;
 	}
 }
-// =====================================================
+
+.results-col {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+
+	figure {
+		margin: 0;
+	}
+
+	figure img {
+		width: 100%;
+		border-radius: 0.5rem;
+		box-shadow: 0rem 0rem 0.5rem gray;
+		border: 0.2rem solid $primary;
+	}
+
+	figure figcaption {
+		padding: 0.4rem 0.25rem 0;
+		font-size: 0.82rem;
+		color: $text-secondary;
+		font-style: italic;
+	}
+}
 </style>

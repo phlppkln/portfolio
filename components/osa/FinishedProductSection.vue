@@ -49,6 +49,8 @@
 			</li>
 		</ol>
 	</section>
+	<p>In the end the finished product comprised four interconnected parts:</p>
+	<OsaPillarsSection />
 	<OsaExperimentsSection />
 	<OsaResultsSection />
 </template>
