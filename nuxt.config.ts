@@ -26,7 +26,11 @@ export default defineNuxtConfig({
 			},
 		},
 	},
-
-	modules: ["nuxt-bootstrap-icons", "@nuxt/image", "@nuxt/ui"],
+	modules: [
+		"nuxt-bootstrap-icons",
+		"@nuxt/image",
+		"@nuxt/ui",
+		"@vercel/analytics",
+	],
 	plugins: ["~/plugins/p5.js"],
 });
