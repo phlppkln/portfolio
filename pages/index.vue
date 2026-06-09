@@ -20,6 +20,10 @@
 				<NuxtLink to="/projects" class="cta-button primary"
 					>View Projects</NuxtLink
 				>
+				<NuxtLink to="/playground" class="cta-button tertiary"
+					>Playground</NuxtLink
+				>
+				<NuxtLink to="/blog" class="cta-button tertiary">Blog</NuxtLink>
 				<NuxtLink to="/about" class="cta-button secondary"
 					>About</NuxtLink
 				>
