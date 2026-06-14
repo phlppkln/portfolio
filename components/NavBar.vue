@@ -18,6 +18,9 @@
 				<NuxtLink to="/projects">
 					<div class="nav-link">Projects</div>
 				</NuxtLink>
+				<NuxtLink to="/playground">
+					<div class="nav-link">Playground</div>
+				</NuxtLink>
 				<NuxtLink to="/about">
 					<div class="nav-link">About</div>
 				</NuxtLink>
