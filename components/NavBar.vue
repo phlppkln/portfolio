@@ -21,6 +21,9 @@
 				<NuxtLink to="/playground">
 					<div class="nav-link">Playground</div>
 				</NuxtLink>
+				<NuxtLink to="/blog">
+					<div class="nav-link">Blog</div>
+				</NuxtLink>
 				<NuxtLink to="/about">
 					<div class="nav-link">About</div>
 				</NuxtLink>
