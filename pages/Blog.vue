@@ -19,9 +19,9 @@
 					<p class="entry-meta">Essay · HCI · Information design</p>
 					<h2>Information Overload</h2>
 					<p>
-						A closer look at how overload emerges in digital products,
-						why it is a design problem, and which countermeasures help
-						reduce cognitive load.
+						A closer look at how overload emerges in digital
+						products, why it is a design problem, and which
+						countermeasures help reduce cognitive load.
 					</p>
 					<div class="entry-tags">
 						<span class="tag">cognitive load</span>
@@ -55,12 +55,14 @@
 
 			<NuxtLink to="/blog/portfolio-creation" class="entry-link">
 				<article class="entry-card">
-					<p class="entry-meta">Process note · AI-assisted development</p>
+					<p class="entry-meta">
+						Process note · AI-assisted development
+					</p>
 					<h2>Portfolio Creation Process</h2>
 					<p>
 						Reflections on building this portfolio, using AI tools
-						without letting them flatten the design process, and what
-						mattered in practice.
+						without letting them flatten the design process, and
+						what mattered in practice.
 					</p>
 					<div class="entry-tags">
 						<span class="tag">portfolio</span>
@@ -171,5 +173,67 @@
 	color: $text-primary;
 	border: 1px solid $border;
 	border-radius: 999px;
+}
+</style>
+<template>
+	<div class="blog-page">
+		<ClientOnly>
+			<P5Background class="header-canvas" />
+		</ClientOnly>
+		<div class="blog-header">
+			<div class="header-content">
+				<h1>Blog</h1>
+				<p class="header-claim">
+					Thoughts, notes, and explorations on design, data, and
+					creativity. This is where I share ideas, document processes,
+					and reflect on projects.
+				</p>
+			</div>
+		</div>
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-xl-4 col-md-6 col-sm-12">
+					<TheBaseCard
+						linkTo="/blog/ai-enshittification"
+						imageAlt="AI Enshittification"
+						cardTitle="AI Enshittification"
+						cardDescription="Exploring AI-empowered enshittification and its implications on various aspects of technology and society."
+						:cardHeight="0"
+					/>
+				</div>
+				<div class="col-xl-4 col-md-6 col-sm-12">
+					<TheBaseCard
+						linkTo="/blog/ai-enshittification"
+						imageAlt=""
+						cardTitle="AI Enshittification"
+						cardDescription="Exploring AI-empowered enshittification and its implications on various aspects of technology and society."
+						:cardHeight="0"
+					/>
+				</div>
+			</div>
+		</div>
+	</div>
+</template>
+
+<script setup lang="ts"></script>
+
+<style scoped lang="scss">
+.blog-page {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	background-color: $background;
+}
+.blog-header {
+	position: relative;
+	overflow: hidden;
+}
+
+.header-content {
+	position: relative;
+	z-index: 1;
+	text-align: center;
 }
 </style>

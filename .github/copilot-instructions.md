@@ -1,33 +1,38 @@
-# Copilot instructions
+# Copilot instructions for this repository
 
-## Commands
+## Build, preview, and checks
 
-- Use `pnpm` in this repo. `.mise.toml` pins Node 24 and `pnpm = "latest"`.
-- `pnpm dev` starts the Nuxt dev server.
-- `pnpm build` creates the production build.
-- `pnpm generate` generates the static site.
-- `pnpm preview` previews the built site.
-- `pnpm exec prettier --write <paths>` formats files with the repo's Prettier settings.
-- There is currently no `test`, `lint`, or standalone `typecheck` script in `package.json`, and there are no test runner config files in the repo, so there is no single-test command.
+- Use **pnpm** in this repo. `.mise.toml` pins **Node 24** and `pnpm = latest`.
+- Main commands from `package.json`:
+    - `pnpm dev` - start the Nuxt app locally (`mise exec -- nuxt dev`)
+    - `pnpm build` - production build
+    - `pnpm generate` - generate the static site output
+    - `pnpm preview` - preview the built app
+- There is currently **no test script**, **no single-test command**, and **no lint script** in `package.json`.
+- Prettier is configured in `.prettierrc`; VS Code is set to format on save with Prettier.
 
 ## High-level architecture
 
-- This is a Nuxt 4 personal portfolio site. `app.vue` is a thin shell that renders the shared `NavBar`, the routed `NuxtPage`, and the shared `Footer`.
-- Top-level routes in `pages/` are landing pages (`index.vue`, `About.vue`, `Projects.vue`, `Playground.vue`). Detailed case studies live in `pages/projects/`, and exploratory demos live in `pages/playground/`.
-- The long-form project pages are assembled from section components instead of large page-level scripts:
-  - `pages/projects/osa.vue` composes `components/osa/*`
-  - `pages/projects/reimagining-design.vue` composes `components/rd/*`
-- Overview pages reuse shared presentation components such as `TheBaseCard`, `TheProjectEntry`, and `TheBaseProjectInfo`.
-- The animated background is centralized in `components/P5Background.vue`. It draws directly to a `<canvas>`, can fade around passed `contentRefs`, and exposes live-tunable settings through the reactive `cfg` object in `composables/useParticleConfig.ts` plus the debug components in `components/p5/`.
-- Browser-only behavior is intentionally isolated. Pages wrap `P5Background` in `<ClientOnly>`, and `plugins/p5.js` only loads p5 on the client. There are currently no custom server routes; `server/` only contains TypeScript config.
-- Vercel branch mapping matters for deployment-sensitive changes: `main` deploys to production, and `dev` deploys to the development environment.
+- This is a **Nuxt 4 portfolio site** built around file-based routing in `pages/` and a simple global shell in `app.vue` (`NavBar` + `NuxtPage` + `Footer`).
+- The site has three main content shapes:
+    - **Landing/about/listing pages** (`pages/index.vue`, `pages/About.vue`, `pages/Projects.vue`, `pages/Playground.vue`) that combine text content with the shared animated background.
+    - **Project case studies** under `pages/projects/`, especially `osa.vue` and `reimagining-design.vue`. These pages are assembled from many section components in `components/osa/` and `components/rd/` rather than keeping all content in one file.
+    - **Playground experiments** under `pages/playground/`. Some are page-local experiments, while others delegate the visualization to reusable components such as `components/playground/GaussianBlur.vue`.
+- Interactive visual layers are mostly **client-only**:
+    - Pages wrap `P5Background` in `<ClientOnly>` because it depends on browser APIs.
+    - `components/P5Background.vue` is a custom canvas animation with debug UI; it uses the reactive config in `composables/useParticleConfig.ts`.
+    - The `plugins/p5.js` plugin injects p5 on the client, but the current homepage/background particle system is implemented directly on a `<canvas>` rather than as a p5 sketch.
+- Data-heavy playground and research visualizations load **static assets from `public/`**:
+    - CSV/JSON datasets live under `public/data/`
+    - images and PDFs live under `public/img/` and `public/*.pdf`
+    - D3-based components fetch these files client-side (for example the heatmap and internet-usage experiments)
 
 ## Key conventions
 
-- SCSS design tokens and fade-in mixins are globally injected through `nuxt.config.ts`. Components use `$primary`, `$secondary`, `@include fadein-default`, etc. without local SCSS imports.
-- Global typography, link styling, and shared content classes live in `assets/styles/main.scss`. Check there before adding one-off heading, paragraph, or summary styles.
-- Nuxt auto-imports are used heavily. Section components are referenced by their folder-prefixed names (`OsaHeroSection`, `RdPhaseSection`, `P5Background`, etc.) without manual imports, so keep related components in the matching folder.
-- Most content pages are template-heavy and keep script logic minimal. Prefer adding another focused section component over growing a single page component with lots of inline content and styling.
-- Use `NuxtImg` for images. Existing project and playground pages rely on it for page media and card previews.
-- Keep interactive DOM/canvas/D3 logic in mounted client-side code paths. `P5Background.vue` is the pattern to follow for `ResizeObserver`, `requestAnimationFrame`, and other browser APIs.
-- Match the existing formatting config in `.prettierrc`: tabs, semicolons, double quotes, trailing commas where valid in ES5, and `printWidth: 80`.
+- **Rely on Nuxt auto-imports** for components/composables where possible. Many pages use components like `NavBar`, `Footer`, `OsaHeroSection`, and `RdHeatmapSection` without manual imports.
+- **Prefer `NuxtImg` for site imagery** rather than raw `<img>` tags. Most project and playground visuals are served from `public/img/...`.
+- **Keep browser-only visualizations behind client-only boundaries.** If a component reads from `window`, `document`, canvas APIs, `ResizeObserver`, or fetches visualization data for immediate rendering, follow the existing `ClientOnly`/`onMounted` pattern.
+- **Use the shared SCSS design tokens instead of redefining colors.** `nuxt.config.ts` injects `assets/styles/_colors.scss` and `assets/styles/_mixins-fadein.scss` globally, so components can use tokens like `$primary`, `$secondary`, `$background`, and mixins like `@include fadein-default` without local imports.
+- **Match the repo formatting config**: tabs, semicolons, double quotes, trailing commas where valid in ES5, and LF line endings.
+- **Preserve the split between content pages and section components.** Large narrative pages are intentionally decomposed into thematic components (`components/osa/*`, `components/rd/*`) instead of growing a single monolithic page file.
+- **Treat `public/data` as the source for demo/research datasets.** Existing D3 work fetches from static files rather than adding server routes or runtime APIs.
