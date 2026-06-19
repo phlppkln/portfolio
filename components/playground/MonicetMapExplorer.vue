@@ -149,38 +149,22 @@ import {
 import type {
 	MonicetGridCell,
 	MonicetInsightMode,
-	MonicetMapData,
 	MonicetMonthlySummary,
 	MonicetSpeciesSummary,
 } from "@/components/playground/types/monicetInterfaces";
+import {
+	useMonicetData,
+	type BasemapFeature,
+	type BasemapFeatureCollection,
+} from "@/composables/useMonicetData";
 
-interface BasemapFeature {
-	type: "Feature";
-	properties: {
-		name?: string;
-		kind?: string;
-	};
-	geometry: {
-		type: string;
-		coordinates: number[][][];
-	};
-}
-
-interface BasemapFeatureCollection {
-	type: "FeatureCollection";
-	features: BasemapFeature[];
-}
-
+const { mapData, basemap, error, load } = useMonicetData();
 const loading = ref(true);
-const error = ref("");
 
 const mode = ref<MonicetInsightMode>("decline");
 const selectedSpeciesId = ref("");
 const selectedMonth = ref(6);
 const reliableOnly = ref(true);
-
-const mapData = ref<MonicetMapData | null>(null);
-const basemap = ref<BasemapFeatureCollection | null>(null);
 
 const mapContainer = ref<HTMLElement | null>(null);
 const legendContainer = ref<HTMLElement | null>(null);
@@ -591,14 +575,13 @@ function renderMap() {
 		.attr("stroke", "#a4895d")
 		.attr("stroke-width", 0.9);
 
+	// When "emphasise reliable" is on, hide unreliable cells entirely.
+	// When off, include all cells — unreliable ones are rendered with
+	// reduced opacity and a dashed stroke so the uncertainty is visible.
 	const cells = mapData.value.gridCells.filter((cell) => {
-		if (mode.value !== "decline") {
-			return true;
-		}
-		if (!reliableOnly.value) {
-			return true;
-		}
-		return cell.isReliable;
+		if (mode.value !== "decline") return true;
+		if (reliableOnly.value) return cell.isReliable;
+		return true;
 	});
 
 	let valueAccessor: (cell: MonicetGridCell) => number | null = () => 0;
@@ -623,14 +606,9 @@ function renderMap() {
 			.scaleDiverging((t) => d3.interpolateRdYlGn(t))
 			.domain([-maxAbs, 0, maxAbs]);
 
-		colorForValue = (value, cell) => {
-			if (value === null) {
-				return "#d6d6d6";
-			}
-			if (reliableOnly.value || cell.isReliable) {
-				return colorScale(value);
-			}
-			return "#d6d6d6";
+		colorForValue = (value) => {
+			if (value === null) return "#d6d6d6";
+			return colorScale(value);
 		};
 
 		renderLegend((t) => colorScale(-maxAbs + t * maxAbs * 2), {
@@ -705,9 +683,22 @@ function renderMap() {
 			);
 		})
 		.attr("fill", (cell) => colorForValue(valueAccessor(cell), cell))
-		.attr("stroke", "#ffffff")
+		.attr("stroke", (cell) =>
+			mode.value === "decline" && !reliableOnly.value && !cell.isReliable
+				? "#bbb"
+				: "#ffffff"
+		)
 		.attr("stroke-width", 0.8)
-		.attr("opacity", 0.92)
+		.attr("stroke-dasharray", (cell) =>
+			mode.value === "decline" && !reliableOnly.value && !cell.isReliable
+				? "3,2"
+				: null
+		)
+		.attr("opacity", (cell) =>
+			mode.value === "decline" && !reliableOnly.value && !cell.isReliable
+				? 0.28
+				: 0.92
+		)
 		.on("mousemove", (event: MouseEvent, cell) => {
 			showTooltip(event, cell, valueAccessor(cell));
 		})
@@ -738,36 +729,13 @@ function renderMap() {
 }
 
 onMounted(async () => {
-	let shouldRenderMap = false;
+	await load();
+	loading.value = false;
 
-	try {
-		const [mapDataResponse, basemapResponse] = await Promise.all([
-			fetch("/data/playground/monicet/monicet-map-data.json"),
-			fetch("/data/playground/monicet/azores.geojson"),
-		]);
-
-		if (!mapDataResponse.ok || !basemapResponse.ok) {
-			throw new Error("Could not load MONICET map resources.");
-		}
-
-		mapData.value = (await mapDataResponse.json()) as MonicetMapData;
-		basemap.value =
-			(await basemapResponse.json()) as BasemapFeatureCollection;
-
+	if (mapData.value) {
 		selectedSpeciesId.value =
 			mapData.value.speciesSummaries[0]?.speciesId ?? "";
 		selectedMonth.value = mapData.value.meta.bestMonthOverall?.month ?? 6;
-		shouldRenderMap = true;
-	} catch (caughtError) {
-		error.value =
-			caughtError instanceof Error
-				? caughtError.message
-				: "Failed to load MONICET map.";
-	} finally {
-		loading.value = false;
-	}
-
-	if (shouldRenderMap) {
 		await nextTick();
 		renderMap();
 		window.addEventListener("resize", renderMap, { passive: true });
