@@ -1,211 +1,656 @@
 <template>
-  <div class="gaussian-blur-wrapper">
-    <div v-if="loading" class="loading">Loading data…</div>
-    <template v-else>
-      <div class="variant-nav">
-        <button
-          v-for="(def, i) in allDefs"
-          :key="i"
-          :class="['variant-btn', { active: i === activeIndex }]"
-          @click="selectVariant(i)"
-        >{{ def.title }}</button>
-      </div>
-      <div ref="hmContainer" class="heatmap-block" />
-    </template>
-  </div>
+	<div class="gaussian-blur-wrapper">
+		<div v-if="loading" class="loading">Loading data…</div>
+		<template v-else>
+			<!-- Mode toggle -->
+			<div class="mode-nav">
+				<button
+					:class="['mode-btn', { active: !imageMode }]"
+					@click="setMode(false)"
+				>
+					Demo
+				</button>
+				<button
+					:class="['mode-btn', { active: imageMode }]"
+					@click="setMode(true)"
+				>
+					Image
+				</button>
+			</div>
+
+			<!-- Image selector (image mode only) -->
+			<div v-if="imageMode" class="variant-nav">
+				<button
+					v-for="(img, i) in IMAGES"
+					:key="i"
+					:class="['variant-btn', { active: i === activeImageIndex }]"
+					@click="selectImage(i)"
+				>
+					{{ img.title }}
+				</button>
+			</div>
+
+			<!-- Pattern selector (both modes) -->
+			<div class="variant-nav">
+				<button
+					v-for="(def, i) in allDefs"
+					:key="i"
+					:class="['variant-btn', { active: i === activeIndex }]"
+					@click="selectVariant(i)"
+				>
+					{{ def.title }}
+				</button>
+			</div>
+
+			<!-- Controls (both modes) -->
+			<div class="controls">
+				<div class="slider-group">
+					<label class="control-label">
+						Blur σ
+						<span class="sigma-val">{{ sigma.toFixed(1) }}</span>
+					</label>
+					<input
+						type="range"
+						min="0"
+						:max="SIGMA_MAX"
+						step="0.1"
+						:value="sigma"
+						class="sigma-slider"
+						@input="onSliderInput"
+					/>
+				</div>
+				<button
+					:class="['auto-btn', { active: autoMode }]"
+					@click="toggleAuto"
+				>
+					{{ autoMode ? "Stop" : "Auto" }}
+				</button>
+			</div>
+
+			<!-- Canvas area -->
+			<div ref="hmContainer" class="heatmap-block" />
+
+			<!-- Attribution (image mode only) -->
+			<p v-if="imageMode && currentImage" class="attribution">
+				Image by
+				<a
+					:href="currentImage.authorUrl"
+					target="_blank"
+					rel="noopener noreferrer"
+					>{{ currentImage.author }}</a
+				>
+				from
+				<a
+					:href="currentImage.sourceUrl"
+					target="_blank"
+					rel="noopener noreferrer"
+					>Pixabay</a
+				>
+			</p>
+		</template>
+	</div>
 </template>
 
 <script setup lang="ts">
-import * as d3 from 'd3'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import * as d3 from "d3";
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 
 // ── Types ──────────────────────────────────────────────────
-type CellTriplet = [number, number, number]
+type CellTriplet = [number, number, number];
 
 export interface HeatmapDef {
-  title: string
-  size: number
-  xLabelMap: Record<string, string>
-  yLabelMap: Record<string, string>
-  cells: CellTriplet[]
-  maxVal: number
+	title: string;
+	size: number;
+	xLabelMap: Record<string, string>;
+	yLabelMap: Record<string, string>;
+	cells: CellTriplet[];
+	maxVal: number;
 }
 
-// ── State ──────────────────────────────────────────────────
-const loading = ref(true)
-const allDefs = ref<HeatmapDef[]>([])
-const activeIndex = ref(0)
-const hmContainer = ref<HTMLElement | null>(null)
+interface ImageDef {
+	title: string;
+	path: string;
+	author: string;
+	authorUrl: string;
+	sourceUrl: string;
+}
 
+// ── Constants ──────────────────────────────────────────────
+const SIGMA_MAX = 10;
+const AUTO_STEP = 0.1; // sigma units per tick
+const AUTO_INTERVAL_MS = 50; // ~20 fps
+
+const IMAGES: ImageDef[] = [
+	{
+		title: "Malaysian Tiger",
+		path: "/img/playground/artisticoperations-malaysian-tiger-8363779_1920.jpg",
+		author: "ArtisticOperations",
+		authorUrl:
+			"https://pixabay.com/users/artisticoperations-4161274/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=8363779",
+		sourceUrl:
+			"https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=8363779",
+	},
+	{
+		title: "Mountains",
+		path: "/img/playground/ronaldplett-mountains-9599130_1920.jpg",
+		author: "RonaldPlett",
+		authorUrl:
+			"https://pixabay.com/users/ronaldplett-5139674/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=9599130",
+		sourceUrl:
+			"https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=9599130",
+	},
+	{
+		title: "Indonesia",
+		path: "/img/playground/fls3n_kab_cianjur-indonesia-10276956_1920.jpg",
+		author: "FLS3N_KAB_CIANJUR",
+		authorUrl:
+			"https://pixabay.com/users/fls3n_kab_cianjur-55670022/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=10276956",
+		sourceUrl:
+			"https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=10276956",
+	},
+];
+
+// ── State ──────────────────────────────────────────────────
+const loading = ref(true);
+const allDefs = ref<HeatmapDef[]>([]);
+const activeIndex = ref(0);
+const hmContainer = ref<HTMLElement | null>(null);
+const sigma = ref(0);
+const autoMode = ref(false);
+const imageMode = ref(false);
+const activeImageIndex = ref(0);
+const currentImage = computed<ImageDef | undefined>(
+	() => IMAGES[activeImageIndex.value]
+);
+let autoDir = 1;
+let autoInterval: ReturnType<typeof setInterval> | null = null;
+let isRendering = false;
+const imageCache = new Map<string, HTMLImageElement>();
+
+// ── Controls ───────────────────────────────────────────────
 function selectVariant(i: number) {
-  activeIndex.value = i
+	activeIndex.value = i;
+}
+
+function onSliderInput(e: Event) {
+	sigma.value = Number((e.target as HTMLInputElement).value);
+	render();
+}
+
+function toggleAuto() {
+	autoMode.value = !autoMode.value;
+	if (autoMode.value) {
+		autoDir = sigma.value >= SIGMA_MAX ? -1 : 1;
+		autoInterval = setInterval(() => {
+			let next =
+				Math.round((sigma.value + AUTO_STEP * autoDir) * 10) / 10;
+			if (next >= SIGMA_MAX) {
+				next = SIGMA_MAX;
+				autoDir = -1;
+			} else if (next <= 0) {
+				next = 0;
+				autoDir = 1;
+			}
+			sigma.value = next;
+			if (!isRendering) render();
+		}, AUTO_INTERVAL_MS);
+	} else {
+		if (autoInterval !== null) {
+			clearInterval(autoInterval);
+			autoInterval = null;
+		}
+	}
+}
+
+function selectImage(i: number) {
+	activeImageIndex.value = i;
+	render();
+}
+
+function setMode(img: boolean) {
+	imageMode.value = img;
+	render();
+}
+
+// ── Image loading ──────────────────────────────────────────
+function loadImage(url: string): Promise<HTMLImageElement> {
+	const cached = imageCache.get(url);
+	if (cached) return Promise.resolve(cached);
+	return new Promise((resolve, reject) => {
+		const img = new Image();
+		img.onload = () => {
+			imageCache.set(url, img);
+			resolve(img);
+		};
+		img.onerror = reject;
+		img.src = url;
+	});
+}
+
+// ── Gaussian blur ──────────────────────────────────────────
+function applyGaussianBlur(
+	baseCells: CellTriplet[],
+	size: number,
+	s: number
+): { cells: CellTriplet[]; maxVal: number } {
+	const radius = Math.ceil(3 * s);
+	const kernelLen = 2 * radius + 1;
+
+	// Build normalised kernel as a plain number[] to avoid noUncheckedIndexedAccess issues
+	const rawKernel: number[] = [];
+	let kSum = 0;
+	for (let i = 0; i < kernelLen; i++) {
+		const x = i - radius;
+		const kv = Math.exp(-(x * x) / (2 * s * s));
+		rawKernel.push(kv);
+		kSum += kv;
+	}
+	const kernel: number[] = rawKernel.map((kv) => kv / kSum);
+
+	const grid = new Float32Array(size * size);
+	for (const [ri, ci, val] of baseCells) {
+		if (ri < size && ci < size) grid[ri * size + ci] = val;
+	}
+
+	// Horizontal pass
+	const temp = new Float32Array(size * size);
+	for (let r = 0; r < size; r++) {
+		for (let c = 0; c < size; c++) {
+			let v = 0;
+			for (let k = 0; k < kernelLen; k++) {
+				const nc = c + k - radius;
+				if (nc >= 0 && nc < size)
+					v += (grid[r * size + nc] ?? 0) * (kernel[k] ?? 0);
+			}
+			temp[r * size + c] = v;
+		}
+	}
+
+	// Vertical pass
+	const out = new Float32Array(size * size);
+	for (let r = 0; r < size; r++) {
+		for (let c = 0; c < size; c++) {
+			let v = 0;
+			for (let k = 0; k < kernelLen; k++) {
+				const nr = r + k - radius;
+				if (nr >= 0 && nr < size)
+					v += (temp[nr * size + c] ?? 0) * (kernel[k] ?? 0);
+			}
+			out[r * size + c] = v;
+		}
+	}
+
+	let newMax = 0;
+	const result: CellTriplet[] = [];
+	for (let r = 0; r < size; r++) {
+		for (let c = 0; c < size; c++) {
+			const v: number = out[r * size + c] ?? 0;
+			if (v > 0.001) {
+				if (v > newMax) newMax = v;
+				result.push([r, c, v]);
+			}
+		}
+	}
+	return { cells: result, maxVal: newMax };
 }
 
 // ── Rendering ──────────────────────────────────────────────
-function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
-  const { title, size, cells, maxVal } = def
+function renderHeatmap(
+	container: HTMLElement,
+	def: HeatmapDef,
+	sigmaVal: number
+) {
+	const { title, size, cells: baseCells, maxVal: baseMax } = def;
 
-  const cellSize = size <= 5 ? 90 : size <= 15 ? 38 : 4
-  const gap = size >= 50 ? 0 : 2
-  const margin = { top: 38, right: 12, bottom: 12, left: 12 }
-  const gridW = size * cellSize
-  const gridH = size * cellSize
-  const svgW = gridW + margin.left + margin.right
-  const svgH = gridH + margin.top + margin.bottom
+	const { cells, maxVal } =
+		sigmaVal > 0.05
+			? applyGaussianBlur(baseCells, size, sigmaVal)
+			: { cells: baseCells, maxVal: baseMax };
 
-  // Color scale — swap this out to experiment with different schemes
-  const colorFn = (v: number) =>
-    v === 0 ? '#f0f0f0' : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal))
+	const CELL_PX = size <= 5 ? 90 : size <= 15 ? 38 : 6;
 
-  d3.select(container).selectAll('*').remove()
+	d3.select(container).selectAll("*").remove();
 
-  const svg = d3
-    .select(container)
-    .append('svg')
-    .attr('viewBox', `0 0 ${svgW} ${svgH}`)
-    .style('width', '100%')
-    .style('height', 'auto')
-    .style('background', '#ffffff')
-    .style('border-radius', '8px')
-    .style('display', 'block')
-    .style('box-shadow', '0 2px 12px rgba(0,0,0,0.10)')
+	const wrapper = d3
+		.select(container)
+		.append("div")
+		.style("background", "#ffffff")
+		.style("border-radius", "8px")
+		.style("box-shadow", "0 2px 12px rgba(0,0,0,0.10)")
+		.style("overflow", "hidden")
+		.node()!;
 
-  // Title
-  svg
-    .append('text')
-    .attr('x', margin.left)
-    .attr('y', 26)
-    .attr('fill', '#1a1a1a')
-    .attr('font-family', "'Space Grotesk', sans-serif")
-    .attr('font-size', 15)
-    .attr('font-weight', 700)
-    .text(title)
+	d3.select(wrapper)
+		.append("div")
+		.style("padding", "12px 14px 8px")
+		.style("font-family", "'Space Grotesk', sans-serif")
+		.style("font-size", "15px")
+		.style("font-weight", "700")
+		.style("color", "#1a1a1a")
+		.text(title);
 
-  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
+	const W = size * CELL_PX;
+	const H = size * CELL_PX;
 
-  // Tooltip
-  const tip = svg.append('g').attr('display', 'none')
-  const tipBg = tip
-    .append('rect')
-    .attr('rx', 3)
-    .attr('fill', '#1a1a1a')
-    .attr('stroke', '#e0e0e0')
-    .attr('stroke-width', 0.5)
-  const tipText = tip
-    .append('text')
-    .attr('fill', '#ffffff')
-    .attr('font-size', 11)
-    .attr('font-family', "'Space Grotesk', sans-serif")
-    .attr('dominant-baseline', 'middle')
-    .attr('text-anchor', 'middle')
+	const canvas = d3
+		.select(wrapper)
+		.append("canvas")
+		.attr("width", W)
+		.attr("height", H)
+		.style("width", "100%")
+		.style("height", "auto")
+		.style("display", "block")
+		.node()!;
 
-  // Background grid fill
-  g.append('rect')
-    .attr('x', 0)
-    .attr('y', 0)
-    .attr('width', gridW)
-    .attr('height', gridH)
-    .attr('fill', '#f0f0f0')
+	const ctx = canvas.getContext("2d")!;
+	ctx.fillStyle = "#f0f0f0";
+	ctx.fillRect(0, 0, W, H);
 
-  // Cells (sparse — only non-zero)
-  for (const [ri, ci, val] of cells) {
-    if (val === 0 || ri >= size || ci >= size) continue
-    const cx = margin.left + ci * cellSize + (cellSize - gap) / 2
-    const cy = margin.top + ri * cellSize + (cellSize - gap) / 2
+	// Color scale — same scheme as original
+	const colorFn = (v: number) =>
+		v === 0 ? "#f0f0f0" : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal));
 
-    g.append('rect')
-      .attr('x', ci * cellSize)
-      .attr('y', ri * cellSize)
-      .attr('width', Math.max(1, cellSize - gap))
-      .attr('height', Math.max(1, cellSize - gap))
-      .attr('fill', colorFn(val))
-      .attr('rx', gap > 0 ? 2 : 0)
-      .style('cursor', 'default')
-      .on('mouseenter', function () {
-        d3.select(this).attr('opacity', 0.75)
-        const label = `${val}`
-        tipText.text(label)
-        const charW = 11 * 0.62
-        const padX = 8
-        const padY = 5
-        const tw = label.length * charW + padX * 2
-        const th = 11 + 2 + padY * 2
-        let tx = cx
-        let ty = cy - (cellSize - gap) / 2 - th / 2 - 4
-        tx = Math.max(tw / 2 + 2, Math.min(svgW - tw / 2 - 2, tx))
-        ty = Math.max(th / 2 + 2, ty)
-        tipBg.attr('x', tx - tw / 2).attr('y', ty - th / 2).attr('width', tw).attr('height', th)
-        tipText.attr('x', tx).attr('y', ty)
-        tip.attr('display', null)
-      })
-      .on('mouseleave', function () {
-        d3.select(this).attr('opacity', 1)
-        tip.attr('display', 'none')
-      })
-  }
+	for (const [ri, ci, val] of cells) {
+		if (ri >= size || ci >= size || val === 0) continue;
+		ctx.fillStyle = colorFn(val);
+		ctx.fillRect(ci * CELL_PX, ri * CELL_PX, CELL_PX, CELL_PX);
+	}
 }
 
-function render() {
-  const def = allDefs.value[activeIndex.value]
-  if (def && hmContainer.value) renderHeatmap(hmContainer.value, def)
+// ── Image mode rendering ───────────────────────────────────
+async function renderImageCanvas(
+	container: HTMLElement,
+	def: HeatmapDef,
+	sigmaVal: number,
+	imgDef: ImageDef
+) {
+	// Load image before clearing DOM so old canvas stays visible during fetch
+	const img = await loadImage(imgDef.path);
+
+	const IMG_W = 960;
+	const IMG_H = 640; // 3:2 to match 1920×1280 source
+
+	d3.select(container).selectAll("*").remove();
+
+	const wrapper = d3
+		.select(container)
+		.append("div")
+		.style("background", "#ffffff")
+		.style("border-radius", "8px")
+		.style("box-shadow", "0 2px 12px rgba(0,0,0,0.10)")
+		.style("overflow", "hidden")
+		.node()!;
+
+	d3.select(wrapper)
+		.append("div")
+		.style("padding", "12px 14px 8px")
+		.style("font-family", "'Space Grotesk', sans-serif")
+		.style("font-size", "15px")
+		.style("font-weight", "700")
+		.style("color", "#1a1a1a")
+		.text(def.title);
+
+	const canvas = d3
+		.select(wrapper)
+		.append("canvas")
+		.attr("width", IMG_W)
+		.attr("height", IMG_H)
+		.style("width", "100%")
+		.style("height", "auto")
+		.style("display", "block")
+		.node()!;
+
+	const ctx = canvas.getContext("2d")!;
+
+	// Draw original image as the base layer
+	ctx.drawImage(img, 0, 0, IMG_W, IMG_H);
+
+	if (sigmaVal > 0.05) {
+		const { size, cells: baseCells } = def;
+		const cellW = IMG_W / size;
+		const cellH = IMG_H / size;
+
+		// Gaussian-blurred heatmap drives the mask shape and feathering
+		const { cells: maskCells, maxVal: maskMax } = applyGaussianBlur(
+			baseCells,
+			size,
+			sigmaVal
+		);
+
+		// Build an alpha mask from the blurred heatmap values
+		const maskCanvas = document.createElement("canvas");
+		maskCanvas.width = IMG_W;
+		maskCanvas.height = IMG_H;
+		const maskCtx = maskCanvas.getContext("2d")!;
+		for (const [ri, ci, val] of maskCells) {
+			if (ri >= size || ci >= size) continue;
+			const alpha = val / maskMax;
+			maskCtx.fillStyle = `rgba(0,0,0,${alpha.toFixed(3)})`;
+			maskCtx.fillRect(
+				Math.round(ci * cellW),
+				Math.round(ri * cellH),
+				Math.ceil(cellW),
+				Math.ceil(cellH)
+			);
+		}
+
+		// Blur the full image on an offscreen canvas (GPU-accelerated CSS filter)
+		const pixelBlur = sigmaVal * cellW;
+		const blurCanvas = document.createElement("canvas");
+		blurCanvas.width = IMG_W;
+		blurCanvas.height = IMG_H;
+		const blurCtx = blurCanvas.getContext("2d")!;
+		blurCtx.filter = `blur(${pixelBlur.toFixed(1)}px)`;
+		blurCtx.drawImage(img, 0, 0, IMG_W, IMG_H);
+		blurCtx.filter = "none";
+
+		// Clip blurred image to the heatmap mask regions
+		blurCtx.globalCompositeOperation = "destination-in";
+		blurCtx.drawImage(maskCanvas, 0, 0);
+
+		// Composite the masked blur on top of the original
+		ctx.drawImage(blurCanvas, 0, 0);
+	}
+}
+
+// ── Unified render ─────────────────────────────────────────
+async function render() {
+	if (isRendering) return;
+	isRendering = true;
+	try {
+		const def = allDefs.value[activeIndex.value];
+		if (!def || !hmContainer.value) return;
+		if (imageMode.value) {
+			const imgDef = currentImage.value;
+			if (imgDef)
+				await renderImageCanvas(
+					hmContainer.value,
+					def,
+					sigma.value,
+					imgDef
+				);
+		} else {
+			renderHeatmap(hmContainer.value, def, sigma.value);
+		}
+	} finally {
+		isRendering = false;
+	}
 }
 
 // ── Data loading ───────────────────────────────────────────
 onMounted(async () => {
-  const res = await fetch('/data/playground/gaussian-blur.json')
-  allDefs.value = await res.json()
-  loading.value = false
-  await nextTick()
-  render()
-})
+	const res = await fetch("/data/playground/gaussian-blur.json");
+	allDefs.value = await res.json();
+	loading.value = false;
+	await nextTick();
+	render();
+});
 
-watch(activeIndex, render)
+watch(activeIndex, render);
+
+onUnmounted(() => {
+	if (autoInterval !== null) clearInterval(autoInterval);
+});
 </script>
 
 <style scoped>
 .gaussian-blur-wrapper {
-  width: 100%;
-  font-family: 'Space Grotesk', sans-serif;
+	width: 100%;
+	font-family: "Space Grotesk", sans-serif;
 }
 
 .loading {
-  padding: 2rem;
-  color: #6b6b6b;
+	padding: 2rem;
+	color: #6b6b6b;
 }
 
 .variant-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
 }
 
 .variant-btn {
-  padding: 0.35rem 0.85rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  background: #ffffff;
-  color: #1a1a1a;
-  font-size: 0.8rem;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+	padding: 0.35rem 0.85rem;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	background: #ffffff;
+	color: #1a1a1a;
+	font-size: 0.8rem;
+	font-family: inherit;
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		border-color 0.15s,
+		color 0.15s;
 }
 
 .variant-btn:hover {
-  border-color: #0a6b64;
-  color: #0a6b64;
+	border-color: #0a6b64;
+	color: #0a6b64;
 }
 
 .variant-btn.active {
-  background: #0a6b64;
-  border-color: #0a6b64;
-  color: #ffffff;
+	background: #0a6b64;
+	border-color: #0a6b64;
+	color: #ffffff;
+}
+
+.controls {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.slider-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	flex: 1;
+}
+
+.control-label {
+	font-size: 0.8rem;
+	color: #6b6b6b;
+	user-select: none;
+}
+
+.sigma-val {
+	font-weight: 700;
+	color: #1a1a1a;
+	min-width: 2.5ch;
+	display: inline-block;
+}
+
+.sigma-slider {
+	width: 100%;
+	accent-color: #0a6b64;
+	cursor: pointer;
+}
+
+.auto-btn {
+	padding: 0.35rem 0.85rem;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	background: #ffffff;
+	color: #1a1a1a;
+	font-size: 0.8rem;
+	font-family: inherit;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+}
+
+.auto-btn:hover {
+	border-color: #0a6b64;
+	color: #0a6b64;
+}
+
+.auto-btn.active {
+	background: #0a6b64;
+	border-color: #0a6b64;
+	color: #ffffff;
 }
 
 .heatmap-block {
-  width: 100%;
+	width: 100%;
+}
+
+/* ── Mode toggle ── */
+.mode-nav {
+	display: flex;
+	width: fit-content;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	overflow: hidden;
+	margin-bottom: 1rem;
+}
+
+.mode-btn {
+	padding: 0.4rem 1.1rem;
+	border: none;
+	background: #ffffff;
+	color: #6b6b6b;
+	font-size: 0.85rem;
+	font-family: inherit;
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+
+.mode-btn + .mode-btn {
+	border-left: 1px solid #e0e0e0;
+}
+
+.mode-btn:hover:not(.active) {
+	background: #f5f5f5;
+	color: #1a1a1a;
+}
+
+.mode-btn.active {
+	background: #0a6b64;
+	color: #ffffff;
+}
+
+/* ── Attribution ── */
+.attribution {
+	margin-top: 0.5rem;
+	font-size: 0.75rem;
+	color: #6b6b6b;
+}
+
+.attribution a {
+	color: #0a6b64;
+	text-decoration: none;
+}
+
+.attribution a:hover {
+	text-decoration: underline;
 }
 </style>
-
-
