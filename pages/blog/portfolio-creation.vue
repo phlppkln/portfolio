@@ -1,66 +1,45 @@
 <template>
 	<div class="container article-page">
-		<h1>Portfolio Creation Process</h1>
-		<div class="h1-subtitle">
-			Building a portfolio with AI support without outsourcing the actual
-			design thinking
-		</div>
+		<h1>Reflections on AI Usage</h1>
+		<p>
+			The adoption of AI tools has significantly disrupted software
+			engineering, from early ideation to the final stages of development.
+			As a frontend developer, I started out using AI tools to first
+			assist with writing tedious and simple code snippets, with a clear
+			focus on a single function. Most of the time it was exactly that, a
+			single function, that I could call from my own implementations.
+			Higher level abstractions and architectural decisions were still
+			left to me. Technological advancements in AI empowered cognitive
+			tasks, have become more and more powerful in the development
+			process. Now AI can generate entire components, and even entire
+			applications, with a single prompt. However, especially legacy
+			codebases show various limitations and challenges when handing off
+			too complex tasks to AI agents.
+		</p>
 
-		<div class="page-summary">
-			<div class="page-summary-tldr">tl;dr</div>
-			<p>
-				AI can speed up exploration, rewriting, and implementation, but it
-				should not replace the harder work of deciding what kind of
-				interface is worth making in the first place.
-			</p>
-		</div>
+		<p>
+			Since the first releases of ChatGPT and other AI chatbots, we
+			constantly frame the narrative of AI as a tool that can assist us in
+			our daily life. This early framing is still often used, however, the
+			narrative soon shifted towards AI as a collaborator rather than a
+			tool. We became equals in work. Especially in the software
+			development community, this idea started to get traction. Today,
+			many people talk about how AI has gradually made it more and more
+			difficult to find junior roles in software engineering. The
+			narrative of AI as a collaborator has been accepted and embraced as
+			a new development reality. However, different people argue that
+			exactly these narratives are not only misleading, but also dangerous
+			for companies. Their argument often is that, although AI can improve
+			productivity and efficiency for individuals and small teams, it can
+			lead to a loss of potential knowledge and opportunities for
+			corporations.
+		</p>
 
-		<section>
-			<h2>Starting point</h2>
-			<p>
-				This portfolio was built to present work around HCI, interaction
-				design, and information visualization in a way that feels
-				deliberate rather than generic. The core goal was not just to ship
-				a site, but to shape a small system that reflects how I think about
-				interfaces.
-			</p>
-		</section>
-
-		<section>
-			<h2>Where AI helped</h2>
-			<p>
-				AI tools were useful for restructuring content, accelerating code
-				changes, and generating alternatives quickly enough to compare
-				directions. That makes iteration cheaper, especially when refining
-				copy, layout ideas, and component structure.
-			</p>
-		</section>
-
-		<section>
-			<h2>What still required judgment</h2>
-			<p>
-				The difficult part was not generating options. It was deciding what
-				to keep, what to remove, and which ideas actually matched the tone
-				and purpose of the portfolio. Design systems, content hierarchy,
-				and interaction choices still depended on human taste and intent.
-			</p>
-			<p>
-				A recurring lesson was to avoid picking isolated colors or
-				decorative ideas too early. It worked better to shape the page
-				structure first, then rely on a consistent theme instead of
-				optimizing one section at a time.
-			</p>
-		</section>
-
-		<section>
-			<h2>Takeaway</h2>
-			<p>
-				AI is most helpful when it expands the space of possibilities
-				without deciding the direction for you. For this portfolio, the
-				value came from using it as a collaborator in the workflow rather
-				than as a substitute for design authorship.
-			</p>
-		</section>
+		<h2>When suggestions go wrong or the slop is real</h2>
+		<p>
+			Accepting AI suggestions is easy. However, this often requires a lot
+			of trust in AI tools and their suggestions. In the early day
+		</p>
 	</div>
 </template>
 
