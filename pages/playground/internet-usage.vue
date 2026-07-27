@@ -37,28 +37,29 @@
 		</div>
 
 		<h2>Chart</h2>
-		<USelect
-			v-model="selectedCountry"
-			:options="countries"
-			placeholder="Search..."
-		>
-			<template #leading>
-				<UIcon name="i-heroicons-flag" class="w-5 h-5" /> Search
-				countries...
-			</template>
-		</USelect>
+		<div class="filters">
+			<UFormField label="Country">
+				<USelectMenu
+					class="w-64"
+					v-model="selectedCountry"
+					:items="countries"
+					icon="i-heroicons-flag"
+					placeholder="Select a country..."
+					:search-input="{ placeholder: 'Search countries...' }"
+				/>
+			</UFormField>
 
-		<USelect
-			v-model="selectedContinent"
-			:options="continents"
-			placeholder="Search..."
-			style="margin-top: 1rem; margin-bottom: 2rem"
-		>
-			<template #leading>
-				<UIcon name="i-heroicons-flag" class="w-5 h-5" /> Search
-				continents...
-			</template>
-		</USelect>
+			<UFormField label="Continent">
+				<USelectMenu
+					class="w-64"
+					v-model="selectedContinent"
+					:items="continents"
+					icon="i-heroicons-globe-europe-africa"
+					placeholder="Select a continent..."
+					:search-input="{ placeholder: 'Search continents...' }"
+				/>
+			</UFormField>
+		</div>
 
 		<div class="scene-container">
 			<div ref="chart"></div>
@@ -724,6 +725,13 @@ const continentAsia = [
 </script>
 
 <style scoped lang="scss">
+.filters {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
 .challenge-item {
 	display: flex;
 	flex-direction: row;
