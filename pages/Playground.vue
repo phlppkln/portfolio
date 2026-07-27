@@ -36,6 +36,7 @@
 				<div class="col-xl-4 col-md-6 col-sm-12">
 					<TheBaseCard
 						linkTo="/playground/gaussian-blur"
+						imageSrc="/img/playground/gaussian-blur-preview.svg"
 						imageAlt="Gaussian Blur"
 						cardTitle="Gaussian Blur"
 						cardDescription="Visualizing Gaussian-blurred density distributions as interactive heatmaps. Sparse 100×100 grids with Gaussian-decayed clusters, rendered with D3."
@@ -52,7 +53,7 @@
 				<div class="col-xl-4 col-md-6 col-sm-12">
 					<TheBaseCard
 						linkTo="/playground/monicet-map"
-						imageSrc="/img/playground/wifi.svg"
+						imageSrc="/img/playground/monicet-map-preview.svg"
 						imageAlt="MONICET Azores Sightings Explorer"
 						cardTitle="MONICET Sightings Explorer"
 						cardDescription="Interactive D3 map of MONICET whale sightings in the Azores: identify where encounter rates decline, where each species appears, and which month offers the best sightings with expected species mix."

@@ -46,7 +46,7 @@
 						:cardHeight="cardMaxHeight"
 					/>
 				</div>
-				<div class="col-xl-5 col-md-6 col-sm-12" ref="cardSeemoreRef">
+				<div class="col-xl-5 col-md-6 col-sm-12" ref="cardSeemoreRef" v-if="false">
 					<TheBaseCard
 						linkTo="/projects/see-more"
 						imageSrc="/img/projects/seeMore/cp_facebook_post.jpg"
@@ -65,6 +65,7 @@
 				<div
 					class="col-xl-5 col-md-6 col-sm-12"
 					ref="cardTypingStarsRef"
+					v-if="false"
 				>
 					<TheBaseCard
 						linkTo="/projects/typing-stars"

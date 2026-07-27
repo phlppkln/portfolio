@@ -32,25 +32,6 @@
 				</article>
 			</NuxtLink>
 
-			<div class="col-xl-4 col-md-6 col-sm-12">
-				<TheBaseCard
-					linkTo="/blog/ai-enshittification"
-					imageAlt="AI Enshittification"
-					cardTitle="AI Enshittification"
-					cardDescription="Exploring AI-empowered enshittification and its implications on various aspects of technology and society."
-					:cardHeight="0"
-				/>
-			</div>
-			<div class="col-xl-4 col-md-6 col-sm-12">
-				<TheBaseCard
-					linkTo="/blog/ai-enshittification"
-					imageAlt=""
-					cardTitle="AI Enshittification"
-					cardDescription="Exploring AI-empowered enshittification and its implications on various aspects of technology and society."
-					:cardHeight="0"
-				/>
-			</div>
-
 			<a
 				href="/Int_Cont_E_learning.pdf"
 				target="_blank"
