@@ -514,7 +514,7 @@ onUnmounted(() => {
 .variant-btn {
 	padding: 0.35rem 0.85rem;
 	border: 1px solid #e0e0e0;
-	border-radius: 4px;
+	border-radius: 6px;
 	background: #ffffff;
 	color: #1a1a1a;
 	font-size: 0.8rem;
@@ -573,7 +573,7 @@ onUnmounted(() => {
 .auto-btn {
 	padding: 0.35rem 0.85rem;
 	border: 1px solid #e0e0e0;
-	border-radius: 4px;
+	border-radius: 6px;
 	background: #ffffff;
 	color: #1a1a1a;
 	font-size: 0.8rem;
@@ -606,7 +606,7 @@ onUnmounted(() => {
 	display: flex;
 	width: fit-content;
 	border: 1px solid #e0e0e0;
-	border-radius: 4px;
+	border-radius: 6px;
 	overflow: hidden;
 	margin-bottom: 1rem;
 }

@@ -462,8 +462,8 @@
   img {
     width: 100%;
     border-radius: 0.5rem;
-    box-shadow: 0rem 0rem 0.5rem gray;
-    border: 0.2rem solid $primary;
+    box-shadow: $shadow-md;
+    border: 1px solid $border;
   }
 
   figcaption {

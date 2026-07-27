@@ -151,5 +151,19 @@ const getCardMaxHeight = () => {
 	position: relative;
 	z-index: 1;
 	text-align: center;
+
+	.header-claim {
+		max-width: 640px;
+		margin: 0 auto;
+	}
+}
+
+.container {
+	padding-top: 1rem;
+	padding-bottom: 3rem;
+
+	.row {
+		row-gap: 2rem;
+	}
 }
 </style>

@@ -101,29 +101,15 @@ watch(() => cardHeight.value, setCardHeight);
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  outline: 2px solid $primary;
-  border: 1px solid $primary;
+  border: 1px solid $border;
   text-decoration: none;
-  border-radius: 0rem;
+  border-radius: $radius-lg;
   height: 100%;
   position: relative;
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, outline 0.25s ease, color 0.25s ease;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-color: $secondary;
-    transform: translateY(100%);
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 0;
-  }
-
-  & > * {
-    position: relative;
-    z-index: 1;
-  }
+  background-color: $surface;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
 
   .image-container {
     width: 100%;
@@ -131,7 +117,7 @@ watch(() => cardHeight.value, setCardHeight);
     flex-shrink: 0;
     overflow: hidden;
     background-color: $surface;
-    border-bottom: 0.5px solid $primary;
+    border-bottom: 1px solid $border;
 
     .preview-image,
     .preview-image :deep(picture),
@@ -158,37 +144,25 @@ watch(() => cardHeight.value, setCardHeight);
   }
 
   .card-title {
-    font-size: 1.5rem;
-    font-weight: bolder;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-family: "Space Grotesk", sans-serif;
+    color: $primary;
+    transition: color $transition-fast;
   }
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-  outline: 3px solid $primary;
-  color: $background;
-
-  &::after {
-    transform: translateY(0);
-  }
+  transform: translateY(-2px);
+  box-shadow: $shadow-md;
+  border-color: rgba($primary, 0.4);
 
   .preview-image :deep(img) {
     transform: scale(1.04);
   }
 
   .card-title {
-    text-decoration: underline;
-  }
-
-  .tag {
-    background-color: $background;
     color: $secondary;
-  }
-
-  .card-time {
-    color: rgba($background, 0.75);
-    border-color: rgba($background, 0.3);
   }
 }
 
@@ -222,9 +196,9 @@ watch(() => cardHeight.value, setCardHeight);
   padding: 0.15rem 0.55rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background-color: $secondary;
-  color: $text-on-secondary;
-  border-radius: 0.25rem;
+  background-color: rgba($secondary, 0.1);
+  color: $secondary;
+  border-radius: 999px;
   letter-spacing: 0.02em;
   transition: background-color 0.25s ease, color 0.25s ease;
 }

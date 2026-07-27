@@ -143,11 +143,11 @@
 }
 
 .pillar-note {
-	font-size: 0.82rem !important;
+	font-size: 0.82rem;
 	font-style: italic;
 	color: $text-secondary;
 	border-left: 2px solid $border;
 	padding-left: 0.6rem;
-	margin-top: 0.5rem !important;
+	margin-top: 0.5rem;
 }
 </style>

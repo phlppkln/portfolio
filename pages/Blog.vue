@@ -138,8 +138,8 @@
 }
 
 .entry-link {
-	text-decoration: none !important;
-	color: inherit !important;
+	text-decoration: none;
+	color: inherit;
 }
 
 .entry-card {
@@ -147,22 +147,23 @@
 	padding: 1.5rem;
 	background-color: $surface;
 	border: 1px solid $border;
-	border-top: 3px solid $primary;
+	border-top: 2px solid $primary;
+	border-radius: $radius-md;
 	transition:
 		transform 0.2s ease,
 		border-color 0.2s ease,
 		box-shadow 0.2s ease;
 
 	&:hover {
-		transform: translateY(-3px);
+		transform: translateY(-2px);
 		border-top-color: $secondary;
-		box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+		box-shadow: $shadow-md;
 	}
 
 	h2 {
-		padding-top: 0 !important;
+		padding-top: 0;
 		margin-bottom: 0.75rem;
-		font-size: 1.5rem !important;
+		font-size: 1.5rem;
 	}
 
 	p:last-of-type {

@@ -42,23 +42,20 @@
 			<h2>Contact</h2>
 			<ul>
 				<li>
-					<i class="bi bi-envelope"></i>
 					<a href="mailto:klein.philipp@posteo.at"
-						>klein.philipp@posteo.at</a
+						><i class="bi bi-envelope"></i>klein.philipp@posteo.at</a
 					>
 				</li>
 				<li>
-					<i class="bi bi-linkedin"></i>
 					<a
 						href="https://www.linkedin.com/in/philipp-klein-5a98261b1/"
 						target="_blank"
-						>philippklein</a
+						><i class="bi bi-linkedin"></i>philippklein</a
 					>
 				</li>
 				<li>
-					<i class="bi bi-github"></i>
 					<a href="https://github.com/phlppkln" target="_blank"
-						>phlppkln</a
+						><i class="bi bi-github"></i>phlppkln</a
 					>
 				</li>
 			</ul>
@@ -94,7 +91,7 @@ const contentRefs = computed(() =>
 	background-color: $background;
 }
 h1 {
-	font-size: 2.5rem !important;
+	font-size: clamp(2rem, 1.6rem + 1.5vw, 2.5rem);
 	margin-bottom: 1rem;
 }
 .about-header {
@@ -133,27 +130,47 @@ h1 {
 	ul {
 		display: flex;
 		flex-direction: row;
-		gap: 2rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
 		list-style: none;
 
 		@media (max-width: 768px) {
 			flex-direction: column;
-			gap: 1rem;
+			gap: 0.75rem;
 		}
 
 		li {
 			display: flex;
 			align-items: center;
-			gap: 0.5rem;
+			margin-left: 0;
 
-			i {
-				font-size: 1.1rem;
-				color: $primary;
-			}
+			a {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				padding: 0.6rem 1.1rem;
+				border: 1px solid $border;
+				border-radius: $radius-md;
+				font-weight: 600;
+				text-decoration: none;
+				color: $text-primary;
+				transition: border-color $transition-fast, color $transition-fast, box-shadow $transition-fast;
 
-			&:hover {
 				i {
-					color: $secondary;
+					font-size: 1.1rem;
+					color: $primary;
+					transition: color $transition-fast;
+				}
+
+				&:hover {
+					border-color: $primary;
+					color: $primary;
+					box-shadow: $shadow-sm;
+
+					i {
+						color: $secondary;
+					}
 				}
 			}
 		}

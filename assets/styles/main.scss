@@ -15,75 +15,79 @@ html {
 }
 
 h1 {
-  color: $primary !important;
+  color: $primary;
   font-family: "Space Grotesk", sans-serif;
-  padding-top: 2rem !important;
-  font-size: 5rem !important;
-  @media screen and (max-width: 768px) {
-    font-size: 3rem !important;    
-  }
+  font-weight: 600;
+  padding-top: 2rem;
+  font-size: clamp(2.5rem, 1.7rem + 3.5vw, 4.5rem);
+  letter-spacing: -0.01em;
 }
 
 .h1-subtitle {
   color: $secondary;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 2rem;
-  padding-top: -15rem;
-  padding: 0rem 5rem 1rem 5rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  padding: 0 5rem 1rem;
   @media screen and (max-width: 768px) {
-    font-size: 1.5rem;
-    padding: 0rem 1rem 1rem 1rem;
-    padding-top: -10rem;
+    font-size: 1.3rem;
+    padding: 0 1rem 1rem;
   }
 }
 
 h2 {
-  color: $secondary !important;
+  color: $secondary;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 2rem !important;
-  padding-top: 2rem !important;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  padding-top: 2rem;
+  letter-spacing: -0.005em;
 }
 
 h3 {
-  color: $secondary !important;
+  color: $secondary;
   font-family: "Space Grotesk", sans-serif;
-  font-size: 1.5rem !important;
-
+  font-weight: 600;
+  font-size: 1.4rem;
 }
 
 h4 {
   font-family: "Space Grotesk", sans-serif;
-  color: $secondary !important;
-  font-size: 1.2rem !important;
+  color: $secondary;
+  font-weight: 600;
+  font-size: 1.15rem;
 }
 
 p {
   color: $text-primary;
+  line-height: 1.65;
 }
 
 ul {
-  list-style-type: square;
+  list-style-type: disc;
 }
 
 li {
-  margin-left: 2rem;
+  margin-left: 1.5rem;
   padding: 0.2rem;
-  
-    &::marker {
-      color: $primary;
-    }
+
+  &::marker {
+    color: $primary;
+  }
 }
 
 a {
-  text-decoration: underline;
-  color: $primary !important;
+  color: $primary;
+  text-decoration-line: underline;
+  text-decoration-color: rgba($primary, 0.35);
+  text-underline-offset: 0.15em;
   font-weight: 600;
+  transition: color $transition-fast, text-decoration-color $transition-fast;
 
-  &:hover {
-    color: $secondary !important;
-  }
+  &:hover,
   &:active {
-    color: $secondary !important;
+    color: $secondary;
+    text-decoration-color: rgba($secondary, 0.5);
   }
 }
 
@@ -92,9 +96,12 @@ a {
 }
 
 .page-summary {
-  padding: 2rem;
+  padding: 1.75rem 2rem;
   background-color: $surface;
-  border: 0.2rem solid $primary;
+  border: 1px solid $border;
+  border-left: 0.25rem solid $primary;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
   margin: 2rem;
 
   .page-summary-tldr {
@@ -109,7 +116,8 @@ a {
   font-weight: bold;
   background-color: goldenrod;
   padding: 0.5rem;
-  border: 0.2rem solid darkslateblue;
+  border-radius: $radius-sm;
+  border: 0.15rem solid darkslateblue;
   display: flex;
   justify-content: center;
 }

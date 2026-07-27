@@ -48,8 +48,8 @@ const props = defineProps({
     flex-direction: column;
     align-items: end;
     margin-bottom: 1rem;
-    opacity: 0.65 !important;
-    border-bottom: 0.5px solid $primary;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $border;
 }
 
 .info-header{

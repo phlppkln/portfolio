@@ -245,8 +245,8 @@ const changeLanguage = (languageClicked?: string) => {
 	height: auto;
 	margin: 1rem 0;
 	border-radius: 0.5rem;
-	box-shadow: 0rem 0rem 0.5rem gray;
-	border: 0.2rem solid $primary;
+	box-shadow: $shadow-md;
+	border: 1px solid $border;
 }
 
 .language-slider {
@@ -279,7 +279,10 @@ const changeLanguage = (languageClicked?: string) => {
 }
 
 .slider {
-	border: 0.2rem solid $secondary;
+	border: 1px solid $secondary;
+	border-radius: 999px;
+	overflow: hidden;
+	cursor: pointer;
 	width: 100%;
 	height: 100%;
 }

@@ -70,7 +70,7 @@ defineProps<{
 .phase-image {
 	width: 100%;
 	border-radius: 0.5rem;
-	border: 0.15rem solid $primary;
-	box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.12);
+	border: 1px solid $border;
+	box-shadow: $shadow-md;
 }
 </style>

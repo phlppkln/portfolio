@@ -81,9 +81,14 @@ defineProps({
   grid-template-columns: 260px 1fr;
   height: 180px;
   border-top: 1px solid $border;
+  transition: background-color $transition-base;
 
   &:last-child {
     border-bottom: 1px solid $border;
+  }
+
+  &:hover {
+    background-color: $background-darker;
   }
 
   &.image-right {
@@ -100,6 +105,7 @@ defineProps({
   overflow: hidden;
   background-color: $surface;
   height: 100%;
+  padding: 0.75rem;
 }
 
 .image-link {
@@ -111,6 +117,7 @@ defineProps({
   width: 100%;
   height: 100%;
   overflow: hidden;
+  border-radius: $radius-md;
 
   .entry-image,
   .entry-image :deep(picture),
@@ -133,7 +140,6 @@ defineProps({
   flex-direction: column;
   justify-content: center;
   padding: 1rem 1.75rem;
-  background-color: $background;
   overflow: hidden;
 }
 
