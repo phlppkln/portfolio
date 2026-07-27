@@ -3,3 +3,9 @@ allowBuilds:
   esbuild: true
   sharp: true
   vue-demi: true
+
+overrides:
+  serialize-javascript: 7.0.4
+  minimatch: 5.1.8
+  tar: 7.5.11
+  glob: 13.0.6
