@@ -156,6 +156,10 @@ import {
 	type BasemapFeature,
 	type BasemapFeatureCollection,
 } from "@/composables/useMonicetData";
+import {
+	CHART_ORDINAL_TEAL_RAMP,
+	CHART_SEQUENTIAL_TEAL,
+} from "@/utils/chartTokens";
 
 const { mapData, basemap, error, load } = useMonicetData();
 const loading = ref(true);
@@ -173,12 +177,28 @@ const monthLabels = [
 	"Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
 
-const dominanceCategories = [
-	{ label: "Dominant", color: "#E6933A" },
-	{ label: "Notable", color: "#5A9E6A" },
-	{ label: "Occasional", color: "#8BBCBB" },
-	{ label: "Absent", color: "#e4ebe9" },
-];
+// Ordinal magnitude bucket ("dominant" = most present), so it takes one
+// hue stepped light -> dark rather than four unrelated categorical hues —
+// see utils/chartTokens.ts for the validated ramp.
+type DominanceCategory = "absent" | "occasional" | "notable" | "dominant";
+
+const dominanceLabels: Record<DominanceCategory, string> = {
+	absent: "Absent",
+	occasional: "Occasional",
+	notable: "Notable",
+	dominant: "Dominant",
+};
+
+const dominanceColorMap: Record<DominanceCategory, string> = {
+	absent: CHART_ORDINAL_TEAL_RAMP[0],
+	occasional: CHART_ORDINAL_TEAL_RAMP[1],
+	notable: CHART_ORDINAL_TEAL_RAMP[2],
+	dominant: CHART_ORDINAL_TEAL_RAMP[3],
+};
+
+const dominanceCategories = (
+	["dominant", "notable", "occasional", "absent"] as DominanceCategory[]
+).map((cat) => ({ label: dominanceLabels[cat], color: dominanceColorMap[cat] }));
 
 // ─── Computed ────────────────────────────────────────────────────────────────
 
@@ -246,12 +266,7 @@ function getCellDominance(cell: MonicetGridCell): string {
 }
 
 function dominanceColor(cat: string): string {
-	switch (cat) {
-		case "dominant":  return "#E6933A";
-		case "notable":   return "#5A9E6A";
-		case "occasional":return "#8BBCBB";
-		default:          return "#e4ebe9";
-	}
+	return dominanceColorMap[cat as DominanceCategory] ?? dominanceColorMap.absent;
 }
 
 function hideTooltip() {
@@ -356,7 +371,9 @@ function renderMap() {
 	} else {
 		const counts   = cells.map((c) => c.speciesCounts[spId] ?? 0);
 		const maxCount = Math.max(1, d3.max(counts) ?? 1);
-		const colorScale = d3.scaleSequential(d3.interpolateYlOrRd).domain([0, maxCount]);
+		const colorScale = d3
+			.scaleSequential(d3.interpolateRgb(...CHART_SEQUENTIAL_TEAL))
+			.domain([0, maxCount]);
 		fillFn = (cell) => {
 			const v = cell.speciesCounts[spId] ?? 0;
 			return v > 0 ? colorScale(v) : "#e8eef2";

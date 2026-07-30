@@ -29,6 +29,14 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import * as d3 from 'd3'
 
+import {
+  CHART_BORDER,
+  CHART_PRIMARY,
+  CHART_SURFACE_MUTED,
+  CHART_TEXT_PRIMARY,
+  CHART_TEXT_SECONDARY,
+} from '@/utils/chartTokens'
+
 const granularity = ref<2 | 7>(2)
 const hmCooking = ref<HTMLElement | null>(null)
 const hmCuisines = ref<HTMLElement | null>(null)
@@ -59,7 +67,7 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
   const svgH = gridH + margin.top + margin.bottom
 
   const colorFn = (v: number) =>
-    v === 0 ? '#f0f0f0' : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal))
+    v === 0 ? CHART_SURFACE_MUTED : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal))
 
   d3.select(container).selectAll('*').remove()
 
@@ -80,7 +88,7 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
     .append('text')
     .attr('x', margin.left)
     .attr('y', 26)
-    .attr('fill', '#1a1a1a')
+    .attr('fill', CHART_TEXT_PRIMARY)
     .attr('font-family', "'Space Grotesk', sans-serif")
     .attr('font-size', 15)
     .attr('font-weight', 700)
@@ -95,8 +103,8 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
   const tipBg = tip
     .append('rect')
     .attr('rx', 3)
-    .attr('fill', '#1a1a1a')
-    .attr('stroke', '#e0e0e0')
+    .attr('fill', CHART_TEXT_PRIMARY)
+    .attr('stroke', CHART_BORDER)
     .attr('stroke-width', 0.5)
   const tipText = tip
     .append('text')
@@ -110,7 +118,7 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
   g.append('rect')
     .attr('x', 0).attr('y', 0)
     .attr('width', gridW).attr('height', gridH)
-    .attr('fill', '#f0f0f0')
+    .attr('fill', CHART_SURFACE_MUTED)
 
   // Only render non-zero cells
   for (const [ri, ci, val] of cells) {
@@ -159,7 +167,7 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
       .attr('text-anchor', 'end')
       .attr('dominant-baseline', 'middle')
       .attr('font-size', fontSize)
-      .attr('fill', isNumeric ? '#0a6b64' : '#6b6b6b')
+      .attr('fill', isNumeric ? CHART_PRIMARY : CHART_TEXT_SECONDARY)
       .attr('font-family', "'Space Grotesk', sans-serif")
       .text(label)
   }
@@ -174,7 +182,7 @@ function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
       .attr('text-anchor', 'middle')
       .attr('dominant-baseline', 'hanging')
       .attr('font-size', fontSize)
-      .attr('fill', isNumeric ? '#0a6b64' : '#6b6b6b')
+      .attr('fill', isNumeric ? CHART_PRIMARY : CHART_TEXT_SECONDARY)
       .attr('font-family', "'Space Grotesk', sans-serif")
       .text(label)
   }

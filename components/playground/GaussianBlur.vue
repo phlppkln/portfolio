@@ -95,6 +95,8 @@
 import * as d3 from "d3";
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 
+import { CHART_SURFACE_MUTED, CHART_TEXT_PRIMARY } from "@/utils/chartTokens";
+
 // ── Types ──────────────────────────────────────────────────
 type CellTriplet = [number, number, number];
 
@@ -326,7 +328,7 @@ function renderHeatmap(
 		.style("font-family", "'Space Grotesk', sans-serif")
 		.style("font-size", "15px")
 		.style("font-weight", "700")
-		.style("color", "#1a1a1a")
+		.style("color", CHART_TEXT_PRIMARY)
 		.text(title);
 
 	const W = size * CELL_PX;
@@ -343,12 +345,12 @@ function renderHeatmap(
 		.node()!;
 
 	const ctx = canvas.getContext("2d")!;
-	ctx.fillStyle = "#f0f0f0";
+	ctx.fillStyle = CHART_SURFACE_MUTED;
 	ctx.fillRect(0, 0, W, H);
 
 	// Color scale — same scheme as original
 	const colorFn = (v: number) =>
-		v === 0 ? "#f0f0f0" : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal));
+		v === 0 ? CHART_SURFACE_MUTED : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal));
 
 	for (const [ri, ci, val] of cells) {
 		if (ri >= size || ci >= size || val === 0) continue;
@@ -387,7 +389,7 @@ async function renderImageCanvas(
 		.style("font-family", "'Space Grotesk', sans-serif")
 		.style("font-size", "15px")
 		.style("font-weight", "700")
-		.style("color", "#1a1a1a")
+		.style("color", CHART_TEXT_PRIMARY)
 		.text(def.title);
 
 	const canvas = d3

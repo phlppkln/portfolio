@@ -157,6 +157,12 @@ import {
 	type BasemapFeature,
 	type BasemapFeatureCollection,
 } from "@/composables/useMonicetData";
+import {
+	CHART_DIVERGING_NEGATIVE,
+	CHART_DIVERGING_NEUTRAL,
+	CHART_DIVERGING_POSITIVE,
+	CHART_SEQUENTIAL_TEAL,
+} from "@/utils/chartTokens";
 
 const { mapData, basemap, error, load } = useMonicetData();
 const loading = ref(true);
@@ -602,12 +608,23 @@ function renderMap() {
 			5,
 			d3.max(values.map((value) => Math.abs(value))) ?? 5
 		);
+		// RdYlGn (red -> yellow -> green) fails colorblind CVD separation
+		// (deutan ΔE 4.0, below even the 6-floor) and puts a hue — yellow —
+		// at the midpoint instead of neutral gray. This pair is brand red vs.
+		// a re-stepped brand teal through a neutral gray midpoint; see
+		// utils/chartTokens.ts for the validated ΔE numbers.
 		const colorScale = d3
-			.scaleDiverging((t) => d3.interpolateRdYlGn(t))
+			.scaleDiverging(
+				d3.piecewise(d3.interpolateRgb, [
+					CHART_DIVERGING_NEGATIVE,
+					CHART_DIVERGING_NEUTRAL,
+					CHART_DIVERGING_POSITIVE,
+				])
+			)
 			.domain([-maxAbs, 0, maxAbs]);
 
 		colorForValue = (value) => {
-			if (value === null) return "#d6d6d6";
+			if (value === null) return CHART_DIVERGING_NEUTRAL;
 			return colorScale(value);
 		};
 
@@ -624,7 +641,7 @@ function renderMap() {
 		);
 		const maxValue = Math.max(1, d3.max(values) ?? 1);
 		const colorScale = d3
-			.scaleSequential(d3.interpolateYlGnBu)
+			.scaleSequential(d3.interpolateRgb(...CHART_SEQUENTIAL_TEAL))
 			.domain([0, maxValue]);
 
 		colorForValue = (value) => {
@@ -647,7 +664,7 @@ function renderMap() {
 		);
 		const maxValue = Math.max(1, d3.max(values) ?? 1);
 		const colorScale = d3
-			.scaleSequential(d3.interpolatePuBuGn)
+			.scaleSequential(d3.interpolateRgb(...CHART_SEQUENTIAL_TEAL))
 			.domain([0, maxValue]);
 
 		colorForValue = (value) => {

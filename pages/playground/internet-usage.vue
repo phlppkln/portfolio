@@ -61,6 +61,7 @@
 			</UFormField>
 		</div>
 
+		<p v-if="loadError" class="load-error">{{ loadError }}</p>
 		<div class="scene-container">
 			<div ref="chart"></div>
 		</div>
@@ -75,12 +76,14 @@ import {
 	CountryData,
 	type YearValue,
 } from "@/components/playground/types/dataInterfaces";
+import { CHART_PRIMARY, CHART_TEXT_SECONDARY } from "@/utils/chartTokens";
 
 const chart = ref<HTMLElement | null>(null);
 const countries = ref<string[]>([]);
 const continents = ref<string[]>([]);
 const selectedCountry = ref<string>("");
 const selectedContinent = ref<string>("");
+const loadError = ref<string>("");
 
 interface Challenge {
 	name: string;
@@ -108,7 +111,6 @@ currentChallenges.push({
 const data: CountryData[] = [];
 
 watch(selectedCountry, async () => {
-	console.log(data);
 	const rawData = data.filter((d) => d.name === selectedCountry.value);
 	const visData: DataPointVisualization[] = [];
 	rawData.forEach((myData: CountryData) => {
@@ -139,14 +141,15 @@ watch(selectedCountry, async () => {
 
 	const dataStats: DataStats | undefined = getDataStats(visData);
 	if (dataStats == undefined) {
-		alert("Data not found");
+		loadError.value = `No data available for ${selectedCountry.value || "the selected country"}.`;
 		return;
 	}
+	loadError.value = "";
 	updateChartData(visData, dataStats);
 });
 
 watch(selectedContinent, async () => {
-	console.log(selectedContinent.value);
+	// Continent filtering isn't implemented yet — see currentChallenges below.
 });
 
 interface DataPointVisualization {
@@ -187,7 +190,6 @@ const getDataStats = (myData: DataPointVisualization[]) => {
 		internetUsageMin == undefined ||
 		internetUsageMax == undefined
 	) {
-		alert("Data not found");
 		return;
 	}
 
@@ -205,6 +207,16 @@ const getDataStats = (myData: DataPointVisualization[]) => {
 	return dataStats;
 };
 
+// Three independent metrics (GDP, life satisfaction, internet usage) used to
+// share one plot with three overlaid y-scales — a dual/triple-axis chart
+// invites false correlation between unrelated scales. Each metric now gets
+// its own single-axis small multiple on a shared x (year) scale instead.
+interface MetricDef {
+	label: string;
+	accessor: (d: DataPointVisualization) => number;
+	maxValue: number;
+}
+
 const updateChartData = async (
 	data: DataPointVisualization[],
 	dataStats: DataStats
@@ -216,151 +228,100 @@ const updateChartData = async (
 	// Keep only one chart instance when filters change.
 	d3.select(chart.value).selectAll("svg").remove();
 
-	console.log(data);
+	const metrics: MetricDef[] = [
+		{
+			label: "GDP per Capita",
+			accessor: (d) => d.gdp,
+			maxValue: dataStats.gdpMax + 100,
+		},
+		{
+			label: "Happiness and Life Satisfaction",
+			accessor: (d) => d.lifeSatisfaction,
+			maxValue: dataStats.lifeSatisfactionMax + 2,
+		},
+		{
+			label: "Internet Usage (% of Population)",
+			accessor: (d) => d.internetUsage,
+			maxValue: dataStats.internetUsageMax + 5,
+		},
+	];
+
 	// Declare the chart dimensions and margins.
 	const width = 928;
-	const height = 500;
-	const marginTop = 20;
+	const marginTop = 36;
 	const marginRight = 30;
-	const marginBottom = 30;
-	const marginLeft = 40;
+	const marginLeft = 56;
+	const plotHeight = 130;
+	const plotGap = 40;
+	const xAxisHeight = 26;
+	const height =
+		marginTop + metrics.length * plotHeight + (metrics.length - 1) * plotGap + xAxisHeight;
 
 	// Create the SVG container.
 	const svg = d3
 		.select(chart.value)
 		.append("svg")
-		.attr("width", width + 300)
-		.attr("height", height + 200)
-		.attr("viewBox", [0, 0, width - 250, height + 120])
-		.attr("style", "max-width: 100%; height: auto; height: intrinsic;");
+		.attr("viewBox", `0 0 ${width} ${height}`)
+		.attr("style", "max-width: 100%; height: auto;");
+
+	svg.append("text")
+		.attr("x", marginLeft)
+		.attr("y", 22)
+		.attr("fill", "currentColor")
+		.attr("text-anchor", "start")
+		.attr("style", "font-size: 22px; font-weight: 600;")
+		.text(selectedCountry.value || "");
 
 	const yearMin = 1990;
 	const yearMax = 2025;
 
-	// Declare the x (horizontal position) scale.
+	// Shared x (year) scale — every subplot reads off the same axis.
 	const x = d3
 		.scaleLinear()
 		.domain([yearMin, yearMax])
 		.range([marginLeft, width - marginRight])
 		.nice();
 
-	// Declare the y (vertical position) scale.
-	const yScaleGDP = d3
-		.scaleLinear()
-		.domain([0, dataStats.gdpMax + 100])
-		.range([height - marginBottom, marginTop])
-		.nice();
+	metrics.forEach((metric, i) => {
+		const plotTop = marginTop + i * (plotHeight + plotGap);
 
-	const yScaleLifeSat = d3
-		.scaleLinear()
-		.domain([0, dataStats.lifeSatisfactionMax + 2])
-		.range([height - marginBottom, marginTop])
-		.nice();
+		const y = d3
+			.scaleLinear()
+			.domain([0, metric.maxValue])
+			.range([plotTop + plotHeight, plotTop])
+			.nice();
 
-	const yScaleInternet = d3
-		.scaleLinear()
-		.domain([0, dataStats.internetUsageMax + 5])
-		.range([height - marginBottom, marginTop])
-		.nice();
+		const line = d3
+			.line<DataPointVisualization>()
+			.x((d) => x(d.year))
+			.y((d) => y(metric.accessor(d)));
 
-	const lineGDP = d3
-		.line<DataPointVisualization>()
-		.x((d) => x(d.year))
-		.y((d) => yScaleGDP(d.gdp));
-
-	const lineLifeSat = d3
-		.line<DataPointVisualization>()
-		.x((d) => x(d.year))
-		.y((d) => yScaleLifeSat(d.lifeSatisfaction));
-
-	const lineInternet = d3
-		.line<DataPointVisualization>()
-		.x((d) => x(d.year))
-		.y((d) => yScaleInternet(d.internetUsage));
-
-	// Add the x-axis.
-	svg.append("g")
-		.attr("transform", `translate(0,${height - marginBottom})`)
-		.call(d3.axisBottom(x).tickFormat((d) => String(d)));
-
-	// Add the y-axis, remove the domain line, add grid lines and a label.
-
-	svg.append("g").call((g) =>
-		g
-			.append("text")
-			.attr("x", 100)
-			.attr("y", 40)
-			.attr("fill", "currentColor")
+		svg.append("text")
+			.attr("x", marginLeft)
+			.attr("y", plotTop - 10)
+			.attr("fill", CHART_TEXT_SECONDARY)
 			.attr("text-anchor", "start")
-			.text(selectedCountry.value || "")
-			.attr("style", "font-size: 30px;")
-	);
+			.attr("style", "font-size: 12px; font-weight: 600;")
+			.text(metric.label);
 
-	/** AXIS INTERNET */
-	const yAxisInternet = d3.axisLeft(yScaleInternet);
-	svg.append("g")
-		.attr("transform", `translate(0, 0)`)
-		.attr("stroke", "green")
-		.call(yAxisInternet);
+		svg.append("g")
+			.attr("transform", `translate(${marginLeft},0)`)
+			.call(d3.axisLeft(y).ticks(4))
+			.call((g) => g.select(".domain").remove());
 
-	svg.append("text")
-		.attr("class", "y label")
-		.attr("text-anchor", "end")
-		.attr("y", 0)
-		.attr("dy", "1.2em")
-		.attr("transform", "rotate(-90)")
-		.text("→ Internet Usage (% of Population)");
-	/**------------------------------------------------------- */
+		if (i === metrics.length - 1) {
+			svg.append("g")
+				.attr("transform", `translate(0,${plotTop + plotHeight})`)
+				.call(d3.axisBottom(x).tickFormat((d) => String(d)));
+		}
 
-	/** AXIS LIFE SATISFACTION */
-	const yAxisLifeSat = d3.axisLeft(yScaleLifeSat);
-	svg.append("g")
-		.attr("transform", `translate(-70, 0)`)
-		.attr("stroke", "orange")
-		.call(yAxisLifeSat);
-
-	svg.append("text")
-		.attr("class", "y label")
-		.attr("text-anchor", "end")
-		.attr("y", -70)
-		.attr("dy", "1.2em")
-		.attr("transform", "rotate(-90)")
-		.text("→ Happiness and Life Satisfaction");
-	/**------------------------------------------------------- */
-
-	/** AXIS GDP */
-	const yAxisGDP = d3.axisLeft(yScaleGDP);
-	svg.append("g")
-		.attr("transform", `translate(-130, 0)`)
-		.attr("stroke", "steelblue")
-		.call(yAxisGDP);
-
-	svg.append("text")
-		.attr("class", "y label")
-		.attr("text-anchor", "end")
-		.attr("y", -130)
-		.attr("dy", "1.2em")
-		.attr("transform", "rotate(-90)")
-		.text("→ GDP per Capita");
-	/**------------------------------------------------------- */
-
-	svg.append("path")
-		.attr("fill", "none")
-		.attr("stroke", "steelblue")
-		.attr("stroke-width", 1.5)
-		.attr("d", lineGDP(data));
-
-	svg.append("path")
-		.attr("fill", "none")
-		.attr("stroke", "orange")
-		.attr("stroke-width", 1.5)
-		.attr("d", lineLifeSat(data));
-
-	svg.append("path")
-		.attr("fill", "none")
-		.attr("stroke", "green")
-		.attr("stroke-width", 1.5)
-		.attr("d", lineInternet(data));
+		svg.append("path")
+			.datum(data)
+			.attr("fill", "none")
+			.attr("stroke", CHART_PRIMARY)
+			.attr("stroke-width", 1.5)
+			.attr("d", line);
+	});
 };
 
 onMounted(async () => {
@@ -440,8 +401,6 @@ const composeData = async () => {
 			}
 		});
 	});
-
-	console.log(data);
 };
 
 const fillSelects = () => {
@@ -725,6 +684,10 @@ const continentAsia = [
 </script>
 
 <style scoped lang="scss">
+.load-error {
+	color: $secondary;
+	font-size: 0.9rem;
+}
 .filters {
 	display: flex;
 	flex-direction: row;
