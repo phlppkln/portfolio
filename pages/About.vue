@@ -9,31 +9,26 @@
 			<!-- Section 1: Opening / Who I Am -->
 			<section ref="aboutSectionRef" class="about-section">
 				<p>
-					I'm an engineer, passionate about building things that work
-					without extensive and unnecessary explanations. In my work I
-					focus on understanding our experience when interacting with
-					digital environments and how we can improve the interactions
-					to help us make sense of the world around us. This curiosity
-					led me into the area of Human-Computer Interaction, with a
-					particular interest in information visualization and
-					interactive data exploration.
+					I'm an engineer focused on how people make sense of complex
+					digital environments, and how better-designed interactions
+					can improve that experience. That curiosity led me into
+					Human-Computer Interaction, with a focus on information
+					visualization and interactive data exploration.
 				</p>
 				<p>
-					Currently I am a frontend developer at a cybersecurity
-					company with a focus on building user-friendly interfaces
-					for a SaaS platform. Before that, I worked in a small team
-					that created a modern web-based Online Self Assessment tool
-					for prospective informatics students at TU Wien, where I
-					also completed my Master's in Media and Human-Centered
-					Computing. My thesis focused on using information
-					visualization techniques to design interactive,
+					I'm currently a Frontend Engineer at a cybersecurity
+					company, building interfaces for a SaaS platform.
+					Previously, I helped build a web-based Online Self
+					Assessment tool for prospective informatics students at TU
+					Wien, where I also completed my Master's in Media and
+					Human-Centered Computing. My award-winning thesis explored
+					information visualization techniques for interactive,
 					collaborative content on an infinite canvas.
 				</p>
 				<p>
-					When I am not in front of a screen there's a good chance I
-					am either riding a bike or working on my bike fleet where I
-					am trying to understand the 50.000th different type of
-					standard on a bike.
+					Outside of work, I'm usually on a bike — riding it, or
+					slowly learning every one of its thousands of standardized
+					parts.
 				</p>
 			</section>
 		</div>

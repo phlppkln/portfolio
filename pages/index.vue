@@ -11,10 +11,9 @@
 				Design
 			</p>
 			<p ref="taglineRef" class="hero-tagline">
-				I combine research-based design and frontend engineering, from
-				ideation to implementation. By using HCI principles, I aim to
-				reduce cognitive load and improve the understandability of
-				complex data in interactive systems.
+				I combine HCI research with frontend engineering to design
+				interactive systems that make complex data easier to
+				understand — from early concept through production.
 			</p>
 			<div ref="ctasRef" class="hero-ctas">
 				<NuxtLink to="/projects" class="cta-button primary"
