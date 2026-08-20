@@ -15,6 +15,24 @@
 		</div>
 
 		<div class="entries">
+			<NuxtLink to="/blog/cost-of-ideation" class="entry-link">
+				<article class="entry-card">
+					<p class="entry-meta">Essay · Design process</p>
+					<h2>The Cost of Ideation</h2>
+					<p>
+						Generating options got cheap; deciding between them did
+						not. On where the expense of ideation actually went, and
+						why the bill now arrives in the middle of a project
+						instead of at the start.
+					</p>
+					<div class="entry-tags">
+						<span class="tag">ideation</span>
+						<span class="tag">design process</span>
+						<span class="tag">AI tooling</span>
+					</div>
+				</article>
+			</NuxtLink>
+
 			<NuxtLink to="/blog/information-overload" class="entry-link">
 				<article class="entry-card">
 					<p class="entry-meta">Essay · HCI · Information design</p>

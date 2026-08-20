@@ -68,7 +68,24 @@
 						]"
 					/>
 				</div>
-
+				<div class="col-xl-4 col-md-6 col-sm-12">
+					<TheBaseCard
+						linkTo="/playground/p5-lab"
+						imageSrc="/img/playground/p5-lab-preview.svg"
+						imageAlt="The Educated Monkey linkage pointing at a product"
+						cardTitle="p5 Lab"
+						cardDescription="Learning p5.js by editing it: seven live sketches from the coordinate system to Perlin noise, ending with Consul the Educated Monkey — a 1916 tin toy that multiplies by pointing, because the answers are printed exactly where its linkage lands."
+						:cardHeight="0"
+						:tags="[
+							'p5',
+							'nuxt',
+							'creative coding',
+							'generative',
+							'linkage',
+							'learning',
+						]"
+					/>
+				</div>
 			</div>
 		</div>
 	</div>
