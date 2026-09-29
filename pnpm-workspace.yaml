@@ -4,6 +4,13 @@ allowBuilds:
   sharp: true
   vue-demi: true
 
+# pnpm 10 (used by Vercel) does not understand `allowBuilds` yet.
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild
+  - sharp
+  - vue-demi
+
 overrides:
   serialize-javascript: 7.0.4
   minimatch: 5.1.8

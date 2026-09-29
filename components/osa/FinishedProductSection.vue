@@ -17,10 +17,9 @@
 			</figcaption>
 		</figure>
 		<p>
-			Each of the next modules was based on the same structure, but
-			adapted to the specific topic and domain. The framework allowed us
-			to design and implement new modules in a more efficient way, while
-			still ensuring that they were engaging, informative, and
+			Each subsequent module followed the same structure, adapted to
+			its specific topic. The framework let us design and build new
+			modules faster, while keeping them engaging, informative, and
 			well-structured.
 		</p>
 		<p>These modules followed the same structure:</p>

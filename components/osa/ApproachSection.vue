@@ -26,9 +26,9 @@
 				draws from the designer's toolkit to integrate the needs of
 				people, the possibilities of technology, and the requirements
 				for business success. It involves understanding the user,
-				challenging assumptions, and redefining problems in an attempt
-				to identify alternative strategies and solutions that might not
-				be instantly apparent with our initial level of understanding.
+				challenging assumptions, and redefining problems to identify
+				alternative strategies and solutions that aren't obvious at
+				first glance.
 			</p>
 			<p>
 				The design thinking process typically consists of five stages:

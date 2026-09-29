@@ -2,22 +2,17 @@
 	<section class="project-section">
 		<h2>Proof of Concept</h2>
 		<p>
-			When exploring the usage of Moodle as the platform for the OSA, it
-			became obvious that using interactivity as a self-reflection tool
-			requires a flexible and customizable environment. Moodle is a
-			powerful learning management system, but it is not designed for
-			interactive experiments that require a high degree of flexibility.
+			Moodle's rigidity ruled it out early: interactive self-reflection
+			experiments needed a flexible, customizable environment that a
+			learning management system built for structured courses couldn't
+			provide.
 		</p>
 		<p>
-			Thus we developed a first prototype, with Vue.js as our frontend
-			framework and Strapi as a headless CMS for content management.
-			Strapi provides an extensive backend interface out-of-the-box that
-			provides a REST API to a HeidiSQL database, which made it possible
-			to quickly create a backend service for the OSA. Vue.js allows us to
-			create highly interactive frontend components where experiments can
-			be implemented with the necessary degree of freedom and
-			interactivity. This technical foundation allowed us to quickly
-			design and develop with interactivity as a core principle.
+			We built a first prototype on Vue.js for the frontend and Strapi
+			as a headless CMS, backed by a HeidiSQL database. Strapi's REST
+			API let us stand up a backend quickly, while Vue.js gave us the
+			flexibility to build highly interactive experiment components —
+			putting interactivity at the core of the design from day one.
 		</p>
 		<p>
 			The first proof of concept included two interactive experiment
