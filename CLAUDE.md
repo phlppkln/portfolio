@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Project
 
 Personal portfolio site (https://philippklein.at) — Nuxt 4 + TypeScript + SCSS, Bootstrap 5 for layout/grid, Nuxt UI for select components, and D3/p5/three.js for data-driven and generative visualizations. Deployed on Vercel. Modules (`nuxt.config.ts`): `nuxt-bootstrap-icons`, `@nuxt/image`, `@nuxt/ui`, `@vercel/analytics`.
@@ -10,10 +8,6 @@ Personal portfolio site (https://philippklein.at) — Nuxt 4 + TypeScript + SCSS
 
 Use **pnpm**. `.mise.toml` pins Node 24 and pnpm latest.
 
-- `pnpm dev` — dev server (`mise exec -- nuxt dev`)
-- `pnpm build` — production build
-- `pnpm generate` — static site output
-- `pnpm preview` — preview a build
 - `node scripts/playground/monicet/build-monicet-data.mjs` — regenerates `public/data/playground/monicet/monicet-map-data.json` from local Darwin Core Archive source files (paths default to `~/Desktop`, not in the repo). Only needed when updating the MONICET dataset.
 
 There is **no test script and no lint script**. Type safety is enforced by `typescript.typeCheck: true` in `nuxt.config.ts`, so `vue-tsc` runs as part of `dev`/`build` — a type error breaks the build. Formatting is Prettier only (`.prettierrc`): tabs (width 4), semicolons, double quotes, ES5 trailing commas, LF, 80 cols. VS Code formats on save.
