@@ -6,10 +6,12 @@ export default defineNuxtConfig({
 	},
 	devtools: { enabled: true },
 	css: [
-		"~/assets/styles/main.scss",
 		"animate.css",
 		"bootstrap/dist/css/bootstrap.css",
 		"bootstrap-icons/font/bootstrap-icons.css",
+		// loaded last so our design system wins the cascade over Bootstrap's
+		// defaults without needing !important
+		"~/assets/styles/main.scss",
 	],
 
 	vite: {

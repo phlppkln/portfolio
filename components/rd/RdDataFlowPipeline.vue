@@ -121,8 +121,8 @@ const dataFlowSteps = [
   }
 
   &--active {
-    border-color: $primary !important;
-    background: $background !important;
+    border-color: $primary;
+    background: $background;
   }
 
   &:hover:not(&--active) {

@@ -116,10 +116,9 @@
 						alt="Datenbanken task 1: SQL query interface"
 					/>
 					<figcaption>
-						In Datenbanken, a story contextualizes the content
-						across the experiment. This narrative approach helps to
-						make the abstract concepts of databases and SQL more
-						relatable and engaging for participants.
+						Datenbanken frames its tasks around a running story,
+						making the abstract concepts of databases and SQL
+						more concrete.
 					</figcaption>
 				</figure>
 				<figure>

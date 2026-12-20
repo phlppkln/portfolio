@@ -25,11 +25,13 @@
   flex-direction: row;
   justify-content: space-evenly;
   align-items: center;
-  border-top: 0.5px solid $primary;
-  padding: 0.5rem;
+  gap: 1rem;
+  border-top: 1px solid $border;
+  padding: 1.5rem 1rem;
 
   @media (max-width: 768px) {
     flex-direction: column;
+    gap: 0.75rem;
   }
 }
 
@@ -38,6 +40,19 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  font-size: 0.7rem;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: $text-secondary;
+
+  a {
+    color: $text-secondary;
+    font-weight: 500;
+    text-decoration-color: transparent;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $primary;
+    }
+  }
 }
 </style>

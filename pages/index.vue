@@ -19,6 +19,10 @@
 				<NuxtLink to="/projects" class="cta-button primary"
 					>View Projects</NuxtLink
 				>
+				<NuxtLink to="/playground" class="cta-button tertiary"
+					>Playground</NuxtLink
+				>
+				<NuxtLink to="/blog" class="cta-button tertiary">Blog</NuxtLink>
 				<NuxtLink to="/about" class="cta-button secondary"
 					>About</NuxtLink
 				>
@@ -70,8 +74,9 @@ const contentRefs = computed(() =>
 }
 
 .hero-name {
-	font-size: 3rem;
-	font-weight: bold;
+	font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+	font-weight: 600;
+	letter-spacing: -0.01em;
 	color: $primary;
 	margin-bottom: 0.5rem;
 }
@@ -107,19 +112,28 @@ const contentRefs = computed(() =>
 .cta-button {
 	padding: 0.75rem 1.5rem;
 	text-decoration: none !important;
-	border-radius: 4px;
-	font-weight: bold;
+	border-radius: $radius-md;
+	font-weight: 600;
+	font-family: "Space Grotesk", sans-serif;
 	transition:
-		background-color 0.3s ease,
-		color 0.3s ease,
-		border-color 0.3s ease;
+		background-color $transition-base,
+		color $transition-base,
+		border-color $transition-base,
+		transform $transition-base,
+		box-shadow $transition-base;
+
+	&:hover {
+		transform: translateY(-2px);
+	}
 
 	&.primary {
 		background-color: $primary;
 		color: $text-on-primary !important;
+		box-shadow: $shadow-sm;
 
 		&:hover {
-			background-color: color.scale($primary, $lightness: -15%);
+			background-color: color.scale($primary, $lightness: -12%);
+			box-shadow: $shadow-md;
 		}
 	}
 
@@ -131,6 +145,7 @@ const contentRefs = computed(() =>
 		&:hover {
 			background-color: $secondary;
 			color: $text-on-secondary !important;
+			box-shadow: $shadow-md;
 		}
 	}
 
@@ -142,6 +157,7 @@ const contentRefs = computed(() =>
 		&:hover {
 			border-color: $primary;
 			color: $primary !important;
+			box-shadow: $shadow-sm;
 		}
 	}
 }

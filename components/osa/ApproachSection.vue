@@ -26,9 +26,9 @@
 				draws from the designer's toolkit to integrate the needs of
 				people, the possibilities of technology, and the requirements
 				for business success. It involves understanding the user,
-				challenging assumptions, and redefining problems in an attempt
-				to identify alternative strategies and solutions that might not
-				be instantly apparent with our initial level of understanding.
+				challenging assumptions, and redefining problems to identify
+				alternative strategies and solutions that aren't obvious at
+				first glance.
 			</p>
 			<p>
 				The design thinking process typically consists of five stages:
@@ -64,8 +64,8 @@
 	img {
 		width: 100%;
 		border-radius: 0.5rem;
-		box-shadow: 0rem 0rem 0.5rem gray;
-		border: 0.2rem solid $primary;
+		box-shadow: $shadow-md;
+		border: 1px solid $border;
 	}
 
 	figcaption {
@@ -90,8 +90,8 @@
 	img {
 		width: 100%;
 		border-radius: 0.5rem;
-		box-shadow: 0rem 0rem 0.5rem gray;
-		border: 0.2rem solid $primary;
+		box-shadow: $shadow-md;
+		border: 1px solid $border;
 	}
 
 	figcaption {

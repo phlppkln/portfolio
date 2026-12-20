@@ -6,12 +6,10 @@
 				<h4>About Informatics</h4>
 			</div>
 			<p>
-				An introductory module providing an overview of the field
-				and application area of informatics. Furthermore, it gives
-				basic information about the study program at the TU Wien.
-				Participants learn about the breadth of informatics as a
-				discipline and what can be studied at the Faculty of
-				Informatics at TU Wien.
+				An introductory module covering the field of informatics and
+				the TU Wien study programme itself — giving participants a
+				sense of the discipline's breadth and what they could study
+				at the Faculty of Informatics.
 			</p>
 		</div>
 		<div class="pillar">
@@ -22,8 +20,8 @@
 			<p>
 				Solving everyday problems using the tools of informatics.
 				While working on these tasks, participants experience how
-				informatics thinks and operates. They can check for
-				themselves to what extent such requirements suit them.
+				informatics thinks and operates, letting them judge for
+				themselves how well its demands suit them.
 			</p>
 			<p class="pillar-note">
 				At least four of the five experiment modules must be
@@ -51,10 +49,9 @@
 				<h4>Results</h4>
 			</div>
 			<p>
-				After completing all modules of the OSA, participants find a
-				detailed presentation of their results. It can be surprising
-				or confirming to see what was accomplished throughout the
-				OSA.
+				After completing all modules, participants receive a detailed
+				presentation of their results — often confirming, sometimes
+				surprising.
 			</p>
 		</div>
 	</div>
@@ -128,11 +125,11 @@
 }
 
 .pillar-note {
-	font-size: 0.82rem !important;
+	font-size: 0.82rem;
 	font-style: italic;
 	color: $text-secondary;
 	border-left: 2px solid $border;
 	padding-left: 0.6rem;
-	margin-top: 0.5rem !important;
+	margin-top: 0.5rem;
 }
 </style>

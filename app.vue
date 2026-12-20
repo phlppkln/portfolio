@@ -1,8 +1,6 @@
 <template>
 <div class="app-layout">
-    <div class="header">
-      <NavBar></NavBar>
-    </div>
+    <NavBar></NavBar>
     <div class="content">
       <NuxtPage></NuxtPage>
     </div>
@@ -33,9 +31,8 @@ html, body{
   grid-template-columns: 100%;
   min-height: 100vh;
 
-  div.header {
+  :deep(.nav-bar-container) {
     grid-area: header;
-    text-align: center;
   }
 
   div.content {

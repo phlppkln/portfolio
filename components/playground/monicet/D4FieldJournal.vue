@@ -1,0 +1,712 @@
+<template>
+	<div class="d4-journal" :class="{ 'panel-open': !!selectedCell }">
+		<div v-if="loading" class="status">Preparing field journal…</div>
+		<div v-else-if="error" class="status error">{{ error }}</div>
+
+		<div v-else class="layout">
+			<div class="map-shell">
+				<div ref="mapContainer" class="map-container"></div>
+
+				<div class="effort-legend">
+					<span class="effort-label">Survey coverage</span>
+					<div class="swatches">
+						<span
+							v-for="stop in effortStops"
+							:key="stop.years"
+							class="stop-item"
+						>
+							<span
+								class="stop-swatch"
+								:style="{ background: stop.color }"
+							></span>
+							<span class="stop-text">{{ stop.label }}</span>
+						</span>
+					</div>
+				</div>
+
+				<div ref="tooltipRef" class="tooltip"></div>
+			</div>
+
+			<aside v-if="selectedCell" class="logbook-panel">
+				<div class="logbook-header">
+					<div class="coords">
+						{{ cellCoords }}
+					</div>
+					<button
+						class="close-btn"
+						@click="selectedCell = null"
+						aria-label="Close"
+					>
+						×
+					</button>
+				</div>
+
+				<div class="log-section">
+					<div class="log-line">Surveyed: {{ surveyRange }}</div>
+					<div class="log-line">
+						Active in {{ selectedCell.yearsWithEncounters }} of
+						{{ totalYears }} years.
+					</div>
+					<div class="log-line">
+						Total occurrence records:
+						{{ selectedCell.encounterCount.toLocaleString() }}
+					</div>
+					<div class="log-line confidence-line">
+						Confidence score:
+						{{ (selectedCell.confidenceScore * 100).toFixed(0) }}%
+						<span
+							class="reliable-badge"
+							:class="{ reliable: selectedCell.isReliable }"
+						>
+							{{
+								selectedCell.isReliable
+									? "reliable"
+									: "low data"
+							}}
+						</span>
+					</div>
+				</div>
+
+				<div class="log-section">
+					<div class="log-heading">
+						Species observed ({{ allSpeciesSorted.length }})
+					</div>
+					<div
+						v-for="sp in visibleSpecies"
+						:key="sp.id"
+						class="species-row"
+					>
+						<span class="sp-name">{{ sp.name }}</span>
+						<span class="sp-count">{{
+							sp.count.toLocaleString()
+						}}</span>
+					</div>
+					<button
+						v-if="allSpeciesSorted.length > SPECIES_PREVIEW"
+						class="expand-btn"
+						@click="showAllSpecies = !showAllSpecies"
+					>
+						{{
+							showAllSpecies
+								? "Show fewer"
+								: `+${allSpeciesSorted.length - SPECIES_PREVIEW} more`
+						}}
+					</button>
+				</div>
+
+				<div class="log-section">
+					<div class="log-heading">Year-by-year record</div>
+					<div
+						v-for="row in yearRows"
+						:key="row.year"
+						class="year-row"
+					>
+						<span class="yr-label">{{ row.year }}</span>
+						<span class="yr-count">{{
+							row.count.toLocaleString()
+						}}</span>
+						<div class="yr-bar-track">
+							<div
+								class="yr-bar"
+								:style="{
+									width: `${maxYearCount > 0 ? (row.count / maxYearCount) * 100 : 0}%`,
+								}"
+							></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="log-caveat">
+					Counts are total occurrence records, not normalized by
+					cruise effort.
+				</div>
+			</aside>
+
+			<div v-else class="prompt-panel">
+				<p>Select a cell on the map to open its field record.</p>
+			</div>
+		</div>
+	</div>
+</template>
+
+<script setup lang="ts">
+import * as d3 from "d3";
+import {
+	computed,
+	nextTick,
+	onBeforeUnmount,
+	onMounted,
+	ref,
+} from "vue";
+
+import type { MonicetGridCell } from "@/components/playground/types/monicetInterfaces";
+import {
+	useMonicetData,
+	type BasemapFeature,
+	type BasemapFeatureCollection,
+} from "@/composables/useMonicetData";
+
+const { mapData, basemap, error, load } = useMonicetData();
+const loading = ref(true);
+
+const mapContainer  = ref<HTMLElement | null>(null);
+const tooltipRef    = ref<HTMLElement | null>(null);
+const selectedCell  = ref<MonicetGridCell | null>(null);
+const showAllSpecies = ref(false);
+
+const SPECIES_PREVIEW = 5;
+const MAX_YEARS       = 12;
+
+// Blues scale shared between map render and legend swatches
+const blueScale = d3.scaleSequential(d3.interpolateBlues).domain([0, MAX_YEARS]);
+
+const effortStops = [0, 3, 6, 9, 12].map((y) => ({
+	years: y,
+	color: blueScale(y),
+	label: y === 0 ? "0 yr" : y === 12 ? "12 yr" : String(y),
+}));
+
+// ─── Computed from selectedCell ───────────────────────────────────────────────
+
+const cellCoords = computed(() => {
+	if (!selectedCell.value) return "";
+	const lat = `${selectedCell.value.centerLat.toFixed(2)}°N`;
+	const lon = `${Math.abs(selectedCell.value.centerLon).toFixed(2)}°W`;
+	return `${lat},  ${lon}`;
+});
+
+const totalYears = computed(
+	() => mapData.value?.meta.years.length ?? MAX_YEARS
+);
+
+const surveyRange = computed(() => {
+	if (!selectedCell.value || !mapData.value) return "";
+	const years      = mapData.value.meta.years;
+	const encounters = selectedCell.value.yearlyEncounters;
+	const active     = years.filter((y) => (encounters[String(y)] ?? 0) > 0);
+	if (!active.length) return "no active years recorded";
+	return `${active[0]} – ${active[active.length - 1]}`;
+});
+
+const allSpeciesSorted = computed(() => {
+	if (!selectedCell.value || !mapData.value) return [];
+	return Object.entries(selectedCell.value.speciesCounts)
+		.map(([id, count]) => ({
+			id,
+			count,
+			name:
+				mapData.value!.speciesLookup[id]?.commonName ??
+				mapData.value!.speciesLookup[id]?.scientificName ??
+				id,
+		}))
+		.sort((a, b) => b.count - a.count);
+});
+
+const visibleSpecies = computed(() =>
+	showAllSpecies.value
+		? allSpeciesSorted.value
+		: allSpeciesSorted.value.slice(0, SPECIES_PREVIEW)
+);
+
+const yearRows = computed(() => {
+	if (!selectedCell.value || !mapData.value) return [];
+	return mapData.value.meta.years
+		.map((y) => ({
+			year:  y,
+			count: selectedCell.value!.yearlyEncounters[String(y)] ?? 0,
+		}))
+		.filter((r) => r.count > 0);
+});
+
+const maxYearCount = computed(() =>
+	Math.max(1, ...yearRows.value.map((r) => r.count))
+);
+
+// ─── Map helpers ──────────────────────────────────────────────────────────────
+
+function rewindRing(ring: [number, number][]): [number, number][] {
+	return [...ring].reverse() as [number, number][];
+}
+
+function rewindFeature(feature: BasemapFeature): BasemapFeature {
+	if (feature.geometry.type !== "Polygon") return feature;
+	return {
+		...feature,
+		geometry: {
+			...feature.geometry,
+			coordinates: (
+				feature.geometry.coordinates as [number, number][][]
+			).map((ring) => rewindRing(ring)),
+		},
+	} as BasemapFeature;
+}
+
+function hideTooltip() {
+	if (tooltipRef.value) tooltipRef.value.style.opacity = "0";
+}
+
+function showTooltip(event: MouseEvent, cell: MonicetGridCell) {
+	if (!tooltipRef.value || !mapContainer.value) return;
+	const bounds = mapContainer.value.getBoundingClientRect();
+	const left   = event.clientX - bounds.left + 14;
+	const top    = event.clientY - bounds.top  + 14;
+	const lat    = `${cell.centerLat.toFixed(2)}°N`;
+	const lon    = `${Math.abs(cell.centerLon).toFixed(2)}°W`;
+
+	tooltipRef.value.innerHTML = `
+		<div class="tip-title">${lat}, ${lon}</div>
+		<div class="tip-line">Active ${cell.yearsWithEncounters} / ${MAX_YEARS} years</div>
+		<div class="tip-line tip-hint">Click to open record</div>
+	`;
+	tooltipRef.value.style.transform = `translate(${left}px,${top}px)`;
+	tooltipRef.value.style.opacity   = "1";
+}
+
+// ─── Render ───────────────────────────────────────────────────────────────────
+
+function renderMap() {
+	if (!mapContainer.value || !mapData.value || !basemap.value) return;
+
+	hideTooltip();
+	d3.select(mapContainer.value).selectAll("*").remove();
+
+	const rewound: BasemapFeatureCollection = {
+		...basemap.value,
+		features: basemap.value.features.map(rewindFeature),
+	};
+
+	const width  = mapContainer.value.clientWidth || 720;
+	const height = Math.max(380, Math.round(width * 0.68));
+
+	const svg = d3
+		.select(mapContainer.value)
+		.append("svg")
+		.attr("viewBox", `0 0 ${width} ${height}`)
+		.style("width", "100%")
+		.style("height", "auto");
+
+	svg.append("rect")
+		.attr("width", width).attr("height", height)
+		.attr("fill", "#f0f4f8");
+
+	const projection = d3.geoMercator();
+	const geoPath    = d3.geoPath(projection);
+	projection.fitExtent([[24, 24], [width - 24, height - 24]], rewound as unknown as d3.GeoPermissibleObjects);
+
+	const graticule = d3.geoGraticule().step([0.5, 0.5]);
+	svg.append("path")
+		.datum(graticule())
+		.attr("d", geoPath as never)
+		.attr("fill", "none")
+		.attr("stroke", "#c9d6e0")
+		.attr("stroke-width", 0.5)
+		.attr("opacity", 0.65);
+
+	const envelopeFeatures = rewound.features.filter((f) => f.properties.kind === "envelope");
+	const islandFeatures   = rewound.features.filter((f) => f.properties.kind === "island");
+
+	const mapGroup = svg.append("g");
+
+	mapGroup.append("g")
+		.selectAll("path")
+		.data(envelopeFeatures)
+		.join("path")
+		.attr("d", (f) => geoPath(f as unknown as d3.GeoPermissibleObjects) ?? "")
+		.attr("fill", "#dde8ef")
+		.attr("stroke", "#b5c9d5")
+		.attr("stroke-width", 1);
+
+	mapGroup.append("g")
+		.selectAll("path")
+		.data(islandFeatures)
+		.join("path")
+		.attr("d", (f) => geoPath(f as unknown as d3.GeoPermissibleObjects) ?? "")
+		.attr("fill", "#cbbda1")
+		.attr("stroke", "#9a8562")
+		.attr("stroke-width", 0.9);
+
+	const cells = mapData.value.gridCells;
+
+	mapGroup.append("g")
+		.selectAll("path")
+		.data(cells)
+		.join("path")
+		.attr("d", (cell) => {
+			const f = { type: "Feature", geometry: { type: "Polygon", coordinates: [rewindRing(cell.polygon as [number, number][])] } };
+			return geoPath(f as unknown as d3.GeoPermissibleObjects) ?? "";
+		})
+		.attr("fill", (cell) => blueScale(cell.yearsWithEncounters))
+		.attr("stroke", (cell) =>
+			selectedCell.value?.id === cell.id ? "#0a6b64" : "#ffffff"
+		)
+		.attr("stroke-width", (cell) =>
+			selectedCell.value?.id === cell.id ? 1.8 : 0.7
+		)
+		.attr("opacity", 0.88)
+		.style("cursor", "pointer")
+		.on("mousemove", (event: MouseEvent, cell) => showTooltip(event, cell))
+		.on("mouseleave", hideTooltip)
+		.on("click", (_event, cell) => {
+			showAllSpecies.value = false;
+			selectedCell.value = cell;
+		});
+
+	mapGroup.append("g")
+		.selectAll("text")
+		.data(islandFeatures)
+		.join("text")
+		.attr("x", (f) => geoPath.centroid(f as unknown as d3.GeoPermissibleObjects)[0])
+		.attr("y", (f) => geoPath.centroid(f as unknown as d3.GeoPermissibleObjects)[1])
+		.attr("font-size", 10)
+		.attr("font-family", "'Space Grotesk', sans-serif")
+		.attr("fill", "#5a4a2f")
+		.attr("text-anchor", "middle")
+		.attr("pointer-events", "none")
+		.text((f) => f.properties.name ?? "");
+
+	// Zoom
+	const zoom = d3.zoom<SVGSVGElement, unknown>()
+		.scaleExtent([1, 6])
+		.translateExtent([[0, 0], [width, height]])
+		.on("zoom", (event) => {
+			mapGroup.attr("transform", event.transform);
+		});
+
+	(svg as d3.Selection<SVGSVGElement, unknown, null, undefined>).call(zoom);
+}
+
+// ─── Lifecycle ────────────────────────────────────────────────────────────────
+
+onMounted(async () => {
+	await load();
+	loading.value = false;
+	if (mapData.value) {
+		await nextTick();
+		renderMap();
+		window.addEventListener("resize", renderMap, { passive: true });
+	}
+});
+
+onBeforeUnmount(() => {
+	window.removeEventListener("resize", renderMap);
+});
+</script>
+
+<style scoped lang="scss">
+.d4-journal {
+	position: relative;
+	padding: 1.2rem;
+	border: 1px solid rgba(#4a7fa8, 0.25);
+	background:
+		radial-gradient(
+			circle at 10% 90%,
+			rgba(#4a7fa8, 0.08),
+			transparent 40%
+		),
+		linear-gradient(150deg, #f0f4f8, #f8f6f2);
+	border-radius: 12px;
+}
+
+.status {
+	padding: 2rem 0.5rem;
+	font-size: 0.95rem;
+	color: $text-secondary;
+	&.error {
+		color: $secondary;
+	}
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+	transition: grid-template-columns 0.25s ease;
+}
+
+.d4-journal.panel-open .layout {
+	grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+}
+
+.map-shell {
+	position: relative;
+	border-radius: 10px;
+	overflow: hidden;
+	border: 1px solid rgba(#4a7fa8, 0.2);
+	background: rgba($surface, 0.7);
+}
+
+.map-container {
+	min-height: 380px;
+	cursor: crosshair;
+}
+
+.effort-legend {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.45rem 0.75rem 0.5rem;
+	border-top: 1px solid rgba(#4a7fa8, 0.18);
+	background: rgba($surface, 0.92);
+	flex-wrap: wrap;
+}
+
+.effort-label {
+	font-size: 0.76rem;
+	font-weight: 700;
+	color: $text-primary;
+	white-space: nowrap;
+}
+
+.swatches {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.stop-item {
+	display: flex;
+	align-items: center;
+	gap: 0.22rem;
+}
+
+.stop-swatch {
+	width: 14px;
+	height: 14px;
+	border-radius: 2px;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.stop-text {
+	font-size: 0.72rem;
+	color: $text-secondary;
+}
+
+.tooltip {
+	position: absolute;
+	left: 0;
+	top: 0;
+	pointer-events: none;
+	opacity: 0;
+	padding: 0.5rem 0.6rem;
+	border-radius: 7px;
+	background: rgba(20, 30, 40, 0.92);
+	color: #fff;
+	font-size: 0.74rem;
+	line-height: 1.38;
+	transform: translate(-999px, -999px);
+	transition: opacity 0.08s linear;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+	max-width: 200px;
+}
+
+:deep(.tip-title) {
+	font-weight: 700;
+	margin-bottom: 0.2rem;
+}
+:deep(.tip-hint) {
+	opacity: 0.65;
+	font-style: italic;
+}
+
+// ─── Logbook panel ────────────────────────────────────────────────────────────
+
+.logbook-panel {
+	background: rgba($surface, 0.97);
+	border: 1px solid rgba(#4a7fa8, 0.22);
+	border-radius: 10px;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	font-family: "Space Grotesk", monospace;
+	overflow-y: auto;
+	max-height: 520px;
+}
+
+.logbook-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+
+.coords {
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: $text-primary;
+	letter-spacing: 0.01em;
+}
+
+.close-btn {
+	background: none;
+	border: 1px solid $border;
+	color: $text-secondary;
+	font-size: 1.1rem;
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	padding: 0;
+	transition: border-color 0.15s;
+
+	&:hover {
+		border-color: $text-primary;
+		color: $text-primary;
+	}
+}
+
+.log-section {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	border-top: 1px solid $border;
+	padding-top: 0.75rem;
+}
+
+.log-line {
+	font-size: 0.83rem;
+	color: $text-primary;
+	line-height: 1.4;
+}
+
+.confidence-line {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.reliable-badge {
+	font-size: 0.7rem;
+	padding: 0.1rem 0.4rem;
+	border-radius: 4px;
+	background: rgba($secondary, 0.12);
+	color: $secondary;
+	font-weight: 600;
+
+	&.reliable {
+		background: rgba($primary, 0.1);
+		color: $primary;
+	}
+}
+
+.log-heading {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: $text-secondary;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	margin-bottom: 0.15rem;
+}
+
+.species-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.5rem;
+	font-size: 0.8rem;
+}
+
+.sp-name {
+	color: $text-primary;
+	flex: 1;
+}
+.sp-count {
+	color: $text-secondary;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.expand-btn {
+	background: none;
+	border: none;
+	color: $primary;
+	font-size: 0.78rem;
+	cursor: pointer;
+	padding: 0.15rem 0;
+	text-align: left;
+	font-family: inherit;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.year-row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.78rem;
+}
+
+.yr-label {
+	width: 2.6rem;
+	color: $text-secondary;
+	font-variant-numeric: tabular-nums;
+	flex-shrink: 0;
+}
+
+.yr-count {
+	width: 3.2rem;
+	text-align: right;
+	color: $text-primary;
+	font-variant-numeric: tabular-nums;
+	flex-shrink: 0;
+}
+
+.yr-bar-track {
+	flex: 1;
+	height: 6px;
+	background: rgba(#4a7fa8, 0.1);
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.yr-bar {
+	height: 100%;
+	background: rgba(#4a7fa8, 0.6);
+	border-radius: 3px;
+	transition: width 0.2s ease;
+}
+
+.log-caveat {
+	font-size: 0.72rem;
+	color: $text-secondary;
+	padding-top: 0.5rem;
+	border-top: 1px dashed rgba($border, 0.9);
+	margin-top: auto;
+}
+
+// ─── Prompt panel (no cell selected) ─────────────────────────────────────────
+
+.prompt-panel {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2rem;
+	border: 1px dashed rgba(#4a7fa8, 0.3);
+	border-radius: 10px;
+	color: $text-secondary;
+	font-size: 0.88rem;
+	text-align: center;
+}
+
+@media (max-width: 1024px) {
+	.d4-journal.panel-open .layout {
+		grid-template-columns: 1fr;
+	}
+
+	.map-container {
+		min-height: 300px;
+	}
+	.logbook-panel {
+		max-height: none;
+	}
+}
+
+@media (max-width: 680px) {
+	.d4-journal {
+		padding: 0.9rem;
+	}
+}
+</style>

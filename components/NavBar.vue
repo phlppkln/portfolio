@@ -18,6 +18,12 @@
 				<NuxtLink to="/projects">
 					<div class="nav-link">Projects</div>
 				</NuxtLink>
+				<NuxtLink to="/playground">
+					<div class="nav-link">Playground</div>
+				</NuxtLink>
+				<NuxtLink to="/blog">
+					<div class="nav-link">Blog</div>
+				</NuxtLink>
 				<NuxtLink to="/about">
 					<div class="nav-link">About</div>
 				</NuxtLink>
@@ -51,7 +57,13 @@ watch(
 	justify-content: center;
 	width: 100%;
 	padding: 1rem 0;
-	border-bottom: 1px solid $primary;
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background-color: rgba($background, 0.85);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border-bottom: 1px solid $border;
 }
 
 .navbar {
@@ -69,12 +81,14 @@ watch(
 }
 
 .brand-link {
-	font-weight: bold;
-	font-size: 1.1rem;
+	font-family: "Space Grotesk", sans-serif;
+	font-weight: 600;
+	font-size: 1.15rem;
 	color: $text-primary;
+	transition: color $transition-fast;
 
 	&:hover {
-		color: $secondary;
+		color: $primary;
 	}
 
 	@media screen and (max-width: 768px) {
@@ -95,16 +109,35 @@ watch(
 }
 
 .nav-link {
+	position: relative;
 	padding: 0.3em;
 	color: $text-primary;
-	font-weight: normal;
+	font-weight: 500;
 	font-size: 1rem;
 	text-decoration: none;
 	margin: 0 0.3rem;
+	transition: color $transition-fast;
+
+	&::after {
+		content: "";
+		position: absolute;
+		left: 0.3em;
+		right: 0.3em;
+		bottom: 0.1em;
+		height: 2px;
+		background-color: $secondary;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform $transition-fast;
+	}
 
 	&:hover {
 		cursor: pointer;
-		text-shadow: 1px 0px 0px black;
+		color: $secondary;
+
+		&::after {
+			transform: scaleX(1);
+		}
 	}
 }
 
@@ -115,11 +148,11 @@ a {
 		color: $secondary;
 	}
 
-	&.router-link-active {
+	&.router-link-active .nav-link {
 		color: $secondary;
 
-		.nav-link {
-			text-shadow: 1px 0px 0px black;
+		&::after {
+			transform: scaleX(1);
 		}
 	}
 }
@@ -221,11 +254,4 @@ a {
 	}
 }
 
-a {
-	text-decoration: none;
-
-	&.router-link-active {
-		color: $secondary;
-	}
-}
 </style>

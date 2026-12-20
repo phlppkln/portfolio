@@ -4,10 +4,10 @@
 
 - Use **pnpm** in this repo. `.mise.toml` pins **Node 24** and `pnpm = latest`.
 - Main commands from `package.json`:
-  - `pnpm dev` - start the Nuxt app locally (`mise exec -- nuxt dev`)
-  - `pnpm build` - production build
-  - `pnpm generate` - generate the static site output
-  - `pnpm preview` - preview the built app
+    - `pnpm dev` - start the Nuxt app locally (`mise exec -- nuxt dev`)
+    - `pnpm build` - production build
+    - `pnpm generate` - generate the static site output
+    - `pnpm preview` - preview the built app
 - There is currently **no test script**, **no single-test command**, and **no lint script** in `package.json`.
 - Prettier is configured in `.prettierrc`; VS Code is set to format on save with Prettier.
 
@@ -15,17 +15,17 @@
 
 - This is a **Nuxt 4 portfolio site** built around file-based routing in `pages/` and a simple global shell in `app.vue` (`NavBar` + `NuxtPage` + `Footer`).
 - The site has three main content shapes:
-  - **Landing/about/listing pages** (`pages/index.vue`, `pages/About.vue`, `pages/Projects.vue`, `pages/Playground.vue`) that combine text content with the shared animated background.
-  - **Project case studies** under `pages/projects/`, especially `osa.vue` and `reimagining-design.vue`. These pages are assembled from many section components in `components/osa/` and `components/rd/` rather than keeping all content in one file.
-  - **Playground experiments** under `pages/playground/`. Some are page-local experiments, while others delegate the visualization to reusable components such as `components/playground/GaussianBlur.vue`.
+    - **Landing/about/listing pages** (`pages/index.vue`, `pages/About.vue`, `pages/Projects.vue`, `pages/Playground.vue`) that combine text content with the shared animated background.
+    - **Project case studies** under `pages/projects/`, especially `osa.vue` and `reimagining-design.vue`. These pages are assembled from many section components in `components/osa/` and `components/rd/` rather than keeping all content in one file.
+    - **Playground experiments** under `pages/playground/`. Some are page-local experiments, while others delegate the visualization to reusable components such as `components/playground/GaussianBlur.vue`.
 - Interactive visual layers are mostly **client-only**:
-  - Pages wrap `P5Background` in `<ClientOnly>` because it depends on browser APIs.
-  - `components/P5Background.vue` is a custom canvas animation with debug UI; it uses the reactive config in `composables/useParticleConfig.ts`.
-  - The `plugins/p5.js` plugin injects p5 on the client, but the current homepage/background particle system is implemented directly on a `<canvas>` rather than as a p5 sketch.
+    - Pages wrap `P5Background` in `<ClientOnly>` because it depends on browser APIs.
+    - `components/P5Background.vue` is a custom canvas animation with debug UI; it uses the reactive config in `composables/useParticleConfig.ts`.
+    - The `plugins/p5.js` plugin injects p5 on the client, but the current homepage/background particle system is implemented directly on a `<canvas>` rather than as a p5 sketch.
 - Data-heavy playground and research visualizations load **static assets from `public/`**:
-  - CSV/JSON datasets live under `public/data/`
-  - images and PDFs live under `public/img/` and `public/*.pdf`
-  - D3-based components fetch these files client-side (for example the heatmap and internet-usage experiments)
+    - CSV/JSON datasets live under `public/data/`
+    - images and PDFs live under `public/img/` and `public/*.pdf`
+    - D3-based components fetch these files client-side (for example the heatmap and internet-usage experiments)
 
 ## Key conventions
 

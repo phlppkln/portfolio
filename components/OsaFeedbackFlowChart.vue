@@ -100,7 +100,7 @@ aria-label="Assignment feedback flow"
 </figure>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .feedback-figure {
 margin: 1.5rem 0 0.5rem;
 }
@@ -108,7 +108,7 @@ margin: 1.5rem 0 0.5rem;
 .feedback-figure figcaption {
 padding: 0.4rem 0.25rem 0;
 font-size: 0.82rem;
-color: #888;
+color: $text-secondary;
 font-style: italic;
 }
 
@@ -116,8 +116,8 @@ font-style: italic;
 width: 100%;
 height: auto;
 display: block;
-border: 1px solid #ddd;
+border: 1px solid $border;
 border-radius: 0.5rem;
-background: white;
+background: $surface;
 }
 </style>

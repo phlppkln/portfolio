@@ -91,7 +91,7 @@
           spatial organisation.</figcaption>
       </figure>
       <p>
-        Digital articles have increasingly introduced more interactivity to make information more engaging and accessible to people. They aim to let readers explore rather than just consume.
+        Digital articles have increasingly embraced interactivity to make information more engaging and accessible — letting readers explore rather than just consume.
         But most of the design vocabulary for interactive articles was built for flat, scrolling pages. The
         infinite canvas — the kind of open spatial environment you find in tools like Miro or Figma — had never been
         seriously examined as a medium for this kind of content, although it gained a lot of traction for creative collaboration in the last few years.
@@ -127,8 +127,8 @@
         in realistic constraints from the start.
       </p>
       <p>
-        Group activities focusing on insight generation and idea formation were identified as the target domain. The
-        infinite canvas was analyzed through the lens of Visual Analytics: a Miro board acts as a <em>visual
+        I identified group activities focused on insight generation and idea formation as the target domain, then
+        analyzed the infinite canvas through the lens of Visual Analytics: a Miro board acts as a <em>visual
           database</em> where board items (sticky notes, shapes, connectors, frames) are data entities and their spatial
         relationships encode meaning. Panels and modals embedded via the Miro Web SDK function as the analytics system,
         enabling bi-directional data flow between the board and D3-powered visualizations.
@@ -169,9 +169,7 @@
         Respondents place sticky notes anywhere on the input plane. Spatial position encodes nuance — a note near
         the top-left carries a different meaning than one in the centre. The canvas itself becomes the answer
         format: no dropdowns, no sliders, just placement. This encourages participants to think about <em>where</em>
-        their answer sits relative to others rather than picking a value on a fixed scale. This image shows an example of an input plane. It features a frame as its
-        parent, a text field as its title and two axes as the answering dimensions. Additionally,
-        two example answers (text1 and text2) are present on the input plane
+        their answer sits relative to others rather than picking a value on a fixed scale.
       </p>
     </RdPhaseSection>
 
@@ -462,8 +460,8 @@
   img {
     width: 100%;
     border-radius: 0.5rem;
-    box-shadow: 0rem 0rem 0.5rem gray;
-    border: 0.2rem solid $primary;
+    box-shadow: $shadow-md;
+    border: 1px solid $border;
   }
 
   figcaption {
