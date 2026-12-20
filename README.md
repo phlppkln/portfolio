@@ -13,8 +13,6 @@ Colors:
  - Secondary: rgb(189, 67, 66)
  - Background: rgb(241, 241, 241)
 
-Deployed with [Vercel](https://vercel.com) at https://philippklein.at
-
 ## Libraries Installed in Project
  - d3.js (https://d3js.org)
  - p5.js (https://p5js.org)
