@@ -2,7 +2,7 @@
 
 ## Project
 
-Personal portfolio site (https://philippklein.at) — Nuxt 4 + TypeScript + SCSS, Bootstrap 5 for layout/grid, Nuxt UI for select components, and D3/p5/three.js for data-driven and generative visualizations. Deployed on Vercel. Modules (`nuxt.config.ts`): `nuxt-bootstrap-icons`, `@nuxt/image`, `@nuxt/ui`, `@vercel/analytics`.
+Personal portfolio site — Nuxt 4 + TypeScript + SCSS, Bootstrap 5 for layout/grid, Nuxt UI for select components, and D3/p5/three.js for data-driven and generative visualizations. Not currently online. Modules (`nuxt.config.ts`): `nuxt-bootstrap-icons`, `@nuxt/image`, `@nuxt/ui`, `@vercel/analytics`.
 
 ## Commands
 
