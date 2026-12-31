@@ -1,6 +1,7 @@
 <template>
 	<div class="gaussian-blur-wrapper">
-		<div v-if="loading" class="loading">Loading data…</div>
+		<div v-if="loadError" class="loading">{{ loadError }}</div>
+		<div v-else-if="loading" class="loading">Loading data…</div>
 		<template v-else>
 			<!-- Mode toggle -->
 			<div class="mode-nav">
@@ -68,6 +69,7 @@
 			</div>
 
 			<!-- Canvas area -->
+			<p v-if="imageError" class="loading">{{ imageError }}</p>
 			<div ref="hmContainer" class="heatmap-block" />
 
 			<!-- Attribution (image mode only) -->
@@ -154,6 +156,8 @@ const IMAGES: ImageDef[] = [
 
 // ── State ──────────────────────────────────────────────────
 const loading = ref(true);
+const loadError = ref("");
+const imageError = ref("");
 const allDefs = ref<HeatmapDef[]>([]);
 const activeIndex = ref(0);
 const hmContainer = ref<HTMLElement | null>(null);
@@ -166,8 +170,8 @@ const currentImage = computed<ImageDef | undefined>(
 );
 let autoDir = 1;
 let autoInterval: ReturnType<typeof setInterval> | null = null;
-let isRendering = false;
-const imageCache = new Map<string, HTMLImageElement>();
+let latestRender = 0;
+const imageCache = new Map<string, Promise<HTMLImageElement>>();
 
 // ── Controls ───────────────────────────────────────────────
 function selectVariant(i: number) {
@@ -194,7 +198,7 @@ function toggleAuto() {
 				autoDir = 1;
 			}
 			sigma.value = next;
-			if (!isRendering) render();
+			render();
 		}, AUTO_INTERVAL_MS);
 	} else {
 		if (autoInterval !== null) {
@@ -217,16 +221,18 @@ function setMode(img: boolean) {
 // ── Image loading ──────────────────────────────────────────
 function loadImage(url: string): Promise<HTMLImageElement> {
 	const cached = imageCache.get(url);
-	if (cached) return Promise.resolve(cached);
-	return new Promise((resolve, reject) => {
+	if (cached) return cached;
+	const pending = new Promise<HTMLImageElement>((resolve, reject) => {
 		const img = new Image();
-		img.onload = () => {
-			imageCache.set(url, img);
-			resolve(img);
+		img.onload = () => resolve(img);
+		img.onerror = () => {
+			imageCache.delete(url); // allow another try
+			reject(new Error(`Could not load ${url}`));
 		};
-		img.onerror = reject;
 		img.src = url;
 	});
+	imageCache.set(url, pending);
+	return pending;
 }
 
 // ── Gaussian blur ──────────────────────────────────────────
@@ -350,7 +356,9 @@ function renderHeatmap(
 
 	// Color scale — same scheme as original
 	const colorFn = (v: number) =>
-		v === 0 ? CHART_SURFACE_MUTED : d3.interpolateBlues(0.15 + 0.85 * (v / maxVal));
+		v === 0
+			? CHART_SURFACE_MUTED
+			: d3.interpolateBlues(0.15 + 0.85 * (v / maxVal));
 
 	for (const [ri, ci, val] of cells) {
 		if (ri >= size || ci >= size || val === 0) continue;
@@ -360,15 +368,12 @@ function renderHeatmap(
 }
 
 // ── Image mode rendering ───────────────────────────────────
-async function renderImageCanvas(
+function renderImageCanvas(
 	container: HTMLElement,
 	def: HeatmapDef,
 	sigmaVal: number,
-	imgDef: ImageDef
+	img: HTMLImageElement
 ) {
-	// Load image before clearing DOM so old canvas stays visible during fetch
-	const img = await loadImage(imgDef.path);
-
 	const IMG_W = 960;
 	const IMG_H = 640; // 3:2 to match 1920×1280 source
 
@@ -457,32 +462,42 @@ async function renderImageCanvas(
 
 // ── Unified render ─────────────────────────────────────────
 async function render() {
-	if (isRendering) return;
-	isRendering = true;
+	// The latest call wins: while an image loads, a newer selection must not
+	// be dropped or overwritten by the older one.
+	const request = ++latestRender;
+	const def = allDefs.value[activeIndex.value];
+	if (!def || !hmContainer.value) return;
+	imageError.value = "";
+
+	if (!imageMode.value) {
+		renderHeatmap(hmContainer.value, def, sigma.value);
+		return;
+	}
+
+	const imgDef = currentImage.value;
+	if (!imgDef) return;
 	try {
-		const def = allDefs.value[activeIndex.value];
-		if (!def || !hmContainer.value) return;
-		if (imageMode.value) {
-			const imgDef = currentImage.value;
-			if (imgDef)
-				await renderImageCanvas(
-					hmContainer.value,
-					def,
-					sigma.value,
-					imgDef
-				);
-		} else {
-			renderHeatmap(hmContainer.value, def, sigma.value);
+		// Load before clearing the DOM so the old canvas stays visible
+		const img = await loadImage(imgDef.path);
+		if (request !== latestRender || !hmContainer.value) return;
+		renderImageCanvas(hmContainer.value, def, sigma.value, img);
+	} catch {
+		if (request === latestRender) {
+			imageError.value = `Could not load the image "${imgDef.title}".`;
 		}
-	} finally {
-		isRendering = false;
 	}
 }
 
 // ── Data loading ───────────────────────────────────────────
 onMounted(async () => {
-	const res = await fetch("/data/playground/gaussian-blur.json");
-	allDefs.value = await res.json();
+	try {
+		const res = await fetch("/data/playground/gaussian-blur.json");
+		if (!res.ok) throw new Error(`HTTP ${res.status}`);
+		allDefs.value = await res.json();
+	} catch {
+		loadError.value = "Could not load the data. Please reload the page.";
+		return;
+	}
 	loading.value = false;
 	await nextTick();
 	render();

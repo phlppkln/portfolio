@@ -21,7 +21,7 @@
 - Interactive visual layers are mostly **client-only**:
     - Pages wrap `P5Background` in `<ClientOnly>` because it depends on browser APIs.
     - `components/P5Background.vue` is a custom canvas animation with debug UI; it uses the reactive config in `composables/useParticleConfig.ts`.
-    - The `plugins/p5.js` plugin injects p5 on the client, but the current homepage/background particle system is implemented directly on a `<canvas>` rather than as a p5 sketch.
+    - Real p5 is imported lazily by `components/playground/p5/P5Sketchpad.vue`, never from a plugin, so other pages do not download it. The homepage/background particle system is implemented directly on a `<canvas>` rather than as a p5 sketch.
 - Data-heavy playground and research visualizations load **static assets from `public/`**:
     - CSV/JSON datasets live under `public/data/`
     - images and PDFs live under `public/img/` and `public/*.pdf`

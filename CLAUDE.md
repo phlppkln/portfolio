@@ -2,7 +2,7 @@
 
 ## Project
 
-Personal portfolio site — Nuxt 4 + TypeScript + SCSS, Bootstrap 5 for layout/grid, Nuxt UI for select components, and D3/p5/three.js for data-driven and generative visualizations. Not currently online. Modules (`nuxt.config.ts`): `nuxt-bootstrap-icons`, `@nuxt/image`, `@nuxt/ui`, `@vercel/analytics`.
+Personal portfolio site — Nuxt 4 + TypeScript + SCSS, Bootstrap 5 for layout/grid, and D3/p5/three.js for data-driven and generative visualizations. Not currently online. Modules (`nuxt.config.ts`): `nuxt-bootstrap-icons`, `@nuxt/image`, `@nuxt/ui`, `@vercel/analytics`.
 
 ## Commands
 
@@ -27,7 +27,7 @@ Three content shapes:
 Anything touching the DOM/canvas is behind `<ClientOnly>` or `onMounted`:
 
 - `components/P5Background.vue` — the animated particle/grid background used on every top-level page. Despite the name it is **not** a p5 sketch: it's a hand-written 2D `<canvas>` render loop with an offscreen grid canvas. It reads the reactive `cfg` object from `composables/useParticleConfig.ts` and `watch`es specific keys to rebuild the grid/particles. Its debug UI (`components/p5/DebugStats|DebugChart|DebugPanel.vue`) mutates `cfg` live.
-- `plugins/p5.js` injects real p5 on the client (`$p5`) for experiments that want it.
+- Real p5 is imported lazily by the component that needs it (`components/playground/p5/P5Sketchpad.vue`). Don't load it from a plugin: every page would then wait for the whole library.
 - Pages can pass `:content-refs` to `P5Background` — element refs whose bounding boxes fade out particles behind text (see `pages/index.vue`).
 
 ### Data
@@ -39,7 +39,7 @@ Demo/research datasets are **static files under `public/data/`** fetched client-
 - **Rely on Nuxt auto-imports.** Components in `components/` (including nested — `components/osa/HeroSection.vue` → `<OsaHeroSection />`) and composables resolve without imports. Some files import siblings explicitly; both work, but prefer auto-import for new page-level usage.
 - **`NuxtImg`, not `<img>`** for site imagery; assets live in `public/img/...`.
 - **Use the global SCSS tokens.** `nuxt.config.ts` injects `assets/styles/_colors.scss` and `_mixins-fadein.scss` into every SCSS block, so `$primary`, `$secondary`, `$background`, `$surface`, `$text-primary`, and `@include fadein-default` are available with no import. `assets/styles/_colors.scss` is the source of truth for color — the hex values in `README.md` are out of date. The tokens file also defines radius (`$radius-sm|md|lg`), shadow (`$shadow-sm|md|lg`), `$border`, `$text-secondary` and motion (`$ease-standard`, `$transition-fast`, `$transition-base`); chart colors for D3 live in `utils/chartTokens.ts`. Global element styles (headings, links, `.page-summary`) live in `assets/styles/main.scss`, loaded last in the `css` array so it beats Bootstrap without `!important`; component styles are `<style scoped lang="scss">`. Fonts: Space Grotesk for headings, Lato for body.
-- **`@nuxt/ui` is installed** with `primary: teal` / `secondary: red` in `app.config.ts`, but most UI is hand-rolled Bootstrap + scoped SCSS. Don't assume a component is a Nuxt UI component.
+- **`@nuxt/ui` is installed** with `primary: teal` / `secondary: red` in `app.config.ts`, but no component uses it: all UI is hand-rolled Bootstrap + scoped SCSS. Its components render unstyled here, because the Tailwind stylesheet they need is not loaded.
 - `.github/copilot-instructions.md` covers the same ground for Copilot; keep the two in sync when conventions change.
 
 ## Other

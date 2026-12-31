@@ -331,17 +331,12 @@ function renderMap() {
 		.selectAll("path")
 		.data(cells)
 		.join("path")
+		.attr("class", "grid-cell")
 		.attr("d", (cell) => {
 			const f = { type: "Feature", geometry: { type: "Polygon", coordinates: [rewindRing(cell.polygon as [number, number][])] } };
 			return geoPath(f as unknown as d3.GeoPermissibleObjects) ?? "";
 		})
 		.attr("fill", (cell) => blueScale(cell.yearsWithEncounters))
-		.attr("stroke", (cell) =>
-			selectedCell.value?.id === cell.id ? "#0a6b64" : "#ffffff"
-		)
-		.attr("stroke-width", (cell) =>
-			selectedCell.value?.id === cell.id ? 1.8 : 0.7
-		)
 		.attr("opacity", 0.88)
 		.style("cursor", "pointer")
 		.on("mousemove", (event: MouseEvent, cell) => showTooltip(event, cell))
@@ -364,6 +359,8 @@ function renderMap() {
 		.attr("pointer-events", "none")
 		.text((f) => f.properties.name ?? "");
 
+	highlightSelectedCell();
+
 	// Zoom
 	const zoom = d3.zoom<SVGSVGElement, unknown>()
 		.scaleExtent([1, 6])
@@ -374,6 +371,22 @@ function renderMap() {
 
 	(svg as d3.Selection<SVGSVGElement, unknown, null, undefined>).call(zoom);
 }
+
+function highlightSelectedCell() {
+	if (!mapContainer.value) return;
+	const isSelected = (cell: MonicetGridCell) =>
+		selectedCell.value?.id === cell.id;
+
+	d3.select(mapContainer.value)
+		.selectAll<SVGPathElement, MonicetGridCell>("path.grid-cell")
+		.attr("stroke", (cell) => (isSelected(cell) ? "#0a6b64" : "#ffffff"))
+		.attr("stroke-width", (cell) => (isSelected(cell) ? 1.8 : 0.7))
+		// Neighbours are drawn later and would cover part of the outline.
+		.filter(isSelected)
+		.raise();
+}
+
+watch(selectedCell, highlightSelectedCell);
 
 // ─── Lifecycle ────────────────────────────────────────────────────────────────
 

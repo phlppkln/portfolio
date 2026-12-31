@@ -1,7 +1,7 @@
 <template>
   <div class="base-card-wrapper">
     <NuxtLink class="link" :to="linkTo">
-      <div class="card" ref="card">
+      <div class="card">
         <div class="image-container">
           <NuxtImg v-if="imageSrc" class="preview-image" :src="imageSrc" :alt="imageAlt" />
           <div v-else class="image-placeholder" />
@@ -20,9 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref, toRefs } from "vue";
-
-const props = defineProps({
+defineProps({
 	linkTo: {
 		type: String,
 		required: true,
@@ -52,37 +50,7 @@ const props = defineProps({
 		required: false,
 		default: null,
 	},
-	cardHeight: {
-		type: [Number, String],
-		required: false,
-		default: "auto",
-	},
 });
-const {
-	imageSrc,
-	imageAlt,
-	cardTitle,
-	cardDescription,
-	timeRange,
-	tags,
-	cardHeight,
-} = toRefs(props);
-
-const card: Ref<HTMLElement | null> = ref(null);
-
-const setCardHeight = () => {
-	console.log(cardHeight.value);
-
-	if (card.value) {
-		if (cardHeight.value == 0) {
-			card.value.style.height = "auto";
-		} else {
-			card.value.style.height = cardHeight.value + "px";
-		}
-	}
-};
-
-watch(() => cardHeight.value, setCardHeight);
 </script>
 
 <style scoped lang="scss">

@@ -11,16 +11,16 @@
         :key="i"
         class="df-step-group"
       >
-        <div
+        <button
+          type="button"
           :class="['df-node', `df-node--${step.type}`, { 'df-node--active': activeDataStep === i }]"
           @click="activeDataStep = activeDataStep === i ? null : i"
-          role="button"
           :aria-expanded="activeDataStep === i"
         >
           <span v-if="step.icon" class="df-node-icon" v-html="step.icon"></span>
           <span class="df-node-title">{{ step.title }}</span>
           <span class="df-node-toggle">{{ activeDataStep === i ? '▲' : '▼' }}</span>
-        </div>
+        </button>
         <div v-if="activeDataStep === i" class="df-node-desc">
           {{ step.description }}
         </div>
@@ -96,6 +96,8 @@ const dataFlowSteps = [
 
 .df-node {
   width: 100%;
+  color: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   gap: 0.75rem;

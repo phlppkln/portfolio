@@ -38,27 +38,33 @@
 
 		<h2>Chart</h2>
 		<div class="filters">
-			<UFormField label="Country">
-				<USelectMenu
-					class="w-64"
+			<div>
+				<label class="form-label" for="country-select">Country</label>
+				<select
+					id="country-select"
 					v-model="selectedCountry"
-					:items="countries"
-					icon="i-heroicons-flag"
-					placeholder="Select a country..."
-					:search-input="{ placeholder: 'Search countries...' }"
-				/>
-			</UFormField>
+					class="form-select"
+				>
+					<option v-for="name in countries" :key="name">
+						{{ name }}
+					</option>
+				</select>
+			</div>
 
-			<UFormField label="Continent">
-				<USelectMenu
-					class="w-64"
+			<div>
+				<label class="form-label" for="continent-select"
+					>Continent</label
+				>
+				<select
+					id="continent-select"
 					v-model="selectedContinent"
-					:items="continents"
-					icon="i-heroicons-globe-europe-africa"
-					placeholder="Select a continent..."
-					:search-input="{ placeholder: 'Search continents...' }"
-				/>
-			</UFormField>
+					class="form-select"
+				>
+					<option v-for="name in continents" :key="name">
+						{{ name }}
+					</option>
+				</select>
+			</div>
 		</div>
 
 		<p v-if="loadError" class="load-error">{{ loadError }}</p>
@@ -110,102 +116,14 @@ currentChallenges.push({
 
 const data: CountryData[] = [];
 
-watch(selectedCountry, async () => {
-	const rawData = data.filter((d) => d.name === selectedCountry.value);
-	const visData: DataPointVisualization[] = [];
-	rawData.forEach((myData: CountryData) => {
-		if (myData.name == selectedCountry.value) {
-			myData.years.forEach((myYears) => {
-				const entry: DataPointVisualization = {
-					year: 0,
-					lifeSatisfaction: 0,
-					gdp: 0,
-					internetUsage: 0,
-				};
-				if (myYears.year != null) {
-					entry.year = myYears.year;
-				}
-				if (myYears.lifeSatisfaction != null) {
-					entry.lifeSatisfaction = myYears.lifeSatisfaction;
-				}
-				if (myYears.gdp != null) {
-					entry.gdp = myYears.gdp;
-				}
-				if (myYears.internetUsage != null) {
-					entry.internetUsage = myYears.internetUsage;
-				}
-				visData.push(entry);
-			});
-		}
-	});
-
-	const dataStats: DataStats | undefined = getDataStats(visData);
-	if (dataStats == undefined) {
-		loadError.value = `No data available for ${selectedCountry.value || "the selected country"}.`;
-		return;
-	}
-	loadError.value = "";
-	updateChartData(visData, dataStats);
+watch(selectedCountry, () => {
+	const country = data.find((d) => d.name === selectedCountry.value);
+	if (country) updateChartData(country.years);
 });
 
 watch(selectedContinent, async () => {
 	// Continent filtering isn't implemented yet — see currentChallenges below.
 });
-
-interface DataPointVisualization {
-	year: number;
-	lifeSatisfaction: number;
-	gdp: number;
-	internetUsage: number;
-}
-
-interface DataStats {
-	yearMin: number;
-	yearMax: number;
-	lifeSatisfactionMin: number;
-	lifeSatisfactionMax: number;
-	gdpMin: number;
-	gdpMax: number;
-	internetUsageMin: number;
-	internetUsageMax: number;
-}
-
-const getDataStats = (myData: DataPointVisualization[]) => {
-	const yearMax = d3.greatest(myData, (d) => d.year);
-	const yearMin = d3.least(myData, (d) => d.year);
-	const lifeSatisfactionMin = d3.least(myData, (d) => d.lifeSatisfaction);
-	const lifeSatisfactionMax = d3.greatest(myData, (d) => d.lifeSatisfaction);
-	const gdpMax = d3.greatest(myData, (d) => d.gdp);
-	const gdpMin = d3.least(myData, (d) => d.gdp);
-	const internetUsageMax = d3.greatest(myData, (d) => d.internetUsage);
-	const internetUsageMin = d3.least(myData, (d) => d.internetUsage);
-
-	if (
-		yearMin == undefined ||
-		yearMax == undefined ||
-		lifeSatisfactionMin == undefined ||
-		lifeSatisfactionMax == undefined ||
-		gdpMin == undefined ||
-		gdpMax == undefined ||
-		internetUsageMin == undefined ||
-		internetUsageMax == undefined
-	) {
-		return;
-	}
-
-	const dataStats: DataStats = {
-		yearMin: yearMin.year,
-		yearMax: yearMax.year,
-		lifeSatisfactionMin: lifeSatisfactionMin.lifeSatisfaction,
-		lifeSatisfactionMax: lifeSatisfactionMax.lifeSatisfaction,
-		gdpMin: gdpMin.gdp,
-		gdpMax: gdpMax.gdp,
-		internetUsageMin: internetUsageMin.internetUsage,
-		internetUsageMax: internetUsageMax.internetUsage,
-	};
-
-	return dataStats;
-};
 
 // Three independent metrics (GDP, life satisfaction, internet usage) used to
 // share one plot with three overlaid y-scales — a dual/triple-axis chart
@@ -213,14 +131,27 @@ const getDataStats = (myData: DataPointVisualization[]) => {
 // its own single-axis small multiple on a shared x (year) scale instead.
 interface MetricDef {
 	label: string;
-	accessor: (d: DataPointVisualization) => number;
-	maxValue: number;
+	// undefined = no value reported for that year, which is not the same as 0
+	accessor: (d: YearValue) => number | undefined;
+	/** Room above the highest value. */
+	headroom: number;
 }
 
-const updateChartData = async (
-	data: DataPointVisualization[],
-	dataStats: DataStats
-) => {
+const metrics: MetricDef[] = [
+	{ label: "GDP per Capita", accessor: (d) => d.gdp, headroom: 100 },
+	{
+		label: "Happiness and Life Satisfaction",
+		accessor: (d) => d.lifeSatisfaction,
+		headroom: 2,
+	},
+	{
+		label: "Internet Usage (% of Population)",
+		accessor: (d) => d.internetUsage,
+		headroom: 5,
+	},
+];
+
+const updateChartData = (data: YearValue[]) => {
 	if (!chart.value) {
 		return;
 	}
@@ -228,34 +159,19 @@ const updateChartData = async (
 	// Keep only one chart instance when filters change.
 	d3.select(chart.value).selectAll("svg").remove();
 
-	const metrics: MetricDef[] = [
-		{
-			label: "GDP per Capita",
-			accessor: (d) => d.gdp,
-			maxValue: dataStats.gdpMax + 100,
-		},
-		{
-			label: "Happiness and Life Satisfaction",
-			accessor: (d) => d.lifeSatisfaction,
-			maxValue: dataStats.lifeSatisfactionMax + 2,
-		},
-		{
-			label: "Internet Usage (% of Population)",
-			accessor: (d) => d.internetUsage,
-			maxValue: dataStats.internetUsageMax + 5,
-		},
-	];
-
 	// Declare the chart dimensions and margins.
 	const width = 928;
-	const marginTop = 36;
+	const marginTop = 60;
 	const marginRight = 30;
 	const marginLeft = 56;
 	const plotHeight = 130;
 	const plotGap = 40;
 	const xAxisHeight = 26;
 	const height =
-		marginTop + metrics.length * plotHeight + (metrics.length - 1) * plotGap + xAxisHeight;
+		marginTop +
+		metrics.length * plotHeight +
+		(metrics.length - 1) * plotGap +
+		xAxisHeight;
 
 	// Create the SVG container.
 	const svg = d3
@@ -284,17 +200,21 @@ const updateChartData = async (
 
 	metrics.forEach((metric, i) => {
 		const plotTop = marginTop + i * (plotHeight + plotGap);
+		const isPresent = (d: YearValue | undefined) =>
+			d !== undefined && metric.accessor(d) !== undefined;
+		const maxValue = d3.max(data, metric.accessor);
 
 		const y = d3
 			.scaleLinear()
-			.domain([0, metric.maxValue])
+			.domain([0, (maxValue ?? 0) + metric.headroom])
 			.range([plotTop + plotHeight, plotTop])
 			.nice();
 
 		const line = d3
-			.line<DataPointVisualization>()
+			.line<YearValue>()
+			.defined(isPresent)
 			.x((d) => x(d.year))
-			.y((d) => y(metric.accessor(d)));
+			.y((d) => y(metric.accessor(d) ?? 0));
 
 		svg.append("text")
 			.attr("x", marginLeft)
@@ -304,10 +224,19 @@ const updateChartData = async (
 			.attr("style", "font-size: 12px; font-weight: 600;")
 			.text(metric.label);
 
-		svg.append("g")
-			.attr("transform", `translate(${marginLeft},0)`)
-			.call(d3.axisLeft(y).ticks(4))
-			.call((g) => g.select(".domain").remove());
+		if (maxValue === undefined) {
+			svg.append("text")
+				.attr("x", marginLeft)
+				.attr("y", plotTop + plotHeight / 2)
+				.attr("fill", CHART_TEXT_SECONDARY)
+				.attr("style", "font-size: 12px;")
+				.text("No data for this country in the source dataset.");
+		} else {
+			svg.append("g")
+				.attr("transform", `translate(${marginLeft},0)`)
+				.call(d3.axisLeft(y).ticks(4))
+				.call((g) => g.select(".domain").remove());
+		}
 
 		if (i === metrics.length - 1) {
 			svg.append("g")
@@ -321,86 +250,108 @@ const updateChartData = async (
 			.attr("stroke", CHART_PRIMARY)
 			.attr("stroke-width", 1.5)
 			.attr("d", line);
+
+		// A year without neighbours has no line segment, so mark it with a dot.
+		svg.append("g")
+			.selectAll("circle")
+			.data(
+				data.filter(
+					(d, j) =>
+						isPresent(d) &&
+						!isPresent(data[j - 1]) &&
+						!isPresent(data[j + 1])
+				)
+			)
+			.join("circle")
+			.attr("cx", (d) => x(d.year))
+			.attr("cy", (d) => y(metric.accessor(d) ?? 0))
+			.attr("r", 2)
+			.attr("fill", CHART_PRIMARY);
 	});
 };
 
 onMounted(async () => {
-	await composeData();
+	try {
+		await composeData();
+	} catch {
+		loadError.value = "Could not load the data. Please reload the page.";
+		return;
+	}
 	fillSelects();
-	//updateChartData(data);
 });
 
+// The three sources name some countries differently. Maps the names used by
+// the GDP and life-satisfaction files to the one in the internet-usage file.
+// Tanzania's GDP is left out on purpose: the UN reports its mainland and
+// Zanzibar separately, and neither figure stands for the whole country.
+const COUNTRY_ALIASES: Record<string, string> = {
+	Bolivia: "Bolivia (Plurinational State of)",
+	"China (mainland)": "China",
+	"China, Hong Kong SAR": "China, Hong Kong Special Administrative Region",
+	"Hong Kong": "China, Hong Kong Special Administrative Region",
+	Congo: "Congo (Republic of the)",
+	"Cote d'Ivoire": "Côte d'Ivoire",
+	Curaçao: "Curacao",
+	Czechia: "Czech Republic",
+	"Democratic Republic of Congo": "Democratic Republic of the Congo",
+	"Former Netherlands Antilles": "Netherland Antilles",
+	Iran: "Iran (Islamic Republic of)",
+	"Iran, Islamic Republic of": "Iran (Islamic Republic of)",
+	"Kingdom of Eswatini": "Eswatini",
+	Laos: "Lao People's Democratic Republic",
+	"Micronesia (Federated States of)": "Micronesia",
+	Nepal: "Nepal (Republic of)",
+	Netherlands: "Netherlands (Kingdom of the)",
+	Palestine: "State of Palestine",
+	"Republic of Korea": "Korea (Republic  of)",
+	"South Korea": "Korea (Republic  of)",
+	"Republic of Moldova": "Moldova",
+	"Republic of North Macedonia": "North Macedonia",
+	Russia: "Russian Federation",
+	Syria: "Syrian Arab Republic",
+	Turkey: "Türkiye",
+	"United Kingdom of Great Britain and Northern Ireland": "United Kingdom",
+	"Venezuela (Bolivarian Republic of)": "Venezuela",
+	Vietnam: "Viet Nam",
+};
+
+type Metric = Exclude<keyof YearValue, "year">;
+
 const composeData = async () => {
-	const dataInternetUsage = await d3.csv(
-		"/data/UNdata_Export_20240623_internet-usage.csv"
-	);
-	const dataLifeSatisfaction = await d3.csv(
-		"/data/happiness-cantril-ladder.csv"
-	);
-	const dataGDP = await d3.csv("/data/UNdata_Export_20240723_gdp.csv");
+	const [internetUsage, lifeSatisfaction, gdp] = await Promise.all([
+		d3.csv("/data/UNdata_Export_20240623_internet-usage.csv"),
+		d3.csv("/data/happiness-cantril-ladder.csv"),
+		d3.csv("/data/UNdata_Export_20240723_gdp.csv"),
+	]);
 
-	// create data years array from 1990 to 2022
-	const emptyYears: YearValue[] = [];
+	const byCountry = new Map<string, Map<number, YearValue>>();
+	for (const row of internetUsage) {
+		const name = row["Country or Area"];
+		if (!name || byCountry.has(name)) continue;
+		byCountry.set(
+			name,
+			new Map(d3.range(1990, 2023).map((year) => [year, { year }]))
+		);
+	}
 
-	d3.range(1990, 2023).forEach((d) => {
-		emptyYears.push({ year: d });
-	});
+	const fill = (rows: d3.DSVRowArray<string>, metric: Metric) => {
+		for (const row of rows) {
+			const source = row["Country or Area"] ?? "";
+			const country =
+				byCountry.get(source) ??
+				byCountry.get(COUNTRY_ALIASES[source] ?? "");
+			const entry = country?.get(Number(row.Year));
+			// An empty cell is a missing value, but Number("") would be 0
+			if (entry && row.Value?.trim()) entry[metric] = Number(row.Value);
+		}
+	};
+	fill(internetUsage, "internetUsage");
+	fill(lifeSatisfaction, "lifeSatisfaction");
+	fill(gdp, "gdp");
 
-	let countriesNames: string[] = dataInternetUsage
-		.map((d) => d["Country or Area"])
-		.filter((d): d is string => d !== undefined);
-	//remove duplicates
-	countriesNames = [...new Set(countriesNames)];
-
-	// fill data with countries
-	countriesNames.forEach((d) => {
-		data.push(new CountryData(d, structuredClone(emptyYears)));
-	});
-
-	// fill data with values
-	data.forEach((d) => {
-		dataInternetUsage.forEach((d2) => {
-			if (d.name === d2["Country or Area"]) {
-				const yearNumber = Number(d2.Year);
-				d.years.forEach((yearEntry) => {
-					if (
-						yearEntry.year === yearNumber &&
-						d2.Value !== undefined
-					) {
-						yearEntry.internetUsage = +d2.Value;
-					}
-				});
-			}
-		});
-
-		dataLifeSatisfaction.forEach((d2) => {
-			if (d.name === d2["Country or Area"]) {
-				const yearNumber = Number(d2.Year);
-				d.years.forEach((yearEntry) => {
-					if (
-						yearEntry.year === yearNumber &&
-						d2.Value !== undefined
-					) {
-						yearEntry.lifeSatisfaction = +d2.Value;
-					}
-				});
-			}
-		});
-
-		dataGDP.forEach((d2) => {
-			if (d.name === d2["Country or Area"]) {
-				const yearNumber = Number(d2.Year);
-				d.years.forEach((yearEntry) => {
-					if (
-						yearEntry.year === yearNumber &&
-						d2.Value !== undefined
-					) {
-						yearEntry.gdp = +d2.Value;
-					}
-				});
-			}
-		});
-	});
+	for (const [name, years] of byCountry) {
+		data.push(new CountryData(name, [...years.values()]));
+	}
 };
 
 const fillSelects = () => {

@@ -34,5 +34,4 @@ export default defineNuxtConfig({
 		"@nuxt/ui",
 		"@vercel/analytics",
 	],
-	plugins: ["~/plugins/p5.js"],
 });

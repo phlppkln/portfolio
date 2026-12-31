@@ -82,8 +82,44 @@ let P5Ctor:
 	| (new (sketch: (p: unknown) => void, node?: HTMLElement) => P5Instance)
 	| null = null;
 let instance: P5Instance | null = null;
+let latestRun = 0;
+let runningId = "";
 
 const storageKey = (id: string) => `p5-lab:${id}`;
+
+/**
+ * Marks an edited sketch as running. It is cleared on every orderly stop, so
+ * a leftover marker means the sketch froze the tab. Such a sketch must not
+ * start by itself, or an endless loop would lock the visitor out for good.
+ */
+const runningKey = (id: string) => `p5-lab:running:${id}`;
+
+function setRunning(id: string) {
+	runningId = id;
+	try {
+		window.localStorage.setItem(runningKey(id), "1");
+	} catch {
+		/* without storage there are no saved edits to guard against */
+	}
+}
+
+function clearRunning() {
+	if (!runningId) return;
+	try {
+		window.localStorage.removeItem(runningKey(runningId));
+	} catch {
+		/* see setRunning */
+	}
+	runningId = "";
+}
+
+function frozeLastTime(id: string) {
+	try {
+		return window.localStorage.getItem(runningKey(id)) !== null;
+	} catch {
+		return false;
+	}
+}
 
 function loadSaved(id: string): string | null {
 	if (typeof window === "undefined") return null;
@@ -116,11 +152,13 @@ function destroy() {
 		/* a sketch that blew up in setup may not be removable */
 	}
 	instance = null;
+	clearRunning();
 	if (host.value) host.value.innerHTML = "";
 }
 
 async function run() {
 	if (!host.value) return;
+	const request = ++latestRun;
 	error.value = "";
 	destroy();
 	save(activeId.value, code.value);
@@ -131,18 +169,37 @@ async function run() {
 		const mod: any = await import("p5");
 		P5Ctor = mod.default ?? mod;
 	}
-	if (!P5Ctor || !host.value) return;
+	// A newer run may have started while p5 was loading
+	if (!P5Ctor || !host.value || request !== latestRun) return;
+	if (code.value !== active.value.code) setRunning(activeId.value);
 
 	try {
 		const factory = new Function("p", code.value);
 		instance = new P5Ctor((p: any) => {
 			factory(p);
+			let pressStartedInside = false;
 			// A throw inside draw() would otherwise fire 60 times a second with
 			// nothing on screen to explain it. Wrap each hook, report once, stop.
 			for (const hook of HOOKS) {
 				const fn = p[hook];
 				if (typeof fn !== "function") continue;
 				p[hook] = (...args: unknown[]) => {
+					// p5 listens on window, so typing in the editor or
+					// clicking elsewhere on the page would steer the sketch.
+					const target = (args[0] as Event | undefined)?.target;
+					if (hook.startsWith("key") && isFormField(target)) return;
+					if (hook === "mousePressed") {
+						pressStartedInside = isInHost(target);
+					}
+					if (
+						[
+							"mousePressed",
+							"mouseDragged",
+							"mouseReleased",
+						].includes(hook) &&
+						!pressStartedInside
+					)
+						return;
 					try {
 						return fn.apply(p, args);
 					} catch (e) {
@@ -157,10 +214,43 @@ async function run() {
 	}
 }
 
-function select(id: string) {
+function isFormField(target: unknown) {
+	return (
+		target instanceof HTMLElement &&
+		target.closest("input, textarea, select") !== null
+	);
+}
+
+function isInHost(target: unknown) {
+	return target instanceof Node && !!host.value?.contains(target);
+}
+
+/** Loads a sketch with its saved edits and starts it, unless it froze before. */
+function open(id: string) {
 	activeId.value = id;
 	code.value = loadSaved(id) ?? active.value.code;
+	if (code.value !== active.value.code && frozeLastTime(id)) {
+		latestRun++;
+		destroy();
+		error.value =
+			"Your edited sketch did not stop cleanly last time, so it was not started. Check it for endless loops, then press Run, or press Reset.";
+		return;
+	}
 	run();
+}
+
+function select(id: string) {
+	saveCurrent();
+	open(id);
+}
+
+function saveCurrent() {
+	save(activeId.value, code.value);
+}
+
+function onPageHide() {
+	saveCurrent();
+	clearRunning();
 }
 
 function reset() {
@@ -186,11 +276,16 @@ function onKeydown(event: KeyboardEvent) {
 
 onMounted(() => {
 	for (const s of sketches) edited[s.id] = loadSaved(s.id) !== null;
-	code.value = loadSaved(activeId.value) ?? active.value.code;
-	run();
+	open(activeId.value);
+	window.addEventListener("pagehide", onPageHide);
 });
 
-onBeforeUnmount(destroy);
+onBeforeUnmount(() => {
+	window.removeEventListener("pagehide", onPageHide);
+	saveCurrent();
+	latestRun++;
+	destroy();
+});
 </script>
 
 <style scoped lang="scss">

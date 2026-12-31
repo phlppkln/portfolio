@@ -15,10 +15,7 @@
 		</div>
 		<div class="container">
 			<div class="row justify-content-center">
-				<div
-					class="col-xl-5 col-md-6 col-sm-12"
-					ref="cardReimaginingDesignRef"
-				>
+				<div class="col-xl-5 col-md-6 col-sm-12">
 					<TheBaseCard
 						linkTo="/projects/reimagining-design"
 						imageSrc="/img/projects/reimagining-design/infinite_canvas_3d-space.png"
@@ -31,10 +28,9 @@
 							'information visualization',
 							'HCI research',
 						]"
-						:cardHeight="cardMaxHeight"
 					/>
 				</div>
-				<div class="col-xl-5 col-md-6 col-sm-12" ref="cardOSARef">
+				<div class="col-xl-5 col-md-6 col-sm-12">
 					<TheBaseCard
 						linkTo="/projects/osa"
 						imageSrc="/img/projects/osa/osa_logo.png"
@@ -43,10 +39,9 @@
 						cardDescription="Interactive e-learning platform helping prospective students discover study programmes through self-reflection tasks and information visualisation. Deployed in TU Wien's 2024 admissions process."
 						timeRange="2020 – 2024"
 						:tags="['design thinking', 'vue.js', 'e-learning']"
-						:cardHeight="cardMaxHeight"
 					/>
 				</div>
-				<div class="col-xl-5 col-md-6 col-sm-12" ref="cardSeemoreRef" v-if="false">
+				<div class="col-xl-5 col-md-6 col-sm-12" v-if="false">
 					<TheBaseCard
 						linkTo="/projects/see-more"
 						imageSrc="/img/projects/seeMore/cp_facebook_post.jpg"
@@ -59,14 +54,9 @@
 							'urban design',
 							'stress reduction',
 						]"
-						:cardHeight="cardMaxHeight"
 					/>
 				</div>
-				<div
-					class="col-xl-5 col-md-6 col-sm-12"
-					ref="cardTypingStarsRef"
-					v-if="false"
-				>
+				<div class="col-xl-5 col-md-6 col-sm-12" v-if="false">
 					<TheBaseCard
 						linkTo="/projects/typing-stars"
 						imageSrc="/img/projects/typing-stars/ts_game.png"
@@ -80,58 +70,12 @@
 							'game design',
 							'user testing',
 						]"
-						:cardHeight="cardMaxHeight"
 					/>
 				</div>
 			</div>
 		</div>
 	</div>
 </template>
-
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-
-const cardOSARef = ref(null);
-const cardReimaginingDesignRef = ref(null);
-const cardSeemoreRef = ref(null);
-const cardTypingStarsRef = ref(null);
-
-const cardMaxHeight = ref(0);
-
-onMounted(() => {
-	getCardMaxHeight();
-});
-
-const getCardMaxHeight = () => {
-	const cardOSAElement: HTMLElement | null =
-		cardOSARef.value as HTMLElement | null;
-	const cardReimaginingDesignElement: HTMLElement | null =
-		cardReimaginingDesignRef.value as HTMLElement | null;
-	const cardSeemoreElement: HTMLElement | null =
-		cardSeemoreRef.value as HTMLElement | null;
-	const cardTypingStarsElement: HTMLElement | null =
-		cardTypingStarsRef.value as HTMLElement | null;
-
-	// find the card with the largest height
-	const cardElements = [
-		cardOSAElement,
-		cardReimaginingDesignElement,
-		cardSeemoreElement,
-		cardTypingStarsElement,
-	];
-	let maxHeight = 0;
-	for (const cardElement of cardElements) {
-		if (cardElement) {
-			const { height } = cardElement.getBoundingClientRect();
-			if (height > maxHeight) {
-				maxHeight = height;
-			}
-		}
-	}
-
-	cardMaxHeight.value = maxHeight;
-};
-</script>
 
 <style scoped lang="scss">
 .projects-page {
