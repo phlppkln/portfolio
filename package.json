@@ -18,15 +18,15 @@
 		"d3": "^7.9.2",
 		"nuxt": "^4.7.1",
 		"p5": "^2.4.0",
-		"three": "^0.183.2"
+		"three": "^0.188.0"
 	},
 	"devDependencies": {
 		"@types/d3": "^7.4.3",
 		"@types/p5": "^1.7.7",
 		"nuxt-bootstrap-icons": "^3.3.3",
 		"prettier": "^3.10.3",
-		"sass": "2.2.0",
-		"typescript": "^5.9.3",
-		"vue-tsc": "^3.4.3"
+		"sass": "2.3.0",
+		"typescript": "^6.0.3",
+		"vue-tsc": "^3.4.5"
 	}
 }
