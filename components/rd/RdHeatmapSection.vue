@@ -13,6 +13,7 @@
       <button :class="['gran-btn', { active: granularity === 7 }]" @click="granularity = 7">Granularity 7 — detail</button>
     </div>
     <figure class="granularity-figure">
+      <p v-if="loadError">{{ loadError }}</p>
       <div class="heatmap-stack">
         <div ref="hmCooking" class="heatmap-block"></div>
         <div ref="hmCuisines" class="heatmap-block"></div>
@@ -53,6 +54,7 @@ interface HeatmapDef {
 type GranularityData = Record<string, HeatmapDef[]>
 
 const granularityData = ref<GranularityData | null>(null)
+const loadError = ref('')
 
 function renderHeatmap(container: HTMLElement, def: HeatmapDef) {
   const { title, size, xLabelMap, yLabelMap, cells, maxVal } = def
@@ -197,8 +199,14 @@ function renderHeatmaps() {
 }
 
 onMounted(async () => {
-  const res = await fetch('/data/granularity-data.json')
-  granularityData.value = await res.json()
+  try {
+    const res = await fetch('/data/granularity-data.json')
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    granularityData.value = await res.json()
+  } catch {
+    loadError.value = 'Could not load the heatmap data. Please reload the page.'
+    return
+  }
   renderHeatmaps()
   window.addEventListener('resize', renderHeatmaps, { passive: true })
 })

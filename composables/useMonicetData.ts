@@ -31,6 +31,7 @@ export function useMonicetData() {
 	function load(): Promise<void> {
 		if (_loadPromise) return _loadPromise;
 
+		_error.value = ""; // a retry must not show the previous failure
 		_loadPromise = (async () => {
 			try {
 				const [mapRes, basemapRes] = await Promise.all([

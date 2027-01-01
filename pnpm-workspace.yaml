@@ -11,8 +11,10 @@ onlyBuiltDependencies:
   - sharp
   - vue-demi
 
+# Security floors for build tooling whose own ranges still allow vulnerable
+# versions. Drop an entry once `pnpm audit` stays clean without it.
 overrides:
-  serialize-javascript: 7.0.4
-  minimatch: 5.1.8
-  tar: 7.5.11
-  glob: 13.0.6
+  serialize-javascript: ^7.1.3
+  minimatch: ^11.0.8
+  tar: ^8.2.1
+  glob: ^15.0.14

@@ -69,8 +69,8 @@
 						<strong>{{ reliableCellCount }}</strong>
 					</div>
 					<div class="metric-row">
-						<span>Average change</span>
-						<strong>{{ averageDeclineLabel }}</strong>
+						<span>Median change</span>
+						<strong>{{ medianDeclineLabel }}</strong>
 					</div>
 
 					<h4>Strongest declines</h4>
@@ -243,7 +243,9 @@ const reliableCellCount = computed(() => {
 	);
 });
 
-const averageDeclineLabel = computed(() => {
+// Median, not mean: a cell with almost no early sightings can change by
+// thousands of percent and would drag the mean along with it.
+const medianDeclineLabel = computed(() => {
 	const cells =
 		mapData.value?.gridCells.filter(
 			(cell) => cell.isReliable && cell.declinePct !== null
@@ -251,8 +253,9 @@ const averageDeclineLabel = computed(() => {
 	if (!cells.length) {
 		return "n/a";
 	}
-	const avg = d3.mean(cells, (cell) => cell.declinePct ?? 0) ?? 0;
-	return `${avg >= 0 ? "+" : ""}${avg.toFixed(1)}%`;
+	return formatSignedPercent(
+		d3.median(cells, (cell) => cell.declinePct ?? 0) ?? null
+	);
 });
 
 const topDecliningCells = computed(() => {
@@ -598,16 +601,10 @@ function renderMap() {
 
 	if (mode.value === "decline") {
 		valueAccessor = (cell) => cell.declinePct;
-		const values = cells
-			.map((cell) => cell.declinePct)
-			.filter(
-				(value): value is number =>
-					value !== null && Number.isFinite(value)
-			);
-		const maxAbs = Math.max(
-			5,
-			d3.max(values.map((value) => Math.abs(value))) ?? 5
-		);
+		// Fixed at ±100% (the largest possible decline) and clamped. Scaling
+		// to the data's maximum let a few cells with near-zero early rates
+		// stretch the domain to ±12809% and turned every decline gray.
+		const maxAbs = 100;
 		// RdYlGn (red -> yellow -> green) fails colorblind CVD separation
 		// (deutan ΔE 4.0, below even the 6-floor) and puts a hue — yellow —
 		// at the midpoint instead of neutral gray. This pair is brand red vs.
@@ -621,7 +618,8 @@ function renderMap() {
 					CHART_DIVERGING_POSITIVE,
 				])
 			)
-			.domain([-maxAbs, 0, maxAbs]);
+			.domain([-maxAbs, 0, maxAbs])
+			.clamp(true);
 
 		colorForValue = (value) => {
 			if (value === null) return CHART_DIVERGING_NEUTRAL;
@@ -629,9 +627,9 @@ function renderMap() {
 		};
 
 		renderLegend((t) => colorScale(-maxAbs + t * maxAbs * 2), {
-			left: `-${maxAbs.toFixed(0)}%`,
+			left: `-${maxAbs}%`,
 			center: "0%",
-			right: `+${maxAbs.toFixed(0)}%`,
+			right: `≥ +${maxAbs}%`,
 		});
 	} else if (mode.value === "species") {
 		valueAccessor = (cell) =>

@@ -8,7 +8,7 @@
 				<div ref="mapContainer" class="map-container"></div>
 
 				<div class="effort-legend">
-					<span class="effort-label">Survey coverage</span>
+					<span class="effort-label">Years with sightings</span>
 					<div class="swatches">
 						<span
 							v-for="stop in effortStops"
@@ -42,9 +42,9 @@
 				</div>
 
 				<div class="log-section">
-					<div class="log-line">Surveyed: {{ surveyRange }}</div>
+					<div class="log-line">Sightings: {{ sightingRange }}</div>
 					<div class="log-line">
-						Active in {{ selectedCell.yearsWithEncounters }} of
+						Sightings in {{ selectedCell.yearsWithEncounters }} of
 						{{ totalYears }} years.
 					</div>
 					<div class="log-line">
@@ -179,12 +179,12 @@ const totalYears = computed(
 	() => mapData.value?.meta.years.length ?? MAX_YEARS
 );
 
-const surveyRange = computed(() => {
+const sightingRange = computed(() => {
 	if (!selectedCell.value || !mapData.value) return "";
 	const years      = mapData.value.meta.years;
 	const encounters = selectedCell.value.yearlyEncounters;
 	const active     = years.filter((y) => (encounters[String(y)] ?? 0) > 0);
-	if (!active.length) return "no active years recorded";
+	if (!active.length) return "none recorded";
 	return `${active[0]} – ${active[active.length - 1]}`;
 });
 
@@ -255,7 +255,7 @@ function showTooltip(event: MouseEvent, cell: MonicetGridCell) {
 
 	tooltipRef.value.innerHTML = `
 		<div class="tip-title">${lat}, ${lon}</div>
-		<div class="tip-line">Active ${cell.yearsWithEncounters} / ${MAX_YEARS} years</div>
+		<div class="tip-line">Sightings in ${cell.yearsWithEncounters} / ${MAX_YEARS} years</div>
 		<div class="tip-line tip-hint">Click to open record</div>
 	`;
 	tooltipRef.value.style.transform = `translate(${left}px,${top}px)`;
@@ -331,17 +331,12 @@ function renderMap() {
 		.selectAll("path")
 		.data(cells)
 		.join("path")
+		.attr("class", "grid-cell")
 		.attr("d", (cell) => {
 			const f = { type: "Feature", geometry: { type: "Polygon", coordinates: [rewindRing(cell.polygon as [number, number][])] } };
 			return geoPath(f as unknown as d3.GeoPermissibleObjects) ?? "";
 		})
 		.attr("fill", (cell) => blueScale(cell.yearsWithEncounters))
-		.attr("stroke", (cell) =>
-			selectedCell.value?.id === cell.id ? "#0a6b64" : "#ffffff"
-		)
-		.attr("stroke-width", (cell) =>
-			selectedCell.value?.id === cell.id ? 1.8 : 0.7
-		)
 		.attr("opacity", 0.88)
 		.style("cursor", "pointer")
 		.on("mousemove", (event: MouseEvent, cell) => showTooltip(event, cell))
@@ -364,6 +359,8 @@ function renderMap() {
 		.attr("pointer-events", "none")
 		.text((f) => f.properties.name ?? "");
 
+	highlightSelectedCell();
+
 	// Zoom
 	const zoom = d3.zoom<SVGSVGElement, unknown>()
 		.scaleExtent([1, 6])
@@ -374,6 +371,22 @@ function renderMap() {
 
 	(svg as d3.Selection<SVGSVGElement, unknown, null, undefined>).call(zoom);
 }
+
+function highlightSelectedCell() {
+	if (!mapContainer.value) return;
+	const isSelected = (cell: MonicetGridCell) =>
+		selectedCell.value?.id === cell.id;
+
+	d3.select(mapContainer.value)
+		.selectAll<SVGPathElement, MonicetGridCell>("path.grid-cell")
+		.attr("stroke", (cell) => (isSelected(cell) ? "#0a6b64" : "#ffffff"))
+		.attr("stroke-width", (cell) => (isSelected(cell) ? 1.8 : 0.7))
+		// Neighbours are drawn later and would cover part of the outline.
+		.filter(isSelected)
+		.raise();
+}
+
+watch(selectedCell, highlightSelectedCell);
 
 // ─── Lifecycle ────────────────────────────────────────────────────────────────
 

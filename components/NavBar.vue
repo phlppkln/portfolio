@@ -4,7 +4,14 @@
 			<NuxtLink to="/" class="brand">
 				<div class="brand-link">Philipp Klein</div>
 			</NuxtLink>
-			<div class="navbar-toggler" type="button" @click="toggleNavBar">
+			<button
+				type="button"
+				class="navbar-toggler"
+				aria-label="Menu"
+				aria-controls="main-menu"
+				:aria-expanded="!isCollapsed"
+				@click="toggleNavBar"
+			>
 				<div
 					:class="{
 						'toggler-icon': true,
@@ -13,8 +20,12 @@
 				>
 					<div></div>
 				</div>
-			</div>
-			<div class="navbar-nav" :class="{ 'nav-collapsed': isCollapsed }">
+			</button>
+			<div
+				id="main-menu"
+				class="navbar-nav"
+				:class="{ 'nav-collapsed': isCollapsed }"
+			>
 				<NuxtLink to="/projects">
 					<div class="nav-link">Projects</div>
 				</NuxtLink>
@@ -253,5 +264,4 @@ a {
 		transform: translateY(50%) rotate(-45deg);
 	}
 }
-
 </style>

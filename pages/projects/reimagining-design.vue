@@ -334,7 +334,7 @@
       <a href="https://github.com/phlppkln/dig-deeper-v1" target="_blank">GitHub Repository</a>
     </div>
     <div class="row">
-      <a href="/assets/documents/reimagining_design_presentation.pdf" target="_blank">Presentation</a>
+      <a href="/res/reimagining-design/reimagining_design_presentation.pdf" target="_blank">Presentation</a>
     </div>
 
     <details class="references-collapsible">

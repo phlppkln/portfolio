@@ -558,10 +558,15 @@ watch(selectedSpeciesId, async () => {
 	renderSparkline();
 });
 
-watch(showDominance, () => {
-	if (loading.value) return;
-	renderMap();
-});
+// After the DOM update: the legend container is behind a v-if on this ref.
+watch(
+	showDominance,
+	() => {
+		if (loading.value) return;
+		renderMap();
+	},
+	{ flush: "post" }
+);
 </script>
 
 <style scoped lang="scss">
