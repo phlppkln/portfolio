@@ -41,37 +41,6 @@
 						:tags="['design thinking', 'vue.js', 'e-learning']"
 					/>
 				</div>
-				<div class="col-xl-5 col-md-6 col-sm-12" v-if="false">
-					<TheBaseCard
-						linkTo="/projects/see-more"
-						imageSrc="/img/projects/seeMore/cp_facebook_post.jpg"
-						imageAlt="SeeMore Design Game"
-						cardTitle="SeeMore Design Game"
-						cardDescription="Project exploring how people integrate green spaces into their urban paths. The aim is to encourage people to visit destinations and reduce stress by stopping at green spaces in everyday mobility."
-						:tags="[
-							'design game',
-							'user research',
-							'urban design',
-							'stress reduction',
-						]"
-					/>
-				</div>
-				<div class="col-xl-5 col-md-6 col-sm-12" v-if="false">
-					<TheBaseCard
-						linkTo="/projects/typing-stars"
-						imageSrc="/img/projects/typing-stars/ts_game.png"
-						imageAlt="Typing Stars Game"
-						cardTitle="Typing Stars"
-						cardDescription="Mobile game designed to improve typing skills through engaging gameplay. Players type words to control a spaceship, navigating through space and collecting stars while avoiding obstacles."
-						:tags="[
-							'mobile game',
-							'android',
-							'java',
-							'game design',
-							'user testing',
-						]"
-					/>
-				</div>
 			</div>
 		</div>
 	</div>

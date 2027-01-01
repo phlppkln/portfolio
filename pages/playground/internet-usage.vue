@@ -45,7 +45,7 @@
 					v-model="selectedCountry"
 					class="form-select"
 				>
-					<option v-for="name in countries" :key="name">
+					<option v-for="name in countries" :key="name" :value="name">
 						{{ name }}
 					</option>
 				</select>

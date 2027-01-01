@@ -8,7 +8,7 @@
 				<div ref="mapContainer" class="map-container"></div>
 
 				<div class="effort-legend">
-					<span class="effort-label">Survey coverage</span>
+					<span class="effort-label">Years with sightings</span>
 					<div class="swatches">
 						<span
 							v-for="stop in effortStops"
@@ -42,9 +42,9 @@
 				</div>
 
 				<div class="log-section">
-					<div class="log-line">Surveyed: {{ surveyRange }}</div>
+					<div class="log-line">Sightings: {{ sightingRange }}</div>
 					<div class="log-line">
-						Active in {{ selectedCell.yearsWithEncounters }} of
+						Sightings in {{ selectedCell.yearsWithEncounters }} of
 						{{ totalYears }} years.
 					</div>
 					<div class="log-line">
@@ -179,12 +179,12 @@ const totalYears = computed(
 	() => mapData.value?.meta.years.length ?? MAX_YEARS
 );
 
-const surveyRange = computed(() => {
+const sightingRange = computed(() => {
 	if (!selectedCell.value || !mapData.value) return "";
 	const years      = mapData.value.meta.years;
 	const encounters = selectedCell.value.yearlyEncounters;
 	const active     = years.filter((y) => (encounters[String(y)] ?? 0) > 0);
-	if (!active.length) return "no active years recorded";
+	if (!active.length) return "none recorded";
 	return `${active[0]} – ${active[active.length - 1]}`;
 });
 
@@ -255,7 +255,7 @@ function showTooltip(event: MouseEvent, cell: MonicetGridCell) {
 
 	tooltipRef.value.innerHTML = `
 		<div class="tip-title">${lat}, ${lon}</div>
-		<div class="tip-line">Active ${cell.yearsWithEncounters} / ${MAX_YEARS} years</div>
+		<div class="tip-line">Sightings in ${cell.yearsWithEncounters} / ${MAX_YEARS} years</div>
 		<div class="tip-line tip-hint">Click to open record</div>
 	`;
 	tooltipRef.value.style.transform = `translate(${left}px,${top}px)`;

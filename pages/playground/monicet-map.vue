@@ -33,9 +33,11 @@
 			<div class="compare-card">
 				<div class="compare-tag">D4</div>
 				<div class="compare-title">The Field Journal</div>
-				<div class="compare-question">Where did people look?</div>
+				<div class="compare-question">Where were animals recorded?</div>
 				<div class="compare-entry">Entry: a location</div>
-				<div class="compare-var">Visual variable: survey effort</div>
+				<div class="compare-var">
+					Visual variable: years with sightings
+				</div>
 			</div>
 		</div>
 
@@ -48,8 +50,8 @@
 			<p class="section-reflection">
 				The map as a reliability audit. Encounter-rate trends are
 				colored by magnitude — but when you uncheck
-				<em>Emphasise reliable cells</em>, cells with too few surveys to
-				be trusted appear at low opacity with a dashed border. The
+				<em>Show only reliable cells</em>, cells with too few sightings
+				to be trusted appear at low opacity with a dashed border. The
 				uncertainty is in the picture, not buried in a caveat.
 			</p>
 			<ClientOnly>
@@ -83,11 +85,11 @@
 				<h2>The Field Journal</h2>
 			</div>
 			<p class="section-reflection">
-				The observer as the subject. The default map shows not what was
-				found, but where people went — cells shaded by how many of the
-				twelve years had any recorded survey activity. Click a cell to
-				open its field record: coordinates, active years, species list,
-				and a year-by-year count.
+				The sighting record as the subject. The default map shades cells
+				by how many of the twelve years have at least one recorded
+				sighting. A pale cell does not show that nobody looked there.
+				Click a cell to open its field record: coordinates, years with
+				sightings, species list, and a year-by-year count.
 			</p>
 			<ClientOnly>
 				<D4FieldJournal />

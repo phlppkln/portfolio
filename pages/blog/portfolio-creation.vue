@@ -34,12 +34,6 @@
 			lead to a loss of potential knowledge and opportunities for
 			corporations.
 		</p>
-
-		<h2>When suggestions go wrong or the slop is real</h2>
-		<p>
-			Accepting AI suggestions is easy. However, this often requires a lot
-			of trust in AI tools and their suggestions. In the early day
-		</p>
 	</div>
 </template>
 

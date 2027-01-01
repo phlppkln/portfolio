@@ -255,6 +255,12 @@ function onPageHide() {
 
 function reset() {
 	code.value = active.value.code;
+	// The marker of a frozen run is not tracked by runningId, so drop it here
+	try {
+		window.localStorage.removeItem(runningKey(activeId.value));
+	} catch {
+		/* see setRunning */
+	}
 	run();
 }
 
